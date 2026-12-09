@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>薄透鏡實驗室 · 真實光學桌（試作） - Physics Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="/phylab/assets/css/lens-lab.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script async crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+</head>
+<body class="lens-lab">
+
+<canvas id="stageCanvas"></canvas>
+<canvas id="schematicCanvas"></canvas>
+<div id="vignette"></div>
+<div class="ll-labels" id="labels"></div>
+
+<header class="ll-top">
+  <a class="ll-back" href="/phylab/optics/">← 幾何光學</a>
+  <div>
+    <div class="ll-kicker">OPTICS LAB · REAL BENCH</div>
+    <h1 class="ll-title">薄透鏡實驗室<span class="ll-trial">試作</span></h1>
+    <div class="ll-sub">暗房裡的光學桌 · 拖動屏幕，找到像</div>
+  </div>
+</header>
+
+<section class="ll-task" id="taskCard">
+  <div class="ll-task-head">
+    <span class="k">今天的任務</span>
+    <span class="n" id="taskCount">0 / 7</span>
+  </div>
+  <div class="ll-task-line" id="taskLine">屏幕上的 F 現在是模糊的。拖動屏幕，找到最清楚的位置。</div>
+  <div class="ll-task-foot">
+    <button class="ll-task-btn" id="revealBtn">顯示理論值</button>
+    <div class="ll-dots" id="taskDots"></div>
+  </div>
+</section>
+
+<aside class="ll-gear" id="gearPanel">
+  <div class="ll-group">
+    <div class="ll-label">透鏡</div>
+    <div class="ll-seg" id="typeSeg">
+      <button class="ll-btn active" data-type="convex">凸透鏡</button>
+      <button class="ll-btn" data-type="concave">凹透鏡</button>
+    </div>
+    <div class="ll-seg three" id="fSeg">
+      <button class="ll-btn" data-f="8">8<span class="tiny">cm</span></button>
+      <button class="ll-btn active" data-f="10">10<span class="tiny">cm</span></button>
+      <button class="ll-btn" data-f="12">12<span class="tiny">cm</span></button>
+    </div>
+  </div>
+
+  <div class="ll-group">
+    <div class="ll-label">光源</div>
+    <button class="ll-btn full" id="rotateBtn">把 F 轉 180°</button>
+  </div>
+
+  <div class="ll-group">
+    <div class="ll-label">檢視</div>
+    <button class="ll-btn full" id="raysBtn">光路疊加</button>
+    <button class="ll-btn full" id="schematicBtn">切到光路示意圖</button>
+    <button class="ll-btn full" id="eyeBtn">眼睛看虛像</button>
+  </div>
+
+  <div class="ll-group">
+    <button class="ll-btn full" id="notebookBtn">實驗筆記本 <span id="nbBadge">0</span></button>
+    <button class="ll-btn full" id="theoryBtn">原理與公式</button>
+  </div>
+
+  <div class="ll-group">
+    <details class="ll-micro">
+      <summary>微調（鍵盤可用）</summary>
+      <div class="ll-sliders">
+        <label class="ll-slider">
+          <span class="ll-slider-head"><span>物距 u</span><b id="uOut">15.0 cm</b></span>
+          <input type="range" id="uSlider" min="4" max="30" step="0.5" value="15">
+        </label>
+        <label class="ll-slider">
+          <span class="ll-slider-head"><span>屏幕 d</span><b id="dOut">33.0 cm</b></span>
+          <input type="range" id="dSlider" min="4" max="44" step="0.05" value="33">
+        </label>
+      </div>
+    </details>
+    <button class="ll-btn full" id="resetBtn">重置實驗</button>
+  </div>
+</aside>
+
+<section class="ll-hud" id="hud">
+  <div class="ll-hud-head">
+    <span class="k">量測讀數</span>
+    <span class="status" id="hudStatus">失焦</span>
+  </div>
+  <div class="ll-hud-grid">
+    <div class="ll-cell"><span class="k">物距 u</span><span class="v" id="hudU">15.0<u>cm</u></span></div>
+    <div class="ll-cell"><span class="k">屏幕 d</span><span class="v" id="hudD">33.0<u>cm</u></span></div>
+    <div class="ll-cell"><span class="k">像距 v</span><span class="v muted" id="hudV">—</span></div>
+    <div class="ll-cell"><span class="k">焦距 f</span><span class="v" id="hudF">10.0<u>cm</u></span></div>
+    <div class="ll-cell"><span class="k">放大率 M</span><span class="v muted" id="hudM">—</span></div>
+    <div class="ll-cell"><span class="k">像高 h′</span><span class="v muted" id="hudHp">—</span></div>
+    <div class="ll-cell"><span class="k">像的性質</span><span class="v" id="hudNature">—</span></div>
+    <div class="ll-cell"><span class="k">模糊圈 b</span><span class="v amber" id="hudB">2.80<u>cm</u></span></div>
+  </div>
+  <div class="ll-focus">
+    <div class="ll-focus-head"><span>清晰度</span><b id="hudFocus">0%</b></div>
+    <div class="ll-focus-bar"><div class="ll-focus-fill" id="focusFill"></div></div>
+    <div class="ll-focus-note" id="focusNote">拖動屏幕，讓 b 變小。</div>
+  </div>
+</section>
+
+<div class="ll-inset">
+  <div class="ll-inset-label"><span>屏幕上的像</span><b id="insetMode">失焦</b></div>
+  <canvas id="screenInset" width="360" height="360"></canvas>
+</div>
+
+<div class="ll-eye" id="eyeModal">
+  <div class="ll-eye-card">
+    <button class="ll-eye-close" id="eyeClose" aria-label="關閉">×</button>
+    <h3>眼睛透過透鏡看</h3>
+    <p>屏幕接不到，但眼睛看得到——這是<b>虛像</b>。</p>
+    <div class="ll-eye-ring"><canvas id="eyeCanvas" width="560" height="560"></canvas></div>
+    <div class="ll-eye-ok" id="eyeInfo">正立、放大</div>
+  </div>
+</div>
+
+<aside class="ll-drawer" id="notebookDrawer">
+  <div class="ll-drawer-head">
+    <h2>實驗筆記本</h2>
+    <button class="x" data-close="notebookDrawer" aria-label="關閉">×</button>
+  </div>
+  <div class="ll-drawer-body">
+    <p>每次找到清楚的像，這一列會自動出現。也可以按「記錄這一組」把現在的狀態補記下來。三列之後，看看 <code>1/u + 1/d</code> 是不是都一樣。</p>
+    <div class="ll-drawer-actions">
+      <button class="ll-mini amber" id="recordBtn">記錄這一組</button>
+      <button class="ll-mini" id="clearBtn">清空</button>
+    </div>
+    <table class="ll-table" id="nbTable">
+      <thead>
+        <tr><th>#</th><th>u</th><th>屏幕 d</th><th>像距 v</th><th>M</th><th>1/u + 1/d</th></tr>
+      </thead>
+      <tbody id="nbBody">
+        <tr><td colspan="6" class="empty">還沒有紀錄。拖動屏幕，找到清楚的像。</td></tr>
+      </tbody>
+    </table>
+    <div class="ll-formula locked" id="nbFormula">找到三組之後，公式會出現在這裡。</div>
+    <p class="ll-note">d 是你量到的屏幕位置；v 是公式給的像距。對焦時 d ≈ v，所以 <code>1/u + 1/d</code> 會非常接近 $1/f$。</p>
+  </div>
+</aside>
+
+<aside class="ll-drawer" id="theoryDrawer">
+  <div class="ll-drawer-head">
+    <h2>原理與公式</h2>
+    <button class="x" data-close="theoryDrawer" aria-label="關閉">×</button>
+  </div>
+  <div class="ll-drawer-body">
+    <h3>這張桌子在做什麼</h3>
+    <p>左邊的 F 燈箱是物，中間是一片薄透鏡，右邊的屏幕負責接住折射後的光。屏幕上的 F 清楚時，我們說像落在屏幕上；不清楚時，像還在某個位置，只是屏幕不在那裡。</p>
+
+    <h3>透鏡公式</h3>
+    <p>物距 $u$、像距 $v$、焦距 $f$ 滿足</p>
+    <div class="ll-formula">$$\frac{1}{u}+\frac{1}{v}=\frac{1}{f}$$</div>
+    <p>這一頁的符號約定和課本一致：$v>0$ 是透鏡後方的實像，$v<0$ 是透鏡前方的虛像；$f>0$ 是凸透鏡，$f<0$ 是凹透鏡。放大率是</p>
+    <div class="ll-formula">$$M=\frac{h'}{h}=-\frac{v}{u}$$</div>
+    <p>$|M|>1$ 放大、$|M|<1$ 縮小；$M<0$ 倒立、$M>0$ 正立。</p>
+
+    <h3>屏幕上的像為什麼會模糊</h3>
+    <p>屏幕放在 $d$ 時，屏幕上的圖形縮放是 $-d/u$；像的實際位置在 $v$。兩者相差愈遠，同一個物點在屏幕上攤開的圓就愈大：</p>
+    <div class="ll-formula">$$b=a\,\frac{|d-v|}{|v|}$$</div>
+    <p>$a$ 是透鏡孔徑。$d=v$ 時 $b=0$，像最清楚。<b>所以「對焦」不是把像變出來，而是把屏幕搬到像的位置。</b></p>
+
+    <h3>三種情形</h3>
+    <ul>
+      <li><b class="em">凸透鏡、$u>f$</b>：實像，倒立；$u>2f$ 縮小、$f<u<2f$ 放大。</li>
+      <li><b class="em">凸透鏡、$u=f$</b>：出射光平行，$v\to\infty$，屏幕上是孔徑大小的均勻光斑，<b>不成像</b>。</li>
+      <li><b class="em">凸透鏡、$u<f$</b>：虛像，正立放大，在物這一側；屏幕接不到，眼睛看得到。</li>
+      <li><b class="em">凹透鏡</b>：$f<0$，$v$ 恆為負；永遠是正立、縮小的虛像，像比物更靠近透鏡。</li>
+    </ul>
+
+    <h3>為什麼用 F，不用蠟燭</h3>
+    <p>F 左右不對稱，所以屏幕上的像除了上下顛倒，還看得到左右相反——這就是實像的 180° 翻轉。把 F 轉 180°，屏幕上的 F 反而會變正。</p>
+
+    <p class="ll-note">這一頁用近軸薄透鏡模型：玻璃的反射、陰影與光暈是為了讓器材看起來真實；屏幕上的像、模糊圈與所有數字都由同一份公式算出。</p>
+  </div>
+</aside>
+
+<div class="ll-toast" id="toast"></div>
+
+<div class="ll-loading" id="loading">
+  <div class="ll-spinner"></div>
+  <div id="loadingText">正在架設光學桌…</div>
+</div>
+
+<script src="/phylab/assets/js/optics-kit.js"></script>
+<script src="/phylab/assets/js/lens-lab-kit.js"></script>
+<script src="/phylab/assets/js/lens-lab.js"></script>
+</body>
+</html>
