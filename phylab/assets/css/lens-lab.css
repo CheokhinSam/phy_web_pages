@@ -1,0 +1,777 @@
+/* ==========================================================================
+   薄透鏡實驗室 · 真實光學桌（試作）
+   全螢幕沉浸式版面。這一頁刻意不套 lab-style.css 的三欄骨架：
+   3D 場景需要寬度，量測與說明收在浮層與抽屜裡。
+   ========================================================================== */
+
+:root {
+    --ll-bg: #07090d;
+    --ll-panel: rgba(14, 20, 31, 0.82);
+    --ll-panel-solid: #0f1622;
+    --ll-line: rgba(255, 255, 255, 0.13);
+    --ll-text: #e9eefb;
+    --ll-muted: #93a4c3;
+    --ll-faint: #5b6b86;
+    --ll-amber: #ffb454;
+    --ll-amber-2: #ff8a3d;
+    --ll-blue: #7db4ff;
+    --ll-teal: #57d6c4;
+    --ll-red: #ff6b6b;
+    --ll-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang TC',
+               'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+    --ll-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--ll-bg);
+    color: var(--ll-text);
+    font-family: var(--ll-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+#stageCanvas,
+#schematicCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+}
+
+#schematicCanvas { display: none; background: #f4efe4; }
+
+#vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background:
+        radial-gradient(ellipse at 50% 46%, transparent 42%, rgba(0, 0, 0, 0.38) 78%, rgba(0, 0, 0, 0.62) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.35));
+}
+
+body.mode-schematic #stageCanvas,
+body.mode-schematic #vignette,
+body.mode-schematic .ll-labels { display: none !important; }
+body.mode-schematic #schematicCanvas { display: block; }
+/* 2D 的屏幕是一條很薄的側視卡紙，塞不下 20 cm 寬的像；右下角的
+   屏幕特寫在示意圖模式仍然要看得到。 */
+body.mode-schematic .ll-inset {
+    background: rgba(255, 252, 245, .94);
+    border-color: rgba(31, 41, 55, .14);
+    box-shadow: 0 16px 40px rgba(31, 41, 55, .12);
+}
+body.mode-schematic .ll-inset-label { color: #6b7280; }
+body.mode-schematic .ll-inset-label b { color: #b45309; }
+
+/* --------------------------------------------------------------------------
+   左上：品牌與標題
+   -------------------------------------------------------------------------- */
+
+.ll-top {
+    position: fixed;
+    top: 22px;
+    left: 26px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    pointer-events: none;
+}
+
+.ll-top a, .ll-top button { pointer-events: auto; }
+
+.ll-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    color: var(--ll-muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding: 5px 9px;
+    border: 1px solid var(--ll-line);
+    border-radius: 999px;
+    background: rgba(8, 12, 19, 0.55);
+    backdrop-filter: blur(8px);
+    transition: color .15s, border-color .15s;
+}
+.ll-back:hover { color: var(--ll-text); border-color: rgba(255,255,255,.28); }
+
+.ll-kicker {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    color: var(--ll-amber);
+    font-weight: 700;
+}
+
+.ll-title {
+    margin: 0;
+    font-size: clamp(22px, 2.4vw, 34px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    font-weight: 800;
+    text-shadow: 0 2px 24px rgba(0,0,0,.55);
+}
+
+.ll-sub {
+    color: var(--ll-muted);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+}
+.ll-trial {
+    display: inline-block;
+    margin-left: 7px;
+    padding: 1px 6px;
+    border: 1px solid rgba(255,180,84,.5);
+    color: var(--ll-amber);
+    border-radius: 4px;
+    font-size: 9px;
+    letter-spacing: .12em;
+    vertical-align: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   任務卡
+   -------------------------------------------------------------------------- */
+
+.ll-task {
+    position: fixed;
+    top: 112px;
+    left: 26px;
+    z-index: 9;
+    width: min(310px, calc(100vw - 52px));
+    padding: 13px 14px 12px;
+    border: 1px solid var(--ll-line);
+    border-radius: 12px;
+    background: var(--ll-panel);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 50px rgba(0,0,0,.35);
+}
+
+.ll-task-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+.ll-task-head .k {
+    font-size: 10px;
+    letter-spacing: .18em;
+    color: var(--ll-muted);
+    font-weight: 700;
+}
+.ll-task-head .n {
+    font-family: var(--ll-mono);
+    font-size: 10px;
+    color: var(--ll-amber);
+}
+
+.ll-task-line {
+    font-size: 13.5px;
+    line-height: 1.55;
+    min-height: 42px;
+    color: var(--ll-text);
+}
+.ll-task-line b { color: var(--ll-amber); font-weight: 700; }
+
+.ll-task-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+}
+
+.ll-task-btn {
+    appearance: none;
+    border: 1px solid rgba(255,180,84,.38);
+    background: rgba(255,180,84,.1);
+    color: var(--ll-amber);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font: 600 11px var(--ll-sans);
+    letter-spacing: .03em;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+.ll-task-btn:hover { background: rgba(255,180,84,.18); border-color: rgba(255,180,84,.6); }
+.ll-task-btn.on { background: var(--ll-amber); color: #1b1206; border-color: var(--ll-amber); }
+
+.ll-dots { display: flex; gap: 5px; margin-left: auto; }
+.ll-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,.16);
+    transition: background .2s, transform .2s;
+}
+.ll-dot.done { background: var(--ll-teal); transform: scale(1.12); }
+
+/* --------------------------------------------------------------------------
+   右側器材面板
+   -------------------------------------------------------------------------- */
+
+.ll-gear {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 194px;
+    padding: 13px;
+    border: 1px solid var(--ll-line);
+    border-radius: 14px;
+    background: var(--ll-panel);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-height: calc(100vh - 44px);
+    overflow-y: auto;
+}
+
+.ll-group { display: flex; flex-direction: column; gap: 6px; }
+.ll-group + .ll-group { padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); }
+.ll-label {
+    font-size: 9.5px;
+    letter-spacing: .16em;
+    color: var(--ll-muted);
+    font-weight: 700;
+}
+
+.ll-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.ll-seg.three { grid-template-columns: repeat(3, 1fr); }
+
+.ll-btn {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,.13);
+    background: rgba(255,255,255,.04);
+    color: var(--ll-text);
+    border-radius: 7px;
+    padding: 7px 8px;
+    font: 600 11px var(--ll-sans);
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+    white-space: nowrap;
+}
+.ll-btn:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.26); }
+.ll-btn.active {
+    background: rgba(255,180,84,.16);
+    border-color: rgba(255,180,84,.62);
+    color: var(--ll-amber);
+}
+.ll-btn.full { width: 100%; }
+.ll-btn:disabled { opacity: .38; cursor: not-allowed; }
+
+.ll-btn .tiny { display: block; font-size: 9px; color: var(--ll-muted); font-weight: 400; margin-top: 2px; }
+.ll-btn.active .tiny { color: rgba(255,180,84,.7); }
+
+.ll-micro summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 10px;
+    letter-spacing: .14em;
+    color: var(--ll-muted);
+    font-weight: 700;
+    padding: 5px 0 1px;
+    user-select: none;
+}
+.ll-micro summary::-webkit-details-marker { display: none; }
+.ll-micro summary::before { content: '▸ '; color: var(--ll-amber); }
+.ll-micro[open] summary::before { content: '▾ '; }
+.ll-micro .ll-sliders { margin-top: 8px; }
+
+.ll-sliders { display: flex; flex-direction: column; gap: 8px; }
+.ll-slider { display: flex; flex-direction: column; gap: 3px; }
+.ll-slider-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 10px; color: var(--ll-muted);
+}
+.ll-slider-head b { font-family: var(--ll-mono); color: var(--ll-text); font-size: 11px; font-weight: 500; }
+.ll-slider input[type=range] {
+    width: 100%;
+    accent-color: var(--ll-amber);
+    height: 16px;
+    cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   左下 HUD
+   -------------------------------------------------------------------------- */
+
+.ll-hud {
+    position: fixed;
+    left: 26px;
+    bottom: 24px;
+    z-index: 9;
+    width: min(362px, calc(100vw - 52px));
+    padding: 13px 14px 12px;
+    border: 1px solid var(--ll-line);
+    border-radius: 13px;
+    background: var(--ll-panel);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 50px rgba(0,0,0,.35);
+}
+
+.ll-hud-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 9px;
+}
+.ll-hud-head .k { font-size: 9.5px; letter-spacing: .18em; color: var(--ll-muted); font-weight: 700; }
+.ll-hud-head .status { font-size: 11px; font-weight: 700; color: var(--ll-amber); font-family: var(--ll-mono); }
+
+.ll-hud-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px 10px;
+}
+.ll-cell { min-width: 0; }
+.ll-cell .k {
+    display: block;
+    font-size: 9px; letter-spacing: .1em; color: var(--ll-muted);
+    margin-bottom: 2px; white-space: nowrap;
+}
+.ll-cell .v {
+    display: block;
+    font-family: var(--ll-mono);
+    font-size: 14px;
+    color: var(--ll-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.ll-cell .v.muted { color: var(--ll-faint); }
+.ll-cell .v.amber { color: var(--ll-amber); }
+.ll-cell .v.teal { color: var(--ll-teal); }
+.ll-cell .v u { text-decoration: none; font-size: 9px; color: var(--ll-muted); margin-left: 2px; }
+
+.ll-focus { margin-top: 11px; }
+.ll-focus-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 9.5px; color: var(--ll-muted); margin-bottom: 4px;
+}
+.ll-focus-head b { font-family: var(--ll-mono); font-weight: 500; color: var(--ll-text); }
+.ll-focus-bar {
+    height: 5px; border-radius: 999px;
+    background: rgba(255,255,255,.09);
+    overflow: hidden;
+}
+.ll-focus-fill {
+    height: 100%; width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--ll-red), var(--ll-amber), var(--ll-teal));
+    transition: width .12s linear;
+}
+.ll-focus-note { margin-top: 5px; font-size: 10.5px; color: var(--ll-muted); line-height: 1.45; }
+.ll-focus-note b { color: var(--ll-teal); }
+.ll-focus-note.warn b { color: var(--ll-red); }
+
+/* --------------------------------------------------------------------------
+   右下：屏幕特寫
+   -------------------------------------------------------------------------- */
+
+.ll-inset {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 9;
+    width: 204px;
+    padding: 9px;
+    border: 1px solid var(--ll-line);
+    border-radius: 12px;
+    background: var(--ll-panel);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 50px rgba(0,0,0,.35);
+}
+.ll-inset-label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 9px; letter-spacing: .14em; color: var(--ll-muted);
+    font-weight: 700; margin-bottom: 5px;
+}
+.ll-inset-label b { color: var(--ll-amber); font-family: var(--ll-mono); letter-spacing: 0; }
+#screenInset { display: block; width: 100%; height: auto; border-radius: 6px; background: #1a1c20; }
+
+/* --------------------------------------------------------------------------
+   3D 標籤（光路模式）
+   -------------------------------------------------------------------------- */
+
+.ll-labels {
+    position: fixed; inset: 0; z-index: 7; pointer-events: none; overflow: hidden;
+}
+/* ⚠️ 浮動標籤與面板裡的群組標題共用 .ll-label 這個 class。這一段要
+   限定在 #labels（.ll-labels）之內，否則 position:absolute + opacity:0
+   會套到「透鏡／光源／檢視」三個群組標題上——它們在 DOM 裡是面板的
+   子元素，position:absolute 又沒有已定位的祖先，就會全部疊到同一個
+   角落、而且透明看不見。 */
+.ll-labels .ll-label {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(8, 12, 19, .74);
+    border: 1px solid rgba(255,255,255,.18);
+    color: var(--ll-text);
+    font: 600 10.5px var(--ll-sans);
+    letter-spacing: .02em;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity .18s;
+}
+.ll-labels .ll-label.show { opacity: 1; }
+.ll-labels .ll-label.amber { color: var(--ll-amber); border-color: rgba(255,180,84,.45); }
+.ll-labels .ll-label.teal { color: var(--ll-teal); border-color: rgba(87,214,196,.45); }
+.ll-labels .ll-label.dim { color: var(--ll-muted); font-weight: 500; }
+
+/* --------------------------------------------------------------------------
+   眼睛視圖
+   -------------------------------------------------------------------------- */
+
+.ll-eye {
+    position: fixed; inset: 0; z-index: 40;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(3, 5, 9, .62);
+    backdrop-filter: blur(6px);
+}
+.ll-eye.open { display: flex; }
+
+.ll-eye-card {
+    width: min(392px, calc(100vw - 40px));
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 18px;
+    background: rgba(10, 15, 24, .94);
+    box-shadow: 0 30px 90px rgba(0,0,0,.6);
+    text-align: center;
+    position: relative;
+}
+.ll-eye-card h3 {
+    margin: 0 0 3px; font-size: 15px; letter-spacing: .02em;
+}
+.ll-eye-card p {
+    margin: 0 0 13px; font-size: 11.5px; color: var(--ll-muted); line-height: 1.5;
+}
+.ll-eye-ring {
+    width: min(280px, 70vw);
+    height: min(280px, 70vw);
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    background: radial-gradient(circle at 38% 30%, #1c2738, #070a10 70%);
+    box-shadow: inset 0 0 40px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.14);
+}
+#eyeCanvas { width: 100%; height: 100%; display: block; }
+.ll-eye-ring::after {
+    content: '';
+    position: absolute; inset: 0; border-radius: 50%;
+    box-shadow: inset 0 0 18px 6px rgba(120, 190, 255, .10);
+    pointer-events: none;
+}
+.ll-eye-close {
+    position: absolute; top: 10px; right: 12px;
+    border: 0; background: transparent; color: var(--ll-muted);
+    font-size: 20px; line-height: 1; cursor: pointer; padding: 4px;
+}
+.ll-eye-close:hover { color: var(--ll-text); }
+.ll-eye-ok {
+    margin-top: 13px; font-size: 11px; color: var(--ll-muted);
+}
+.ll-eye-ok b { color: var(--ll-teal); }
+
+/* --------------------------------------------------------------------------
+   抽屜（筆記本／原理）
+   -------------------------------------------------------------------------- */
+
+.ll-drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    z-index: 30;
+    width: min(440px, 92vw);
+    background: rgba(10, 15, 24, .97);
+    border-left: 1px solid var(--ll-line);
+    box-shadow: -24px 0 70px rgba(0,0,0,.45);
+    transform: translateX(102%);
+    transition: transform .28s cubic-bezier(.22,.8,.26,1);
+    display: flex; flex-direction: column;
+}
+.ll-drawer.open { transform: translateX(0); }
+
+.ll-drawer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 20px 13px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.ll-drawer-head h2 {
+    margin: 0; font-size: 15px; letter-spacing: .03em;
+}
+.ll-drawer-head .x {
+    border: 1px solid var(--ll-line); background: transparent; color: var(--ll-muted);
+    width: 28px; height: 28px; border-radius: 7px; cursor: pointer; font-size: 15px;
+}
+.ll-drawer-head .x:hover { color: var(--ll-text); border-color: rgba(255,255,255,.3); }
+
+.ll-drawer-body {
+    padding: 16px 20px 30px;
+    overflow-y: auto;
+    font-size: 12.5px;
+    line-height: 1.72;
+    color: #cfd8ea;
+}
+.ll-drawer-body h3 {
+    margin: 18px 0 7px; font-size: 13px; color: var(--ll-text);
+    letter-spacing: .02em;
+}
+.ll-drawer-body h3:first-child { margin-top: 0; }
+.ll-drawer-body p { margin: 0 0 9px; }
+.ll-drawer-body ul { margin: 0 0 10px; padding-left: 19px; }
+.ll-drawer-body li { margin-bottom: 4px; }
+.ll-drawer-body b { color: var(--ll-text); }
+.ll-drawer-body .em { color: var(--ll-amber); }
+.ll-drawer-body .teal { color: var(--ll-teal); }
+.ll-drawer-body code {
+    font-family: var(--ll-mono); font-size: 11px;
+    background: rgba(255,255,255,.06); padding: 1px 5px; border-radius: 4px;
+}
+
+.ll-table { width: 100%; border-collapse: collapse; margin: 9px 0 13px; font-size: 11px; }
+.ll-table th, .ll-table td {
+    padding: 5px 6px; border-bottom: 1px solid rgba(255,255,255,.08);
+    text-align: right; white-space: nowrap;
+}
+.ll-table th {
+    color: var(--ll-muted); font-weight: 600; font-size: 9.5px;
+    letter-spacing: .06em; border-bottom-color: rgba(255,255,255,.16);
+}
+.ll-table td { font-family: var(--ll-mono); }
+.ll-table th:first-child, .ll-table td:first-child { text-align: left; }
+.ll-table tr.hl td { color: var(--ll-teal); }
+.ll-table .empty { color: var(--ll-faint); font-family: var(--ll-sans); text-align: center; padding: 18px 0; }
+
+.ll-formula {
+    margin: 12px 0 6px;
+    padding: 12px 14px;
+    border: 1px solid rgba(87,214,196,.25);
+    border-radius: 10px;
+    background: rgba(87,214,196,.06);
+    text-align: center;
+    font-size: 15px;
+    color: var(--ll-teal);
+    overflow-x: auto;
+}
+.ll-formula.locked { color: var(--ll-faint); border-color: var(--ll-line); background: rgba(255,255,255,.025); font-size: 11px; }
+.ll-note { font-size: 10.5px; color: var(--ll-muted); line-height: 1.55; }
+
+.ll-drawer-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.ll-mini {
+    appearance: none; border: 1px solid var(--ll-line); background: rgba(255,255,255,.04);
+    color: var(--ll-text); border-radius: 7px; padding: 6px 10px;
+    font: 600 11px var(--ll-sans); cursor: pointer;
+}
+.ll-mini:hover { background: rgba(255,255,255,.09); }
+.ll-mini.amber { color: var(--ll-amber); border-color: rgba(255,180,84,.4); }
+
+/* --------------------------------------------------------------------------
+   Toast
+   -------------------------------------------------------------------------- */
+
+.ll-toast {
+    position: fixed;
+    left: 50%; bottom: 30px;
+    transform: translate(-50%, 16px);
+    z-index: 25;
+    max-width: min(520px, calc(100vw - 40px));
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: rgba(10, 15, 24, .92);
+    border: 1px solid rgba(255,180,84,.3);
+    color: var(--ll-text);
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+    backdrop-filter: blur(8px);
+}
+.ll-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* --------------------------------------------------------------------------
+   Loading / fallback
+   -------------------------------------------------------------------------- */
+
+.ll-loading {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+    background: #07090d;
+    color: var(--ll-muted);
+    font-size: 12px; letter-spacing: .04em;
+    transition: opacity .35s;
+}
+.ll-loading.hide { opacity: 0; pointer-events: none; }
+.ll-spinner {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.14);
+    border-top-color: var(--ll-amber);
+    animation: llspin .8s linear infinite;
+}
+@keyframes llspin { to { transform: rotate(360deg); } }
+
+/* --------------------------------------------------------------------------
+   示意圖模式（淺色）
+   -------------------------------------------------------------------------- */
+
+body.mode-schematic { background: #f4efe4; }
+
+body.mode-schematic .ll-top .ll-title { color: #1f2937; text-shadow: none; }
+body.mode-schematic .ll-top .ll-sub { color: #6b7280; }
+body.mode-schematic .ll-kicker { color: #b45309; }
+body.mode-schematic .ll-back {
+    color: #4b5563; background: rgba(255,255,255,.7); border-color: rgba(31,41,55,.16);
+}
+body.mode-schematic .ll-task,
+body.mode-schematic .ll-gear,
+body.mode-schematic .ll-hud {
+    background: rgba(255, 252, 245, .9);
+    border-color: rgba(31, 41, 55, .14);
+    color: #1f2937;
+    box-shadow: 0 16px 40px rgba(31,41,55,.12);
+}
+body.mode-schematic .ll-task-line { color: #1f2937; }
+body.mode-schematic .ll-task-head .k,
+body.mode-schematic .ll-label,
+body.mode-schematic .ll-cell .k,
+body.mode-schematic .ll-focus-head,
+body.mode-schematic .ll-hud-head .k { color: #6b7280; }
+/* 百分比的 b 有自己的顏色（var(--ll-text) 是白的），淺色面板上
+   不覆寫就會變成「白字白底」——儀表看得到，數字看不到。 */
+body.mode-schematic .ll-focus-head b { color: #b45309; }
+body.mode-schematic .ll-cell .v { color: #111827; }
+body.mode-schematic .ll-cell .v.muted { color: #9ca3af; }
+body.mode-schematic .ll-btn {
+    color: #1f2937; background: rgba(31,41,55,.035); border-color: rgba(31,41,55,.15);
+}
+body.mode-schematic .ll-btn:hover { background: rgba(31,41,55,.08); }
+body.mode-schematic .ll-btn.active {
+    color: #92400e; background: rgba(245,158,11,.14); border-color: rgba(180,83,9,.45);
+}
+body.mode-schematic .ll-focus-bar { background: rgba(31,41,55,.12); }
+body.mode-schematic .ll-focus-note { color: #6b7280; }
+body.mode-schematic .ll-dot { background: rgba(31,41,55,.18); }
+body.mode-schematic .ll-dot.done { background: #0f766e; }
+
+/* 螢幕高度不夠時，右側器材面板從「垂直置中」改成靠上：
+   面板（約 450px）＋右下屏幕特寫（約 215px）在 800px 高的視窗裡
+   置中會互相重疊，特寫的標題會被面板蓋掉。 */
+@media (max-height: 920px) {
+    /* 矮視窗先讓出垂直空間：副標和任務卡在 800px 高以內會互撞
+       （任務卡跟著標題區排），而副標只是標語，任務卡才是內容。 */
+    .ll-sub { display: none; }
+    .ll-gear {
+        top: 16px;
+        transform: none;
+        max-height: calc(100vh - 32px);
+    }
+    /* 讀數面板壓在軌道上的話，左邊的尺就看不到（光源在 -15 cm，
+       剛好是最常讀的那一段）。矮視窗把面板收緊，讓它的頂端退到
+       刻度數字下面；示意圖的軌道另外由 drawSchematic 讓開。 */
+    .ll-hud {
+        left: 16px;
+        bottom: 12px;
+        width: min(340px, calc(100vw - 32px));
+        padding: 8px 11px;
+    }
+    .ll-hud-head { margin-bottom: 4px; }
+    .ll-hud-head .k { font-size: 8.5px; }
+    .ll-hud-head .status { font-size: 10px; }
+    .ll-hud-grid { gap: 4px 9px; }
+    .ll-cell .k { font-size: 8px; margin-bottom: 0; }
+    .ll-cell .v { font-size: 12px; }
+    .ll-cell .v u { font-size: 8px; }
+    .ll-focus { margin-top: 6px; }
+    .ll-focus-head { font-size: 8.5px; margin-bottom: 2px; }
+    .ll-focus-bar { height: 4px; }
+    .ll-focus-note { display: none; }
+    /* 面板靠上之後，螢幕特寫要縮小才不會被它壓住（800px 高時
+       面板底緣約 586px；204px 寬的特寫會長到 223px，頂端 553px
+       正好鑽進去，連「屏幕上的像」那行標籤都看不見）。 */
+    .ll-inset {
+        width: 150px;
+        right: 16px;
+        bottom: 16px;
+        padding: 7px;
+    }
+}
+
+/* 視窗再矮（例如 1024×640 的小筆電）時，右欄真的放不下器材面板
+   和螢幕特寫；特寫收起來，3D 畫面上的屏幕本身仍然看得到投影。
+   門檻是 674 不是 720：700–720 這一帶面板收緊之後還有 28px 的
+   餘裕，特寫不該跟著消失（它是螢幕成像唯一的近距離讀數）。 */
+@media (max-height: 674px) {
+    .ll-inset { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   窄螢幕
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+    .ll-gear {
+        top: auto;
+        bottom: 12px;
+        right: 12px;
+        left: 12px;
+        transform: none;
+        width: auto;
+        max-height: none;
+        overflow: visible;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 9px;
+        gap: 9px;
+    }
+    .ll-group { flex: 1 1 150px; }
+    .ll-group + .ll-group { padding-top: 0; border-top: 0; }
+    /* 窄螢幕靠拖曳（光源／屏幕都可以直接拖），滑桿收起來；
+       details 本身也一起收掉，否則點開只會看到一個空的摺疊區。 */
+    .ll-micro { display: none; }
+    .ll-sliders { display: none; }
+    /* 手機／平板：器材列已經佔掉底部，讀數面板和它會疊在一起；
+       2D 示意圖本身有 u、v、d，屏幕卡上也有狀態，所以先收起來。 */
+    .ll-hud { display: none; }
+    .ll-task {
+        top: 96px; left: 12px; width: min(300px, calc(100vw - 24px));
+    }
+    .ll-inset { display: none; }
+    .ll-top { top: 14px; left: 14px; }
+}
+
+@media (max-width: 560px) {
+    .ll-sub { display: none; }
+    .ll-task { top: 88px; }
+    .ll-task-line { font-size: 12.5px; min-height: 0; }
+    .ll-hud {
+        bottom: 96px; padding: 10px 11px;
+    }
+    .ll-hud-grid { grid-template-columns: repeat(4, 1fr); gap: 6px 7px; }
+    .ll-cell .v { font-size: 12px; }
+    .ll-cell .k { font-size: 8px; }
+    .ll-focus-note { display: none; }
+    .ll-gear { gap: 7px; }
+    .ll-label { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ll-toast, .ll-drawer, .ll-label { transition: none; }
+    .ll-spinner { animation: none; }
+}

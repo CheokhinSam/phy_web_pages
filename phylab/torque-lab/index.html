@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>力矩與力偶：扳手、方向盤 · 3D 力矩工作台（試作） - Physics Lab</title>
+<script src="/phylab/assets/js/torque-kit.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root {
+    --ink: #f4efe6;
+    --muted: rgba(244, 239, 230, 0.62);
+    --dim: rgba(244, 239, 230, 0.38);
+    --glass: rgba(20, 17, 14, 0.66);
+    --line: rgba(255, 245, 230, 0.12);
+    --line-soft: rgba(255, 245, 230, 0.07);
+    --warm: #ffb45c;
+    --warm-2: #ffe0a8;
+    --force: #ff9a3c;
+    --force-2: #5db4ff;
+    --arm: #5db4ff;
+    --sans: "Inter", "Noto Sans TC", "PingFang TC", sans-serif;
+    --tc: "Noto Sans TC", "PingFang TC", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0b09; }
+  body { color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  #stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+  #stage canvas { display: block; width: 100%; height: 100%; outline: none; cursor: grab; touch-action: none; }
+  #stage canvas:active { cursor: grabbing; }
+  .vignette {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(8, 6, 5, 0.72) 0%, rgba(8, 6, 5, 0) 19%),
+      linear-gradient(0deg, rgba(8, 6, 5, 0.84) 0%, rgba(8, 6, 5, 0) 30%),
+      radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(5, 4, 3, 0.45) 100%);
+  }
+
+  .topbar {
+    position: fixed; z-index: 5; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 32px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; }
+  .brand i { width: 8px; height: 8px; border-radius: 50%; background: var(--warm); box-shadow: 0 0 12px var(--warm); transition: .2s; }
+  .topbar .mid { color: var(--dim); }
+  .topbar a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: .15s; }
+  .topbar a:hover { color: var(--ink); border-color: var(--ink); }
+
+  .titleblock { position: fixed; z-index: 4; top: 66px; left: 34px; max-width: 430px; pointer-events: none; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 9px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--warm);
+  }
+  .eyebrow::after { content: ""; width: 30px; height: 1px; background: var(--warm); opacity: .5; }
+  h1 {
+    font-family: var(--tc); font-weight: 900;
+    font-size: clamp(28px, 2.7vw, 40px); line-height: 1.15;
+    letter-spacing: .01em; margin: 11px 0 8px;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65);
+  }
+  .sub { font-size: 12.5px; line-height: 1.75; color: rgba(244, 239, 230, 0.72); margin: 0; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7); }
+
+  .tag {
+    position: absolute; z-index: 3; left: 0; top: 0;
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 11px 6px 9px; border-radius: 10px;
+    background: rgba(14, 12, 10, 0.74);
+    border: 1px solid rgba(255, 245, 230, 0.16);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.85);
+    font-family: var(--mono); font-size: 11px; color: var(--ink);
+    white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s; will-change: transform;
+  }
+  .tag.show { opacity: 1; }
+  .tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--warm)); box-shadow: 0 0 10px var(--c, var(--warm)); }
+  .tag b { font-family: var(--tc); font-weight: 700; font-size: 12px; }
+  .tag::after {
+    content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 16px;
+    background: linear-gradient(180deg, rgba(255, 245, 230, 0.35), transparent);
+  }
+
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow: 0 24px 50px -26px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  }
+
+  /* 左側：俯視示意圖 */
+  .viewpanel {
+    position: fixed; z-index: 4; top: 232px; left: 34px; width: 340px;
+    border-radius: 18px; padding: 13px 15px 12px;
+  }
+  .vp-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 2px; white-space: nowrap;
+  }
+  #vpMode { text-transform: none; letter-spacing: .04em; font-size: 10.5px; color: var(--muted); }
+  #topView { display: block; width: 100%; height: auto; margin-top: 6px; border-radius: 10px; background: #040507; }
+  .vp-foot { margin-top: 7px; font-family: var(--tc); font-size: 10.5px; color: var(--dim); display: flex; justify-content: space-between; gap: 10px; }
+  .vp-foot span { white-space: nowrap; }
+  .vp-foot .vp-probe { color: var(--muted); letter-spacing: .02em; text-transform: none; font-size: 10.5px; }
+  .vp-foot .vp-probe b { color: var(--ink); font-weight: 600; }
+
+  /* 右側 HUD */
+  .hud {
+    position: fixed; z-index: 4; top: 66px; right: 30px; width: 306px;
+    border-radius: 20px; padding: 17px 18px 15px;
+  }
+  .hud-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 12px;
+  }
+  .hud-head .mode-pill {
+    color: var(--warm-2); background: rgba(255, 180, 92, 0.14);
+    border: 1px solid rgba(255, 180, 92, 0.28);
+    padding: 3px 9px; border-radius: 999px; font-family: var(--tc); font-weight: 700;
+    letter-spacing: .06em; font-size: 11px;
+  }
+  .hero {
+    background: rgba(255, 245, 230, 0.045); border: 1px solid var(--line-soft);
+    border-radius: 14px; padding: 11px 14px 12px; margin-bottom: 10px;
+  }
+  .hero .k {
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 5px;
+  }
+  .hero .v {
+    font-family: var(--mono); font-weight: 700; font-size: 29px; line-height: 1.05;
+    letter-spacing: -0.045em; white-space: nowrap; color: var(--warm); transition: color .2s;
+  }
+  .hero .v small { font-family: var(--sans); font-size: 11.5px; color: var(--muted); font-weight: 500; margin-left: 4px; letter-spacing: 0; }
+  .row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding: 7px 2px; border-top: 1px solid var(--line-soft);
+    font-size: 11.5px; color: var(--muted);
+  }
+  .row b { font-family: var(--tc); font-weight: 500; color: rgba(244, 239, 230, 0.82); font-size: 11.5px; }
+  .row .val { font-family: var(--mono); font-weight: 600; font-size: 12px; color: var(--ink); white-space: nowrap; }
+  .formula-box {
+    margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line-soft);
+    text-align: center; color: var(--ink); font-size: 12.5px; overflow: hidden;
+  }
+  .hud-note {
+    margin-top: 9px; padding-top: 10px; border-top: 1px solid var(--line-soft);
+    font-family: var(--tc); font-size: 11px; line-height: 1.65; color: rgba(244, 239, 230, 0.68);
+  }
+  .hud-note b { color: var(--warm-2); font-weight: 700; }
+
+  /* 底部 dock */
+  .dock {
+    position: fixed; z-index: 5; left: 50%; bottom: 24px; transform: translateX(-50%);
+    width: min(980px, calc(100vw - 40px));
+    border-radius: 24px; padding: 14px 18px 15px;
+  }
+  .dock-top { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; flex-wrap: wrap; }
+  .seg { display: flex; gap: 3px; padding: 4px; border-radius: 999px; background: rgba(255, 245, 230, 0.06); border: 1px solid var(--line-soft); }
+  .seg button {
+    appearance: none; cursor: pointer; border: 0; background: transparent; color: var(--muted);
+    padding: 7px 15px; border-radius: 999px; font-family: var(--tc); font-weight: 600; font-size: 12.5px;
+    transition: .16s; white-space: nowrap;
+  }
+  .seg button:hover { color: var(--ink); }
+  .seg button.on { background: linear-gradient(135deg, #ffd08a, #ffab4d); color: #2b1c08; }
+  .chip {
+    appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--muted);
+    border-radius: 999px; padding: 8px 13px; font-family: var(--tc); font-size: 12px; font-weight: 500;
+    transition: .16s; white-space: nowrap;
+  }
+  .chip .box {
+    width: 13px; height: 13px; border-radius: 4px; border: 1.5px solid rgba(255, 245, 230, 0.35);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .chip.on { color: var(--ink); border-color: rgba(255, 180, 92, 0.45); background: rgba(255, 180, 92, 0.12); }
+  .chip.on .box { background: var(--warm); border-color: var(--warm); }
+  .chip.on .box::after {
+    content: ""; width: 7px; height: 4px; border-left: 2px solid #2b1c08; border-bottom: 2px solid #2b1c08;
+    transform: rotate(-45deg) translate(0.5px, -1px);
+  }
+  .reset-btn, .demo-btn {
+    appearance: none; cursor: pointer; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04); color: var(--muted);
+    border-radius: 999px; padding: 7px 12px; font-family: var(--sans); font-size: 11px;
+    transition: .15s; white-space: nowrap;
+  }
+  .reset-btn:hover, .demo-btn:hover { color: var(--ink); border-color: rgba(255, 245, 230, 0.3); }
+  .demo-btn.on { color: var(--ink); border-color: rgba(255, 180, 92, 0.5); background: rgba(255, 180, 92, 0.14); }
+  .dock-hint {
+    margin-left: auto; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--dim); white-space: nowrap;
+  }
+  .sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .slider { min-width: 0; }
+  .slider-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+  .slider-head label { font-family: var(--tc); font-size: 11.5px; color: rgba(244, 239, 230, 0.8); white-space: nowrap; }
+  .slider-head label b { font-family: var(--mono); font-weight: 600; font-size: 11px; }
+  .slider-head output { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--acc, #ffd08a); white-space: nowrap; }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 22px; margin: 0; background: transparent; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px; border-radius: 4px;
+    background: linear-gradient(to right, var(--acc, var(--warm)) 0 var(--pct, 50%), rgba(255, 245, 230, 0.14) var(--pct, 50%) 100%);
+  }
+  input[type="range"]::-moz-range-track {
+    height: 4px; border-radius: 4px;
+    background: linear-gradient(to right, var(--acc, var(--warm)) 0 var(--pct, 50%), rgba(255, 245, 230, 0.14) var(--pct, 50%) 100%);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 16px; height: 16px; margin-top: -6px; border-radius: 50%;
+    background: #fff6e8; border: 0;
+    box-shadow: 0 0 0 3px rgba(255, 245, 230, 0.18), 0 3px 10px rgba(0, 0, 0, 0.5);
+    transition: transform .12s;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 14px; height: 14px; border-radius: 50%; background: #fff6e8; border: 0;
+  }
+  input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
+  .hide { display: none !important; }
+
+  .loading {
+    position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+    background: #0d0b09; color: var(--muted); font-family: var(--mono); font-size: 12px;
+    letter-spacing: .14em; text-transform: uppercase; transition: opacity .5s;
+  }
+  .loading.done { opacity: 0; pointer-events: none; }
+
+  @media (max-width: 1180px) {
+    .hud { width: 272px; right: 20px; }
+    .viewpanel { width: 320px; left: 24px; }
+    .titleblock { left: 24px; }
+  }
+  /* 手機／窄視窗：改成由上往下捲動的區塊排列，沒有任何面板浮在 3D 畫面上 */
+  @media (max-width: 860px) {
+    html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+    body { display: flex; flex-direction: column; min-height: 100dvh; }
+    .topbar { position: static; order: 1; flex: none; padding: 12px 16px 4px; }
+    .topbar .mid { display: none; }
+    .titleblock { position: static; order: 2; flex: none; top: auto; left: auto; max-width: none; padding: 4px 16px 12px; }
+    .eyebrow { font-size: 9.5px; }
+    h1 { font-size: 26px; margin: 6px 0; }
+    .sub { display: block; font-size: 11.5px; line-height: 1.65; }
+    .sub br { display: none; }
+    #stage { position: relative; inset: auto; order: 3; flex: none; width: 100%; height: clamp(300px, 48vh, 440px); }
+    .tag { font-size: 10px; padding: 4px 9px 4px 7px; gap: 6px; }
+    .tag b { font-size: 11px; }
+    .viewpanel { position: static; order: 4; flex: none; width: auto; margin: 12px 16px 0; padding: 11px 12px 10px; border-radius: 16px; }
+    .hud { position: static; order: 5; flex: none; width: auto; margin: 12px 16px 0; padding: 13px 14px 12px; border-radius: 16px; }
+    .hud-note, .formula-box { display: block; }
+    .row { padding: 6px 2px; }
+    .dock { position: static; order: 6; flex: none; transform: none; left: auto; bottom: auto; width: auto; margin: 12px 16px calc(24px + env(safe-area-inset-bottom, 0px)); padding: 12px 12px 13px; border-radius: 18px; }
+    .dock-top { gap: 6px; margin-bottom: 10px; }
+    .seg button { padding: 6px 11px; font-size: 12px; }
+    .reset-btn, .demo-btn { padding: 6px 10px; font-size: 10.5px; }
+    .chip { padding: 6px 10px; font-size: 11px; }
+    .sliders { grid-template-columns: 1fr 1fr !important; gap: 8px 14px; }
+    .dock-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene3d"></canvas>
+  <div class="vignette"></div>
+  <div class="tag" id="tagPivot" style="--c:#cfd6dd"><span class="dot"></span><b>支點</b><span>螺帽中心</span></div>
+  <div class="tag" id="tagForce" style="--c:#ff9a3c"><span class="dot"></span><b>施力 F</b><span id="tagForceTxt">100 N</span></div>
+  <div class="tag" id="tagArm" style="--c:#5db4ff"><span class="dot"></span><b>力臂 l</b><span id="tagArmTxt">0.300 m</span></div>
+  <div class="tag" id="tagFA" style="--c:#ff9a3c"><span class="dot"></span><b>施力 F</b><span id="tagFATxt">50 N</span></div>
+  <div class="tag" id="tagFB" style="--c:#5db4ff"><span class="dot"></span><b>反向 −F</b><span id="tagFBTxt">50 N</span></div>
+  <div class="tag" id="tagD" style="--c:#ffe0a8"><span class="dot"></span><b id="tagDLabel">兩力間距 d</b><span id="tagDTxt">0.40 m</span></div>
+</div>
+
+<header class="topbar">
+  <div class="brand"><i></i>SAMEXPLORER / PHYSICS LAB</div>
+  <div class="mid">MECHANICS · 靜力學</div>
+  <a href="/phylab/mechanics/" target="_blank" rel="noopener">力學分類 ↗</a>
+</header>
+
+<div class="titleblock">
+  <div class="eyebrow">24 — 力學 · 力矩與力偶</div>
+  <h1>力矩與力偶</h1>
+  <p class="sub">同一張工作台、兩件工具：扳手上的力繞著螺帽轉，方向盤上的一對力讓輪子轉。<br>力臂是「支點到作用線的垂直距離」；力偶矩只決於 F 與兩力間距 d。</p>
+</div>
+
+<!-- 左側：俯視示意圖 -->
+<section class="viewpanel glass" aria-label="俯視示意圖">
+  <div class="vp-head">
+    <span>俯視示意圖 · TOP VIEW</span>
+    <span id="vpMode">扳手</span>
+  </div>
+  <canvas id="topView" width="1080" height="600"></canvas>
+  <div class="vp-foot">
+    <span class="vp-probe" id="vpProbe">力臂 l = <b>0.300 m</b></span>
+    <span id="vpNote">依實際比例繪製</span>
+  </div>
+</section>
+
+<!-- 右側 HUD -->
+<section class="hud glass" aria-label="即時讀數">
+  <div class="hud-head">
+    <span>讀數 LIVE</span>
+    <span class="mode-pill" id="modePill">扳手</span>
+  </div>
+  <div class="hero">
+    <div class="k" id="heroLabel">力矩 M（繞螺帽）</div>
+    <div class="v"><span id="heroVal">30.00</span><small id="heroUnit">N·m</small></div>
+  </div>
+  <div class="row"><b id="r1Label">施力 F</b><span class="val" id="r1Val">100 N</span></div>
+  <div class="row"><b id="r2Label">作用點距離 r</b><span class="val" id="r2Val">0.30 m</span></div>
+  <div class="row"><b id="r3Label">施力角 θ</b><span class="val" id="r3Val">90°</span></div>
+  <div class="row"><b id="r4Label">力臂 l = r sinθ</b><span class="val" id="r4Val">0.300 m</span></div>
+  <div class="row"><b id="r5Label">垂直分力 F⊥</b><span class="val" id="r5Val">100 N</span></div>
+  <div class="row"><b id="r6Label">轉動方向</b><span class="val" id="r6Val">逆時針</span></div>
+  <div class="formula-box" id="formula"></div>
+  <div class="hud-note" id="hudNote"></div>
+</section>
+
+<!-- 底部控制座 -->
+<section class="dock glass" aria-label="控制項">
+  <div class="dock-top">
+    <div class="seg" role="tablist" aria-label="模式">
+      <button id="modeWrench" class="on" role="tab">扳手</button>
+      <button id="modeWheel" role="tab">方向盤</button>
+    </div>
+    <button class="chip hide" id="singleHand"><span class="box"></span>只用單手（不考慮力偶）</button>
+    <button class="demo-btn" id="demoBtn">自動示範 <span id="demoTxt">θ</span></button>
+    <button class="reset-btn" id="resetCam">重置視角</button>
+    <button class="reset-btn" id="topBtn">俯視</button>
+    <span class="dock-hint">拖曳旋轉 · 滾輪縮放</span>
+  </div>
+  <div class="sliders" id="sliders">
+    <div class="slider" id="sl_r">
+      <div class="slider-head"><label><b>r</b> 作用點距離</label><output id="rOut">0.30 m</output></div>
+      <input type="range" id="r" min="0.10" max="0.40" step="0.02" value="0.30">
+    </div>
+    <div class="slider" id="sl_F">
+      <div class="slider-head"><label><b>F</b> 施力大小</label><output id="FOut">100 N</output></div>
+      <input type="range" id="F" min="10" max="200" step="10" value="100">
+    </div>
+    <div class="slider" id="sl_theta">
+      <div class="slider-head"><label><b>θ</b> 施力角（與柄的夾角）</label><output id="thetaOut">90°</output></div>
+      <input type="range" id="theta" min="0" max="180" step="5" value="90">
+    </div>
+    <div class="slider" id="sl_wF">
+      <div class="slider-head"><label><b>F</b> 每手施力</label><output id="wFOut">50 N</output></div>
+      <input type="range" id="wF" min="10" max="100" step="5" value="50">
+    </div>
+    <div class="slider" id="sl_R">
+      <div class="slider-head"><label><b>R</b> 方向盤半徑</label><output id="ROut">0.20 m</output></div>
+      <input type="range" id="R" min="0.12" max="0.28" step="0.01" value="0.20">
+    </div>
+    <div class="slider" id="sl_alpha">
+      <div class="slider-head"><label><b>α</b> 握點轉角</label><output id="alphaOut">30°</output></div>
+      <input type="range" id="alpha" min="0" max="360" step="10" value="30">
+    </div>
+  </div>
+</section>
+
+<div class="loading" id="loading">正在架好力矩工作台…</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const qs = new URLSearchParams(location.search);
+const STILL = qs.get('still') === '1';
+const el = id => document.getElementById(id);
+
+// 物理全部住在 /phylab/assets/js/torque-kit.js（Node 可讀，verify-torque-lab.js 直接驗）
+const {
+  clamp, snapParam, wrenchGeometry, wheelGeometry, LIMITS,
+} = window.TorqueKit;
+
+const state = {
+  mode: qs.get('mode') === 'wheel' ? 'wheel' : 'wrench',
+  r: snapParam(qs.get('r'), LIMITS.r.min, LIMITS.r.max, LIMITS.r.step, LIMITS.r.def),
+  F: snapParam(qs.get('F'), LIMITS.F.min, LIMITS.F.max, LIMITS.F.step, LIMITS.F.def),
+  theta: snapParam(qs.get('theta'), LIMITS.theta.min, LIMITS.theta.max, LIMITS.theta.step, LIMITS.theta.def),
+  wF: snapParam(qs.get('wF'), LIMITS.wF.min, LIMITS.wF.max, LIMITS.wF.step, LIMITS.wF.def),
+  R: snapParam(qs.get('R'), LIMITS.R.min, LIMITS.R.max, LIMITS.R.step, LIMITS.R.def),
+  alpha: snapParam(qs.get('alpha'), LIMITS.alpha.min, LIMITS.alpha.max, LIMITS.alpha.step, LIMITS.alpha.def),
+  hands: qs.get('hands') === 'single' ? 'single' : 'double',
+};
+if (state.hands === 'single' && qs.get('hands') == null) state.hands = 'double';
+
+// 給瀏覽器 console / 驗證器用
+window.__torque = window.TorqueKit;
+
+// ---------- 3D 常數（公尺） ----------
+const MAT_Y = 0.06;
+const WRENCH_Y = MAT_Y + 0.07;
+const FY = WRENCH_Y + 0.035;          // 力和力臂的繪圖平面（略高於扳手柄）
+const HANDLE_END = 0.56;
+const F_SCALE = 0.0018;               // N → 公尺（3D 箭頭長度）
+const WHEEL_Y = 0.82;
+const WHEEL_Z = -0.14;
+const WHEEL_TILT = -0.34;             // 方向盤面往後仰，軸心朝上與朝前
+const WHEEL_TUBE = 0.022;
+const MIN_ARROW = 0.012;
+
+// ---------- renderer / scene ----------
+const sceneCanvas = el('scene3d');
+const stageEl = el('stage');
+function stageSize() {
+  const r = stageEl.getBoundingClientRect();
+  return { w: Math.max(1, r.width), h: Math.max(1, r.height) };
+}
+const renderer = new THREE.WebGLRenderer({ canvas: sceneCanvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: STILL });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const _initSize = stageSize();
+renderer.setSize(_initSize.w, _initSize.h, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0907);
+scene.fog = new THREE.Fog(0x0b0907, 4.6, 11);
+
+const camera = new THREE.PerspectiveCamera(30, _initSize.w / _initSize.h, 0.05, 60);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.enablePan = false;
+controls.minDistance = 0.75;
+controls.maxDistance = 6;
+controls.minPolarAngle = 0.12;
+controls.maxPolarAngle = Math.PI / 2 - 0.02;
+controls.rotateSpeed = 0.8;
+
+let userTouched = false;
+let faceOn = false;
+
+function snapView(pos, target) {
+  const was = controls.enableDamping;
+  controls.enableDamping = false;
+  controls.update();
+  controls.target.copy(target);
+  camera.position.copy(pos);
+  controls.update();
+  controls.enableDamping = was;
+}
+
+function homeCamera() {
+  faceOn = false;
+  userTouched = false;
+  const { w, h } = stageSize();
+  const aspect = Math.max(0.4, w / h);
+  const narrow = aspect < 0.9;
+  camera.fov = narrow ? 38 : 30;
+  camera.updateProjectionMatrix();
+  const fovNow = camera.fov * Math.PI / 180;
+  let target, dir, baseDist, halfW;
+  if (state.mode === 'wrench') {
+    target = new THREE.Vector3(0.22, 0.17, -0.02);
+    dir = new THREE.Vector3(1.0, 1.5, 2.3).normalize();
+    baseDist = 2.15;
+    halfW = narrow ? 0.66 : 1.06;
+  } else {
+    target = new THREE.Vector3(0.0, 0.80, -0.14);
+    dir = new THREE.Vector3(0.78, 0.85, 2.35).normalize();
+    baseDist = 2.3;
+    halfW = narrow ? 0.56 : 1.05;
+  }
+  const distFit = halfW / (Math.tan(fovNow / 2) * aspect) * 1.04;
+  const d = clamp(Math.max(baseDist, distFit), 1.1, 5.6);
+  snapView(target.clone().addScaledVector(dir, d), target);
+  controls.maxDistance = Math.max(6, d * 1.4);
+}
+
+function faceView() {
+  faceOn = true;
+  userTouched = true;
+  const { w, h } = stageSize();
+  const aspect = Math.max(0.4, w / h);
+  const narrow = aspect < 0.9;
+  camera.fov = narrow ? 38 : 30;
+  camera.updateProjectionMatrix();
+  const fovNow = camera.fov * Math.PI / 180;
+  if (state.mode === 'wrench') {
+    // 由上往下看：看得到力臂是「垂直距離」
+    const target = new THREE.Vector3(0.24, 0.12, 0.02);
+    const halfW = narrow ? 0.78 : 0.82;
+    const dist = clamp(halfW / (Math.tan(fovNow / 2) * aspect) * 1.04, 1.0, 4.2);
+    snapView(target.clone().add(new THREE.Vector3(0, dist, 0.04)), target);
+  } else {
+    // 沿著方向盤軸心看：看到完整的圓與兩支切線力
+    wheelGroup.updateMatrixWorld(true);
+    const target = wheelGroup.position.clone();
+    const axis = new THREE.Vector3(0, 0, 1).applyQuaternion(wheelGroup.quaternion).normalize();
+    const halfW = narrow ? 0.70 : 0.80;
+    const dist = clamp(halfW / (Math.tan(fovNow / 2) * aspect) * 1.04, 1.1, 4.2);
+    snapView(target.clone().addScaledVector(axis, dist), target);
+  }
+}
+
+controls.addEventListener('start', () => { userTouched = true; faceOn = false; });
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+scene.environment = envRT.texture;
+scene.environmentIntensity = 0.42;
+
+// ---------- lights ----------
+scene.add(new THREE.HemisphereLight(0xffe6cc, 0x1a130d, 0.42));
+const key = new THREE.DirectionalLight(0xfff0dc, 2.5);
+key.position.set(-2.6, 4.4, 3.4);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.camera.left = -3;
+key.shadow.camera.right = 3;
+key.shadow.camera.top = 3;
+key.shadow.camera.bottom = -3;
+key.shadow.camera.near = 0.2;
+key.shadow.camera.far = 14;
+key.shadow.bias = -0.0004;
+key.shadow.normalBias = 0.02;
+key.shadow.radius = 4;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0x9db8ff, 0.5);
+fill.position.set(3.4, 2.0, -2.2);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffb066, 0.3);
+rim.position.set(-1.2, 1.6, -3.6);
+scene.add(rim);
+
+// ---------- textures ----------
+function woodTexture(baseColors, opts) {
+  opts = opts || {};
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 1024;
+  const g = c.getContext('2d');
+  let seed = opts.seed || 1337;
+  const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const base = g.createLinearGradient(0, 0, 1024, 1024);
+  base.addColorStop(0, baseColors[0]);
+  base.addColorStop(0.5, baseColors[1]);
+  base.addColorStop(1, baseColors[2]);
+  g.fillStyle = base; g.fillRect(0, 0, 1024, 1024);
+  if (opts.planks) {
+    for (let y = 0; y <= 1024; y += 256) {
+      g.strokeStyle = 'rgba(10, 6, 4, 0.55)'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke();
+    }
+  }
+  for (let i = 0; i < (opts.grain || 260); i++) {
+    const y0 = rnd() * 1024;
+    const amp = 2 + rnd() * (opts.amp || 15);
+    const alpha = 0.025 + rnd() * 0.065;
+    g.strokeStyle = rnd() > 0.45 ? `rgba(12, 7, 4, ${alpha})` : `rgba(${opts.light || '120, 80, 48'}, ${alpha * 0.7})`;
+    g.lineWidth = 0.6 + rnd() * 2.0;
+    g.beginPath();
+    for (let x = 0; x <= 1024; x += 32) {
+      const y = y0 + Math.sin(x * 0.006 + i * 1.7) * amp + Math.sin(x * 0.019 + i) * amp * 0.35;
+      if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return tex;
+}
+const tableTex = woodTexture(['#3a281b', '#332317', '#2a1c12'], { seed: 1337, planks: true });
+tableTex.repeat.set(0.6, 0.6);
+const table = new THREE.Mesh(
+  new THREE.PlaneGeometry(16, 14),
+  new THREE.MeshStandardMaterial({ map: tableTex, roughness: 0.68, metalness: 0.03, envMapIntensity: 0.3 })
+);
+table.rotation.x = -Math.PI / 2;
+table.receiveShadow = true;
+scene.add(table);
+
+const matMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(2.6, 0.06, 2.0),
+  new THREE.MeshStandardMaterial({ color: 0x1b1f1d, roughness: 0.9, metalness: 0.08, envMapIntensity: 0.3 })
+);
+matMesh.position.set(0.12, 0.03, -0.1);
+matMesh.receiveShadow = true; matMesh.castShadow = true;
+scene.add(matMesh);
+
+// ---------- materials ----------
+const brass = new THREE.MeshStandardMaterial({ color: 0xc9954a, metalness: 0.95, roughness: 0.28, envMapIntensity: 1.1 });
+const darkMetal = new THREE.MeshStandardMaterial({ color: 0x22252a, metalness: 0.72, roughness: 0.38, envMapIntensity: 0.85 });
+const blackAnod = new THREE.MeshStandardMaterial({ color: 0x141518, metalness: 0.55, roughness: 0.42, envMapIntensity: 0.8 });
+const steel = new THREE.MeshStandardMaterial({ color: 0xb8c0c8, metalness: 0.9, roughness: 0.26, envMapIntensity: 1.15 });
+const chromeDark = new THREE.MeshStandardMaterial({ color: 0x6c737c, metalness: 0.9, roughness: 0.3, envMapIntensity: 1.0 });
+const leather = new THREE.MeshStandardMaterial({ color: 0x1c1d20, metalness: 0.15, roughness: 0.78, envMapIntensity: 0.4 });
+const lineOrange = new THREE.LineDashedMaterial({ color: 0xffb45c, dashSize: 0.03, gapSize: 0.022, transparent: true, opacity: 0.7 });
+const lineBlue = new THREE.LineDashedMaterial({ color: 0x5db4ff, dashSize: 0.03, gapSize: 0.022, transparent: true, opacity: 0.9 });
+
+// ---------- 尺規貼圖（放在檯面上看 r） ----------
+function rulerTexture() {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 120;
+  const g = c.getContext('2d');
+  g.fillStyle = '#1a1c1f'; g.fillRect(0, 0, 1024, 120);
+  g.fillStyle = '#aeb4bb';
+  for (let cm = 0; cm <= 50; cm++) {
+    const x = 20 + cm / 50 * 980;
+    const len = cm % 10 === 0 ? 46 : cm % 5 === 0 ? 32 : 20;
+    g.fillRect(x - 1, 0, 2, len);
+    if (cm % 10 === 0) {
+      g.font = '600 26px "JetBrains Mono", monospace';
+      g.textAlign = 'center';
+      g.fillText(String(cm), x, 82);
+      if (cm > 0) g.fillText('cm', x, 108);
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return tex;
+}
+const ruler = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.56, 0.066),
+  new THREE.MeshBasicMaterial({ map: rulerTexture() })
+);
+ruler.rotation.x = -Math.PI / 2;
+// 刻度 0..50 cm 對齊世界 x = 0..0.50 m（r 的起點是螺帽中心 x = 0）
+ruler.position.set(0.25102, MAT_Y + 0.001, 0.17);
+ruler.scale.x = 0.522449 / 0.56;
+scene.add(ruler);
+
+// ---------- 3D 箭頭 ----------
+function makeArrow(color, opacity) {
+  const mat = new THREE.MeshBasicMaterial({
+    color, toneMapped: false,
+    transparent: opacity != null && opacity < 1, opacity: opacity == null ? 1 : opacity,
+  });
+  const g = new THREE.Group();
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 10), mat);
+  const head = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.07, 16), mat);
+  shaft.castShadow = true; head.castShadow = true;
+  g.add(shaft); g.add(head);
+  g.userData = { shaft, head, mat };
+  return g;
+}
+const _up = new THREE.Vector3(0, 1, 0);
+function setArrow(g, start, dir, len) {
+  if (len < MIN_ARROW) { g.visible = false; return; }
+  g.visible = true;
+  const d = dir.clone().normalize();
+  const headLen = Math.min(0.07, len * 0.42);
+  const shaftLen = Math.max(0.001, len - headLen);
+  const q = new THREE.Quaternion().setFromUnitVectors(_up, d);
+  const { shaft, head } = g.userData;
+  shaft.scale.set(1, shaftLen, 1);
+  shaft.position.copy(start).addScaledVector(d, shaftLen / 2);
+  shaft.quaternion.copy(q);
+  head.scale.set(1, headLen / 0.07, 1);
+  head.position.copy(start).addScaledVector(d, shaftLen + headLen / 2);
+  head.quaternion.copy(q);
+}
+
+// ---------- 圓弧箭頭（轉動方向） ----------
+function makeSpinArrow(color, arcR, tube, arcStart, arcSpan) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.6, roughness: 0.4, metalness: 0.15 });
+  const pts = [];
+  const N = 48;
+  for (let i = 0; i <= N; i++) {
+    const a = arcStart + arcSpan * i / N;
+    pts.push(new THREE.Vector3(Math.cos(a) * arcR, Math.sin(a) * arcR, 0));
+  }
+  const tubeMesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 64, tube, 8, false), mat);
+  g.add(tubeMesh);
+  const endA = arcStart + arcSpan;
+  const end = pts[pts.length - 1];
+  const tangent = new THREE.Vector3(-Math.sin(endA), Math.cos(endA), 0).normalize();
+  const head = new THREE.Mesh(new THREE.ConeGeometry(tube * 2.6, tube * 7, 14), mat);
+  head.quaternion.setFromUnitVectors(_up, tangent);
+  head.position.copy(end).addScaledVector(tangent, tube * 2.5);
+  g.add(head);
+  return g;
+}
+
+// ==========================================================================
+// 扳手（模式一）
+// ==========================================================================
+const wrenchRoot = new THREE.Group();
+scene.add(wrenchRoot);
+
+// 螺帽 + 螺栓
+const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.045, 6), brass);
+nut.position.set(0, MAT_Y + 0.0225, 0);
+nut.castShadow = true; nut.receiveShadow = true;
+wrenchRoot.add(nut);
+const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.09, 20), steel);
+bolt.position.set(0, MAT_Y + 0.045, 0);
+bolt.castShadow = true;
+wrenchRoot.add(bolt);
+
+// 扳手：環 + 柄
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.021, 16, 40), chromeDark);
+ring.rotation.x = Math.PI / 2;
+ring.position.set(0, WRENCH_Y, 0);
+ring.castShadow = true; ring.receiveShadow = true;
+wrenchRoot.add(ring);
+const handle = new THREE.Mesh(new THREE.BoxGeometry(HANDLE_END - 0.06, 0.034, 0.06), chromeDark);
+handle.position.set((HANDLE_END + 0.06) / 2, WRENCH_Y, 0);
+handle.castShadow = true; handle.receiveShadow = true;
+wrenchRoot.add(handle);
+const handleEnd = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.036, 24), chromeDark);
+handleEnd.position.set(HANDLE_END, WRENCH_Y, 0);
+handleEnd.castShadow = true;
+wrenchRoot.add(handleEnd);
+// 握把膠條
+for (let i = 0; i < 4; i++) {
+  const band = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.036, 0.062), blackAnod);
+  band.position.set(0.40 + i * 0.038, WRENCH_Y, 0);
+  wrenchRoot.add(band);
+}
+
+// 三個力箭頭：總力 F（橘）、F⊥（黃）、F∥（灰）
+const arrowF = makeArrow(0xff9a3c);
+const arrowFperp = makeArrow(0xffd166);
+const arrowFpar = makeArrow(0x8a919b, 0.75);
+wrenchRoot.add(arrowF, arrowFperp, arrowFpar);
+
+// 作用線（虛線）
+const lineMatAct = lineOrange.clone();
+const actLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), lineMatAct);
+wrenchRoot.add(actLine);
+// 力臂（藍虛線）+ 直角記號
+const armRod = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0065, 1, 10), new THREE.MeshBasicMaterial({ color: 0x5db4ff, transparent: true, opacity: 0.9, toneMapped: false }));
+wrenchRoot.add(armRod);
+const rightAngle = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0x5db4ff, transparent: true, opacity: 0.85 }));
+wrenchRoot.add(rightAngle);
+
+// 繞螺帽的旋轉箭頭（在檯面上）
+const spinWrench = makeSpinArrow(0xffd08a, 0.135, 0.0075, -Math.PI * 0.12, Math.PI * 1.38);
+spinWrench.rotation.x = -Math.PI / 2;
+spinWrench.position.set(0, MAT_Y + 0.014, 0);
+wrenchRoot.add(spinWrench);
+
+// ==========================================================================
+// 方向盤（模式二）
+// ==========================================================================
+const wheelGroup = new THREE.Group();
+wheelGroup.position.set(0, WHEEL_Y, WHEEL_Z);
+wheelGroup.rotation.x = WHEEL_TILT;
+wheelGroup.visible = false;
+scene.add(wheelGroup);
+
+// 支撐立柱與底座（在世界座標，不跟著盤面傾斜；只在方向盤模式顯示）
+const wheelStand = new THREE.Group();
+scene.add(wheelStand);
+const basePlate = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.05, 0.3), darkMetal);
+basePlate.position.set(0, MAT_Y + 0.025, WHEEL_Z - 0.42);
+basePlate.castShadow = true; basePlate.receiveShadow = true;
+wheelStand.add(basePlate);
+{
+  const hubWorld = new THREE.Vector3(0, WHEEL_Y, WHEEL_Z - 0.02);
+  const footWorld = new THREE.Vector3(0, MAT_Y + 0.06, WHEEL_Z - 0.42);
+  const v = hubWorld.clone().sub(footWorld);
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.046, v.length(), 18), darkMetal);
+  post.position.copy(footWorld).addScaledVector(v, 0.5);
+  post.quaternion.setFromUnitVectors(_up, v.clone().normalize());
+  post.castShadow = true;
+  wheelStand.add(post);
+}
+
+const wheelBody = new THREE.Group();
+wheelGroup.add(wheelBody);
+const gripGroup = new THREE.Group();
+wheelGroup.add(gripGroup);
+
+let rimMesh = null;
+let spokeMeshes = [];
+const hubMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.055, 28), brass);
+hubMesh.rotation.x = Math.PI / 2;
+hubMesh.position.z = 0.012;
+hubMesh.castShadow = true;
+wheelBody.add(hubMesh);
+
+let builtR = null;
+function rebuildWheel(R) {
+  if (builtR === R && rimMesh) return;
+  builtR = R;
+  if (rimMesh) { wheelBody.remove(rimMesh); rimMesh.geometry.dispose(); }
+  for (const s of spokeMeshes) { wheelBody.remove(s); s.geometry.dispose(); }
+  spokeMeshes = [];
+  rimMesh = new THREE.Mesh(new THREE.TorusGeometry(R, WHEEL_TUBE, 18, 72), leather);
+  rimMesh.castShadow = true; rimMesh.receiveShadow = true;
+  wheelBody.add(rimMesh);
+  const Ls = Math.max(0.05, R - 0.04);
+  const c = 0.04 + Ls / 2;
+  const specs = [
+    { geo: new THREE.BoxGeometry(Ls, 0.026, 0.014), x: c, y: 0 },
+    { geo: new THREE.BoxGeometry(Ls, 0.026, 0.014), x: -c, y: 0 },
+    { geo: new THREE.BoxGeometry(0.026, Ls, 0.014), x: 0, y: -c },
+  ];
+  for (const sp of specs) {
+    const m = new THREE.Mesh(sp.geo, blackAnod);
+    m.position.set(sp.x, sp.y, 0);
+    m.castShadow = true;
+    wheelBody.add(m);
+    spokeMeshes.push(m);
+  }
+}
+
+// 輪面上的旋轉箭頭（跟著盤面、但不隨握點 α 轉）
+const spinWheel = makeSpinArrow(0xffd08a, 0.42, 0.034, -Math.PI * 0.12, Math.PI * 1.38);
+spinWheel.position.z = 0.035;
+wheelBody.add(spinWheel);
+
+// 雙手：握點 + 切線力箭頭 + 作用線
+const gripA = new THREE.Mesh(new THREE.SphereGeometry(0.032, 20, 16), new THREE.MeshStandardMaterial({ color: 0xff9a3c, emissive: 0xff9a3c, emissiveIntensity: 0.5, roughness: 0.35 }));
+const gripB = new THREE.Mesh(new THREE.SphereGeometry(0.032, 20, 16), new THREE.MeshStandardMaterial({ color: 0x5db4ff, emissive: 0x5db4ff, emissiveIntensity: 0.5, roughness: 0.35 }));
+gripA.castShadow = true; gripB.castShadow = true;
+gripGroup.add(gripA, gripB);
+
+const arrowA = makeArrow(0xff9a3c);
+const arrowB = makeArrow(0x5db4ff);
+gripGroup.add(arrowA, arrowB);
+
+const actA = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), lineOrange.clone());
+const actB = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineDashedMaterial({ color: 0x5db4ff, dashSize: 0.03, gapSize: 0.022, transparent: true, opacity: 0.7 }));
+gripGroup.add(actA, actB);
+
+// 兩力間距 d（A–B 直徑虛線）或單手的力臂 R（中心→A）
+const dLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineDashedMaterial({ color: 0xffe0a8, dashSize: 0.03, gapSize: 0.022, transparent: true, opacity: 0.85 }));
+const rLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), lineBlue.clone());
+gripGroup.add(dLine, rLine);
+
+// ---------- 更新 3D ----------
+let W = null, WH = null;
+const _p = new THREE.Vector3(), _q = new THREE.Vector3(), _d = new THREE.Vector3(), _e1 = new THREE.Vector3(), _e2 = new THREE.Vector3();
+function setRod(mesh, a, b) {
+  const dv = b.clone().sub(a);
+  const len = dv.length();
+  if (len < 1e-6) { mesh.visible = false; return; }
+  mesh.visible = true;
+  mesh.scale.set(1, len, 1);
+  mesh.position.copy(a).addScaledVector(dv, 0.5);
+  mesh.quaternion.setFromUnitVectors(_up, dv.normalize());
+}
+
+function updateWrench3D(st) {
+  const P = new THREE.Vector3(st.point.x, FY, st.point.z);
+  const dir = new THREE.Vector3(st.dirVec.x, 0, st.dirVec.z);
+  const perp = new THREE.Vector3(st.perpVec.x, 0, st.perpVec.z);
+  const par = new THREE.Vector3(st.cos, 0, 0);
+  const lenF = st.F * F_SCALE;
+  const lenP = Math.abs(st.Fperp) * F_SCALE;
+  const lenPar = Math.abs(st.Fpar) * F_SCALE;
+
+  setArrow(arrowF, P, dir, lenF);
+  // 分力只有在兩個分量都存在、而且都不是「等於 F 本身」時才畫，
+  // 免得 θ = 90°（F⊥ = F）或 θ = 0°/180°（F∥ = F）時兩個箭頭完全重疊。
+  const showComp = st.Fperp > 1e-6 && Math.abs(st.Fpar) > 1e-6;
+  setArrow(arrowFperp, P.clone().add(new THREE.Vector3(0, 0.002, 0)), perp, lenP);
+  const parDir = st.Fpar >= 0 ? par : par.clone().multiplyScalar(-1);
+  setArrow(arrowFpar, P.clone().add(new THREE.Vector3(0, -0.002, 0)), parDir, lenPar);
+  if (!showComp) { arrowFperp.visible = false; arrowFpar.visible = false; }
+
+  // 作用線：通過 P 沿著 dir 兩側延伸
+  const ext = Math.max(0.34, lenF + 0.12);
+  const a = P.clone().addScaledVector(dir, -ext);
+  const b = P.clone().addScaledVector(dir, ext);
+  actLine.geometry.setFromPoints([a, b]);
+  actLine.computeLineDistances();
+
+  // 力臂：支點 → 垂足（力臂為 0 時隱藏）
+  const O = new THREE.Vector3(0, FY, 0);
+  const Q = new THREE.Vector3(st.foot.x, FY, st.foot.z);
+  const showArm = st.arm > 0.004;
+  rightAngle.visible = showArm && st.arm > 0.035;
+  if (showArm) {
+    setRod(armRod, O.clone().add(new THREE.Vector3(0, 0.006, 0)), Q.clone().add(new THREE.Vector3(0, 0.006, 0)));
+  } else {
+    armRod.visible = false;
+  }
+  if (rightAngle.visible) {
+    _e1.copy(O).sub(Q).normalize();          // 垂足 → 支點
+    _e2.copy(dir);                           // 作用線方向
+    const s = 0.032;
+    const p1 = Q.clone().addScaledVector(_e1, s);
+    const p2 = p1.clone().addScaledVector(_e2, s);
+    const p3 = Q.clone().addScaledVector(_e2, s);
+    rightAngle.geometry.setFromPoints([p1, p2, p3]);
+    rightAngle.computeLineDistances();
+  }
+
+  spinWrench.visible = st.dir !== 'none';
+}
+
+function updateWheel3D(st) {
+  rebuildWheel(st.R);
+  // ⚠️ 不要把 gripGroup 再轉一次 α：st.A、st.dirA 已經是由 kit 轉過 α 的輪面座標，
+  //    兩邊都轉會變成 2α（α = 270° 時握點跑到左邊）。
+  gripGroup.rotation.z = 0;
+  spinWheel.scale.set(st.R, st.R, st.R);
+  spinWheel.visible = st.dir !== 'none';
+
+  const zOff = 0.03;
+  const A = new THREE.Vector3(st.A.u, st.A.v, zOff);
+  const B = new THREE.Vector3(st.B.u, st.B.v, zOff);
+  const dA = new THREE.Vector3(st.dirA.u, st.dirA.v, 0);
+  const dB = new THREE.Vector3(st.dirB.u, st.dirB.v, 0);
+  const len = st.F * F_SCALE;
+
+  gripA.position.copy(A);
+  gripB.position.copy(B);
+  gripB.visible = st.couple;
+  setArrow(arrowA, A.clone().addScaledVector(dA, 0.035), dA, len);
+  arrowB.visible = st.couple;
+  if (st.couple) setArrow(arrowB, B.clone().addScaledVector(dB, 0.035), dB, len);
+
+  // 作用線（通過握點的切線方向）
+  const ext = Math.max(0.2, len + 0.1);
+  actA.geometry.setFromPoints([
+    A.clone().addScaledVector(dA, -ext),
+    A.clone().addScaledVector(dA, ext),
+  ]);
+  actA.computeLineDistances();
+  actB.visible = st.couple;
+  if (st.couple) {
+    actB.geometry.setFromPoints([
+      B.clone().addScaledVector(dB, -ext),
+      B.clone().addScaledVector(dB, ext),
+    ]);
+    actB.computeLineDistances();
+  }
+
+  dLine.visible = st.couple;
+  rLine.visible = !st.couple;
+  if (st.couple) {
+    dLine.geometry.setFromPoints([A.clone().add(new THREE.Vector3(0, 0, -0.008)), B.clone().add(new THREE.Vector3(0, 0, -0.008))]);
+    dLine.computeLineDistances();
+  } else {
+    rLine.geometry.setFromPoints([new THREE.Vector3(0, 0, zOff - 0.008), A.clone().add(new THREE.Vector3(0, 0, -0.008))]);
+    rLine.computeLineDistances();
+  }
+}
+
+// ---------- 3D 標籤 ----------
+wheelGroup.updateMatrixWorld(true);
+const tagEls = {
+  pivot: el('tagPivot'), force: el('tagForce'), arm: el('tagArm'),
+  fa: el('tagFA'), fb: el('tagFB'), d: el('tagD'),
+};
+const tagAnchors = [
+  { key: 'pivot', el: tagEls.pivot, getPos: () => new THREE.Vector3(-0.02, MAT_Y + 0.02, 0.1), show: () => state.mode === 'wrench' },
+  { key: 'force', el: tagEls.force, getPos: () => {
+      const dir = new THREE.Vector3(W.dirVec.x, 0, W.dirVec.z);
+      const len = Math.max(W.F * F_SCALE, 0.05) * 0.55;
+      return new THREE.Vector3(W.point.x, FY, W.point.z).addScaledVector(dir, len).add(new THREE.Vector3(0, 0.07, 0));
+    }, show: () => state.mode === 'wrench' },
+  { key: 'arm', el: tagEls.arm, getPos: () => {
+      // 放在力臂中點、往作用點的反側挪一點，避免和「支點」標籤疊在一起
+      const mx = W.foot.x * 0.5, mz = W.foot.z * 0.5;
+      let ax = W.foot.x, az = W.foot.z;
+      const al = Math.hypot(ax, az) || 1; ax /= al; az /= al;
+      let nx = az, nz = -ax;            // 與力臂垂直（θ = 90° 時朝 −z 上方）
+      if ((W.point.x - mx) * nx + (W.point.z - mz) * nz > 1e-6) { nx = -nx; nz = -nz; }
+      return new THREE.Vector3(mx + nx * 0.07, FY + 0.02, mz + nz * 0.07);
+    }, show: () => state.mode === 'wrench' && W.arm > 0.02 },
+  { key: 'fa', el: tagEls.fa, getPos: () => {
+      wheelGroup.updateMatrixWorld(true);
+      const dirLen = Math.max(WH.F * F_SCALE, 0.05) * 0.55;
+      return gripGroup.localToWorld(new THREE.Vector3(WH.A.u + WH.dirA.u * dirLen, WH.A.v + WH.dirA.v * dirLen, 0.07));
+    }, show: () => state.mode === 'wheel' },
+  { key: 'fb', el: tagEls.fb, getPos: () => {
+      wheelGroup.updateMatrixWorld(true);
+      const dirLen = Math.max(WH.F * F_SCALE, 0.05) * 0.55;
+      return gripGroup.localToWorld(new THREE.Vector3(WH.B.u + WH.dirB.u * dirLen, WH.B.v + WH.dirB.v * dirLen, 0.07));
+    }, show: () => state.mode === 'wheel' && WH.couple },
+  { key: 'd', el: tagEls.d, getPos: () => {
+      wheelGroup.updateMatrixWorld(true);
+      return gripGroup.localToWorld(new THREE.Vector3(0, 0, 0.08));
+    }, show: () => state.mode === 'wheel' },
+];
+
+const _v = new THREE.Vector3();
+function updateTags() {
+  // 標籤住在 #stage 裡，座標用 stage 的本地座標
+  const sR = stageEl.getBoundingClientRect();
+  const w = Math.max(1, sR.width), h = Math.max(1, sR.height);
+  const localRect = r => {
+    if (!r || !r.width) return { width: 0, left: 0, right: 0, top: 0, bottom: 0 };
+    return { width: r.width, left: r.left - sR.left, right: r.right - sR.left, top: r.top - sR.top, bottom: r.bottom - sR.top };
+  };
+  const pR = localRect(document.querySelector('.viewpanel').getBoundingClientRect());
+  const hR = localRect(document.querySelector('.hud').getBoundingClientRect());
+  const placed = [];
+  const boxHit = (l, r, tp, bt, q) => q.width > 0 && r > q.left - 6 && l < q.right + 6 && bt > q.top - 6 && tp < q.bottom + 6;
+  for (const t of tagAnchors) {
+    const show = t.show();
+    if (!show) { t.el.classList.remove('show'); continue; }
+    _v.copy(t.getPos()).project(camera);
+    const visible = _v.z < 1 && _v.z > -1;
+    if (!visible) { t.el.classList.remove('show'); continue; }
+    const x = (_v.x * 0.5 + 0.5) * w;
+    const y = (-_v.y * 0.5 + 0.5) * h;
+    const tw = t.el.offsetWidth || 140, th = t.el.offsetHeight || 28;
+    let bottom = y - 10;
+    let cx = x;
+    let left = cx - tw / 2, right = cx + tw / 2, top = bottom - th;
+    if (boxHit(left, right, top, bottom, pR)) { cx = pR.right + 8 + tw / 2; left = cx - tw / 2; right = cx + tw / 2; }
+    if (boxHit(left, right, top, bottom, hR)) { cx = hR.left - 8 - tw / 2; left = cx - tw / 2; right = cx + tw / 2; }
+    cx = clamp(cx, tw / 2 + 6, w - tw / 2 - 6);
+    bottom = clamp(bottom, th + 12, h - 8);
+
+    // 候選位置：原點、上、下、右、左、斜角；挑第一個不壓面板／不壓其他標籤的
+    const cands = [
+      [0, 0], [0, -(th + 8)], [0, th + 8], [tw + 10, 0], [-(tw + 10), 0],
+      [tw + 10, -(th + 8)], [-(tw + 10), -(th + 8)],
+    ];
+    let chosen = null;
+    for (const [dx, dy] of cands) {
+      let l = cx + dx - tw / 2, r = cx + dx + tw / 2;
+      let bt = bottom + dy, tp = bt - th;
+      if (l < 6 || r > w - 6 || tp < 8 || bt > h - 6) continue;
+      if (boxHit(l, r, tp, bt, pR) || boxHit(l, r, tp, bt, hR)) continue;
+      if (placed.some(q => r > q.left - 6 && l < q.right + 6 && bt > q.top - 6 && tp < q.bottom + 6)) continue;
+      chosen = { cx: cx + dx, bottom: bt, left: l, right: r, top: tp };
+      break;
+    }
+    if (!chosen) {
+      // 固定候選都不行時（例如 1100px 時標籤擠在左欄與 HUD 之間），
+      // 逐一貼到每個障礙物的右／左／上／下再試一次。
+      const obs = [
+        { width: pR.width, left: pR.left, right: pR.right, top: pR.top, bottom: pR.bottom },
+        { width: hR.width, left: hR.left, right: hR.right, top: hR.top, bottom: hR.bottom },
+        ...placed.map(q => ({ width: 1, left: q.left, right: q.right, top: q.top, bottom: q.bottom })),
+      ].filter(o => o.width > 0);
+      const test = (c) => {
+        const l = c.cx - tw / 2, r = c.cx + tw / 2, tp = c.bottom - th, bt = c.bottom;
+        if (l < 6 || r > w - 6 || tp < 8 || bt > h - 6) return false;
+        return !obs.some(o => r > o.left - 6 && l < o.right + 6 && bt > o.top - 6 && tp < o.bottom + 6);
+      };
+      for (const o of obs) {
+        const tries = [
+          { cx: o.right + 8 + tw / 2, bottom },
+          { cx: o.left - 8 - tw / 2, bottom },
+          { cx, bottom: o.top - 8 },
+          { cx, bottom: o.bottom + 8 + th },
+        ];
+        for (const c of tries) {
+          if (test(c)) { chosen = { cx: c.cx, bottom: c.bottom, left: c.cx - tw / 2, right: c.cx + tw / 2, top: c.bottom - th }; break; }
+        }
+        if (chosen) break;
+      }
+    }
+    if (!chosen) chosen = { cx, bottom, left, right, top };
+    placed.push(chosen);
+    t.el.style.transform = `translate(-50%, -100%) translate(${chosen.cx.toFixed(1)}px, ${chosen.bottom.toFixed(1)}px)`;
+    t.el.classList.add('show');
+  }
+}
+
+// ==========================================================================
+// 2D 俯視示意圖
+// ==========================================================================
+const viewCanvas = el('topView');
+const vctx = viewCanvas.getContext('2d');
+const VW = 1080, VH = 600;
+
+function arrow2D(ctx, x1, y1, x2, y2, color, width, head) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const ux = dx / L, uy = dy / L;
+  const hl = Math.min(head, L * 0.5);
+  const bx = x2 - ux * hl, by = y2 - uy * hl;
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineWidth = width; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(bx, by); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(bx - uy * hl * 0.48, by + ux * hl * 0.48);
+  ctx.lineTo(bx + uy * hl * 0.48, by - ux * hl * 0.48);
+  ctx.closePath(); ctx.fill();
+}
+function dashed(ctx, x1, y1, x2, y2, color, width, dash) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || [10, 9]);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.restore();
+}
+function rightAngle2D(ctx, px, py, ux, uy, vx, vy, s, color) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(px + ux * s, py + uy * s);
+  ctx.lineTo(px + (ux + vx) * s, py + (uy + vy) * s);
+  ctx.lineTo(px + vx * s, py + vy * s);
+  ctx.stroke();
+  ctx.restore();
+}
+function spinArc2D(ctx, cx, cy, r, color) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, -0.15 * Math.PI, -1.55 * Math.PI, true);
+  ctx.stroke();
+  // 箭頭（逆時針）
+  const a = -1.55 * Math.PI;
+  const ex = cx + Math.cos(a) * r, ey = cy + Math.sin(a) * r;
+  const tx = Math.sin(a), ty = -Math.cos(a);   // 逆時針切線（canvas 座標）
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(ex + tx * 18, ey + ty * 18);
+  ctx.lineTo(ex - ty * 10 - tx * 4, ey + tx * 10 - ty * 4);
+  ctx.lineTo(ex + ty * 10 - tx * 4, ey - tx * 10 - ty * 4);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function drawTopViewWrench(st) {
+  const ctx = vctx;
+  ctx.clearRect(0, 0, VW, VH);
+  // 背景與淡格線
+  ctx.fillStyle = '#05070a'; ctx.fillRect(0, 0, VW, VH);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,245,230,0.05)'; ctx.lineWidth = 1;
+  const S = 820;                       // px / m
+  const OX = 220, OY = 360;
+  for (let gx = -0.1; gx <= 0.72; gx += 0.1) {
+    const x = OX + gx * S;
+    ctx.beginPath(); ctx.moveTo(x, 30); ctx.lineTo(x, VH - 30); ctx.stroke();
+  }
+  for (let gz = -0.3; gz <= 0.35; gz += 0.1) {
+    const y = OY + gz * S;
+    ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(VW - 40, y); ctx.stroke();
+  }
+  ctx.restore();
+
+  // 扳手柄（俯視）
+  ctx.save();
+  ctx.strokeStyle = '#737b85'; ctx.lineWidth = 26; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(OX + HANDLE_END * S, OY); ctx.stroke();
+  ctx.strokeStyle = '#9aa3ad'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(OX + 0.10 * S, OY); ctx.lineTo(OX + HANDLE_END * S, OY); ctx.stroke();
+  // 螺帽
+  ctx.fillStyle = '#c9954a';
+  ctx.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = Math.PI / 6 + i * Math.PI / 3;
+    const x = OX + Math.cos(a) * 46, y = OY + Math.sin(a) * 46;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#f0c070'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.restore();
+
+  // 作用點與力
+  const P = { x: OX + st.point.x * S, y: OY + st.point.z * S };
+  const dir = { x: st.dirVec.x, y: st.dirVec.z };       // canvas y 向下 = +z
+  const lenPx = Math.max(46, st.F * 1.05);
+  const tip = { x: P.x + dir.x * lenPx, y: P.y + dir.y * lenPx };
+
+  // 作用線（虛線）
+  const ext = lenPx + 120;
+  dashed(ctx, P.x - dir.x * ext, P.y - dir.y * ext, P.x + dir.x * ext, P.y + dir.y * ext, 'rgba(255,180,92,0.55)', 3.6, [16, 12]);
+
+  // 分力（只在夠大時畫）
+  const perpY = -st.perpVec.z * st.Fperp * 1.05;     // canvas 上方向 = -z
+  if (Math.abs(perpY) > 6) {
+    arrow2D(ctx, P.x, P.y, P.x, P.y + perpY, 'rgba(255,209,102,0.95)', 6, 22);
+  }
+  const parX = st.Fpar * 1.05;
+  if (Math.abs(parX) > 6) {
+    arrow2D(ctx, P.x, P.y, P.x + parX, P.y, 'rgba(160,168,178,0.85)', 6, 20);
+  }
+
+  // 力臂（支點 → 垂足）
+  const Q = { x: OX + st.foot.x * S, y: OY + st.foot.z * S };
+  if (st.arm > 0.004) {
+    dashed(ctx, OX, OY, Q.x, Q.y, 'rgba(93,180,255,0.95)', 5.5, [16, 10]);
+    // 直角記號：兩邊分別朝支點與朝作用點 P
+    const L1 = Math.hypot(OX - Q.x, OY - Q.y) || 1;
+    const ux = (OX - Q.x) / L1, uy = (OY - Q.y) / L1;
+    let vx = P.x - Q.x, vy = P.y - Q.y;
+    const L2 = Math.hypot(vx, vy);
+    if (L2 > 1e-3) { vx /= L2; vy /= L2; } else { vx = st.dirVec.x; vy = st.dirVec.z; }
+    rightAngle2D(ctx, Q.x, Q.y, ux, uy, vx, vy, 30, 'rgba(93,180,255,0.9)');
+  }
+
+  // 主施力箭頭
+  arrow2D(ctx, P.x, P.y, tip.x, tip.y, '#ff9a3c', 10, 34);
+  // 作用點
+  ctx.fillStyle = '#fff6e8';
+  ctx.beginPath(); ctx.arc(P.x, P.y, 6, 0, Math.PI * 2); ctx.fill();
+
+  // 角度弧 θ
+  if (st.theta > 2 && st.theta < 178) {
+    const rA = 62;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(244,239,230,0.75)'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(P.x, P.y, rA, 0, -st.theta * Math.PI / 180, true);
+    ctx.stroke();
+    ctx.restore();
+    const mid = -st.theta * Math.PI / 360;
+    ctx.fillStyle = 'rgba(244,239,230,0.85)';
+    ctx.font = '700 34px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('θ', P.x + Math.cos(mid) * (rA + 34), P.y + Math.sin(mid) * (rA + 34));
+  }
+
+  // 旋轉方向
+  if (st.dir !== 'none') spinArc2D(ctx, OX, OY, 62, 'rgba(255,208,138,0.95)');
+
+  // 文字
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = '800 38px "Noto Sans TC", "Inter", sans-serif';
+  ctx.fillStyle = '#ff9a3c';
+  const tipLabelX = clampPt(tip.x + dir.x * 18, 650, VW - 40);
+  const tipLabelY = clampPt(tip.y + dir.y * 18, 34, VH - 34);
+  ctx.fillText('F', tipLabelX, tipLabelY);
+  if (Math.abs(perpY) > 20) {
+    ctx.fillStyle = '#ffd166'; ctx.font = '800 34px "Inter", sans-serif';
+    ctx.fillText('F⊥', P.x + 14, P.y + perpY);
+  }
+  if (Math.abs(parX) > 20) {
+    ctx.fillStyle = 'rgba(190,197,205,0.9)'; ctx.font = '800 34px "Inter", sans-serif';
+    const lx = clampPt(P.x + parX * 0.6, 40, VW - 70);
+    ctx.fillText('F∥', lx, P.y - 30);
+  }
+  if (st.arm > 0.004) {
+    const mx = (OX + Q.x) / 2, my = (OY + Q.y) / 2;
+    let ax = Q.x - OX, ay = Q.y - OY;
+    const al = Math.hypot(ax, ay) || 1; ax /= al; ay /= al;
+    let nx = ay, ny = -ax;
+    if ((P.x - mx) * nx + (P.y - my) * ny > 1e-6) { nx = -nx; ny = -ny; }
+    ctx.fillStyle = '#5db4ff'; ctx.font = '800 38px "Inter", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('l', mx + nx * 36, my + ny * 36);
+  }
+  ctx.fillStyle = 'rgba(244,239,230,0.78)'; ctx.font = '700 30px "Noto Sans TC", sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('支點', OX - 30, OY + 96);
+  ctx.fillStyle = 'rgba(244,239,230,0.68)'; ctx.font = '600 29px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(`r = ${st.r.toFixed(2)} m`, (OX + P.x) / 2, OY + 56);
+  ctx.textAlign = 'left';
+}
+function clampPt(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+function drawTopViewWheel(st) {
+  const ctx = vctx;
+  ctx.clearRect(0, 0, VW, VH);
+  ctx.fillStyle = '#05070a'; ctx.fillRect(0, 0, VW, VH);
+  const S = 960;
+  const CX = 540, CY = 312;
+  const R = st.R * S;
+
+  // 補助格線
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,245,230,0.045)'; ctx.lineWidth = 1;
+  for (let x = CX - 420; x <= CX + 420; x += 70) { ctx.beginPath(); ctx.moveTo(x, 30); ctx.lineTo(x, VH - 30); ctx.stroke(); }
+  for (let y = CY - 280; y <= CY + 280; y += 70) { ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(VW - 60, y); ctx.stroke(); }
+  ctx.restore();
+
+  // 輪圈 + 輻條 + 輪轂
+  ctx.save();
+  ctx.strokeStyle = '#2c2f35'; ctx.lineWidth = 24;
+  ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#565c65'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(CX, CY, R - 14, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#3a3f46'; ctx.lineWidth = 16; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(CX - R + 16, CY); ctx.lineTo(CX + R - 16, CY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(CX, CY + R - 16); ctx.stroke();
+  ctx.fillStyle = '#c9954a';
+  ctx.beginPath(); ctx.arc(CX, CY, 26, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // 握點（A 橘、B 藍）
+  const A = { x: CX + st.A.u * S, y: CY - st.A.v * S };
+  const B = { x: CX + st.B.u * S, y: CY - st.B.v * S };
+  const dA = { x: st.dirA.u, y: -st.dirA.v };
+  const dB = { x: st.dirB.u, y: -st.dirB.v };
+  const len = Math.max(34, st.F * 1.05);
+
+  // 作用線
+  const ext = len + 70;
+  dashed(ctx, A.x - dA.x * ext, A.y - dA.y * ext, A.x + dA.x * ext, A.y + dA.y * ext, 'rgba(255,154,60,0.5)', 3.4, [16, 12]);
+  if (st.couple) dashed(ctx, B.x - dB.x * ext, B.y - dB.y * ext, B.x + dB.x * ext, B.y + dB.y * ext, 'rgba(93,180,255,0.5)', 3.4, [16, 12]);
+
+  // 兩力間距 d 或單手力臂 R
+  if (st.couple) {
+    dashed(ctx, A.x, A.y, B.x, B.y, 'rgba(255,224,168,0.95)', 5.5, [16, 10]);
+    // 直角記號（在 A：直徑方向 ⊥ 切線力）
+    const dx = (B.x - A.x) / (2 * R || 1), dy = (B.y - A.y) / (2 * R || 1);
+    rightAngle2D(ctx, A.x, A.y, -dx, -dy, dA.x, dA.y, 30, 'rgba(255,224,168,0.9)');
+  } else {
+    dashed(ctx, CX, CY, A.x, A.y, 'rgba(93,180,255,0.95)', 5.5, [16, 10]);
+    const dx = (CX - A.x) / (R || 1), dy = (CY - A.y) / (R || 1);
+    rightAngle2D(ctx, A.x, A.y, dx, dy, dA.x, dA.y, 30, 'rgba(93,180,255,0.9)');
+  }
+
+  // 力箭頭
+  arrow2D(ctx, A.x, A.y, A.x + dA.x * len, A.y + dA.y * len, '#ff9a3c', 10, 34);
+  if (st.couple) arrow2D(ctx, B.x, B.y, B.x + dB.x * len, B.y + dB.y * len, '#5db4ff', 10, 34);
+
+  // 握點
+  ctx.fillStyle = '#ff9a3c'; ctx.beginPath(); ctx.arc(A.x, A.y, 11, 0, Math.PI * 2); ctx.fill();
+  if (st.couple) { ctx.fillStyle = '#5db4ff'; ctx.beginPath(); ctx.arc(B.x, B.y, 11, 0, Math.PI * 2); ctx.fill(); }
+
+  // 轉動方向
+  spinArc2D(ctx, CX, CY, Math.max(52, R * 0.34), 'rgba(255,208,138,0.95)');
+
+  // α 角（從 +x 到 A 的握點方向）
+  if (st.couple) {
+    const aRad = -st.alpha * Math.PI / 180;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(244,239,230,0.4)'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(CX + 110, CY); ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = 'rgba(244,239,230,0.7)'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(CX, CY, 58, 0, aRad, st.alpha > 0); ctx.stroke();
+    ctx.restore();
+    const midA = aRad / 2;
+    ctx.fillStyle = 'rgba(244,239,230,0.8)'; ctx.font = '700 34px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('α', CX + Math.cos(midA) * 96, CY + Math.sin(midA) * 96);
+  }
+
+  // 文字
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ff9a3c'; ctx.font = '800 38px "Noto Sans TC", "Inter", sans-serif';
+  ctx.fillText('F', clampPt(A.x + dA.x * len + dA.x * 16, 40, VW - 50), clampPt(A.y + dA.y * len + dA.y * 16, 36, VH - 36));
+  if (st.couple) {
+    ctx.fillStyle = '#5db4ff';
+    ctx.fillText('−F', clampPt(B.x + dB.x * len + dB.x * 16, 40, VW - 60), clampPt(B.y + dB.y * len + dB.y * 16, 36, VH - 36));
+    ctx.fillStyle = '#ffe0a8'; ctx.font = '800 36px "Inter", sans-serif';
+    ctx.fillText('d', (A.x + B.x) / 2 + 22, (A.y + B.y) / 2 - 38);
+  } else {
+    ctx.fillStyle = '#5db4ff'; ctx.font = '800 36px "Inter", sans-serif';
+    ctx.fillText('R', (CX + A.x) / 2 + 22, (CY + A.y) / 2 - 34);
+  }
+}
+
+function drawTopView() {
+  if (!W || !WH) return;
+  if (state.mode === 'wrench') drawTopViewWrench(W);
+  else drawTopViewWheel(WH);
+}
+
+// ==========================================================================
+// UI 更新
+// ==========================================================================
+let formulaShown = false;
+function updateFormula(html) {
+  if (window.katex) {
+    try { katex.render(html, el('formula'), { throwOnError: false, displayMode: true }); return; } catch (e) {}
+  }
+  el('formula').textContent = html;
+}
+
+function setSlider(id, out, val, min, max, text) {
+  const e = el(id);
+  e.value = val;
+  e.style.setProperty('--pct', clamp((val - min) / (max - min), 0, 1) * 100 + '%');
+  el(out).textContent = text;
+}
+
+function updateControlsUI() {
+  const single = state.hands === 'single';
+  const wrench = state.mode === 'wrench';
+  el('modeWrench').classList.toggle('on', wrench);
+  el('modeWheel').classList.toggle('on', !wrench);
+  el('modeWrench').setAttribute('aria-selected', String(wrench));
+  el('modeWheel').setAttribute('aria-selected', String(!wrench));
+  el('singleHand').classList.toggle('hide', wrench);
+  el('singleHand').classList.toggle('on', !wrench && single);
+  el('singleHand').setAttribute('aria-pressed', String(!wrench && single));
+  el('demoTxt').textContent = wrench ? 'θ' : '握點 α';
+  el('topBtn').textContent = wrench ? '俯視' : '正對輪面';
+
+  el('sl_r').classList.toggle('hide', !wrench);
+  el('sl_F').classList.toggle('hide', !wrench);
+  el('sl_theta').classList.toggle('hide', !wrench);
+  el('sl_wF').classList.toggle('hide', wrench);
+  el('sl_R').classList.toggle('hide', wrench);
+  el('sl_alpha').classList.toggle('hide', wrench);
+  const mobile = window.matchMedia('(max-width: 860px)').matches;
+  el('sliders').style.gridTemplateColumns = `repeat(${mobile ? 2 : 3}, 1fr)`;
+
+  setSlider('r', 'rOut', state.r, LIMITS.r.min, LIMITS.r.max, state.r.toFixed(2) + ' m');
+  setSlider('F', 'FOut', state.F, LIMITS.F.min, LIMITS.F.max, state.F.toFixed(0) + ' N');
+  setSlider('theta', 'thetaOut', state.theta, LIMITS.theta.min, LIMITS.theta.max, state.theta.toFixed(0) + '°');
+  setSlider('wF', 'wFOut', state.wF, LIMITS.wF.min, LIMITS.wF.max, state.wF.toFixed(0) + ' N');
+  setSlider('R', 'ROut', state.R, LIMITS.R.min, LIMITS.R.max, state.R.toFixed(2) + ' m');
+  setSlider('alpha', 'alphaOut', state.alpha, LIMITS.alpha.min, LIMITS.alpha.max, state.alpha.toFixed(0) + '°');
+}
+
+function updateHUD() {
+  const wrench = state.mode === 'wrench';
+  const single = state.hands === 'single';
+  const st = W, wh = WH;
+  const rows = [
+    ['r1Label', 'r1Val'], ['r2Label', 'r2Val'], ['r3Label', 'r3Val'],
+    ['r4Label', 'r4Val'], ['r5Label', 'r5Val'], ['r6Label', 'r6Val'],
+  ];
+  const setRow = (i, label, val) => { el(rows[i][0]).textContent = label; el(rows[i][1]).textContent = val; };
+  const dirText = st => st.dir === 'none' ? '無力矩（作用線通過支點）' : '逆時針';
+  if (wrench) {
+    el('modePill').textContent = '扳手 · 單一力';
+    el('heroLabel').textContent = '力矩 M（繞螺帽）';
+    el('heroVal').textContent = st.M.toFixed(2);
+    el('heroUnit').textContent = 'N·m';
+    el('heroVal').style.color = st.dir === 'none' ? 'rgba(244,239,230,0.45)' : 'var(--warm)';
+    setRow(0, '施力 F', st.F.toFixed(0) + ' N');
+    setRow(1, '作用點距離 r', st.r.toFixed(2) + ' m');
+    setRow(2, '施力角 θ', st.theta.toFixed(0) + '°');
+    setRow(3, '力臂 l = r sinθ', st.arm.toFixed(3) + ' m');
+    setRow(4, '垂直分力 F⊥ = F sinθ', st.Fperp.toFixed(1) + ' N');
+    setRow(5, '轉動方向', dirText(st));
+    updateFormula('M = F \\cdot l = F \\cdot r \\sin\\theta');
+    el('hudNote').innerHTML = '只有<b>垂直於柄的分力 F⊥</b>會讓扳手轉。θ = 90° 時力臂最大（l = r）；θ = 0° 或 180° 時力的作用線通過支點，力臂是 0，再大的力也轉不動。作用點距離 r 不變，把 θ 斜過來，力臂 l 就變短。';
+    el('vpMode').textContent = '扳手 · 由上往下看';
+    el('vpProbe').innerHTML = '力臂 l = <b>' + st.arm.toFixed(3) + ' m</b> · M = <b>' + st.M.toFixed(2) + ' N·m</b>';
+    el('tagForceTxt').textContent = st.F.toFixed(0) + ' N';
+    el('tagArmTxt').textContent = st.arm.toFixed(3) + ' m';
+  } else {
+    el('modePill').textContent = single ? '方向盤 · 單手' : '方向盤 · 力偶';
+    el('heroLabel').textContent = single ? '力矩 M（單手）' : '力偶矩 M（兩手）';
+    el('heroVal').textContent = wh.M.toFixed(2);
+    el('heroUnit').textContent = 'N·m';
+    el('heroVal').style.color = 'var(--warm)';
+    setRow(0, '每手施力 F', wh.F.toFixed(0) + ' N');
+    setRow(1, '方向盤半徑 R', wh.R.toFixed(2) + ' m');
+    if (single) setRow(2, '力臂 l = R（切線力）', wh.R.toFixed(2) + ' m');
+    else setRow(2, '兩力作用線間距 d = 2R', wh.d.toFixed(2) + ' m');
+    setRow(3, '握點轉角 α', wh.alpha.toFixed(0) + '°');
+    setRow(4, single ? '力矩 M = F · R' : '力偶矩 M = F · d', wh.M.toFixed(2) + ' N·m');
+    setRow(5, '轉動方向', '逆時針');
+    updateFormula(single ? 'M = F \\cdot R' : 'M = F \\cdot d = 2 F R');
+    el('hudNote').innerHTML = single
+      ? '只用一隻手在輪緣沿<b>切線方向</b>施力：力臂就是半徑 R，M = F·R。把握點沿著輪圈轉到任何角度（α），半徑一樣長、M 就不變。'
+      : '兩支力<b>大小相等、方向相反、作用線平行且不共線</b>，這就是<b>力偶</b>。把雙手沿著方向盤轉到任何角度（α），兩條作用線的距離 d = 2R 不變，所以 M = F·d 不變——<b>力偶矩與支點位置無關</b>。';
+    el('vpMode').textContent = single ? '方向盤 · 單手（沿軸看）' : '方向盤 · 力偶（沿軸看）';
+    el('vpProbe').innerHTML = single
+      ? '力臂 R = <b>' + wh.R.toFixed(2) + ' m</b> · M = <b>' + wh.M.toFixed(2) + ' N·m</b>'
+      : '兩力間距 d = <b>' + wh.d.toFixed(2) + ' m</b> · M = <b>' + wh.M.toFixed(2) + ' N·m</b>';
+    el('tagFATxt').textContent = wh.F.toFixed(0) + ' N';
+    el('tagFBTxt').textContent = wh.F.toFixed(0) + ' N';
+    el('tagDLabel').textContent = single ? '力臂 l' : '兩力間距 d';
+    el('tagDTxt').textContent = (single ? wh.arm : wh.d).toFixed(2) + ' m';
+  }
+}
+
+function updateAll() {
+  W = wrenchGeometry({ r: state.r, F: state.F, theta: state.theta });
+  WH = wheelGeometry({ F: state.wF, R: state.R, alpha: state.alpha, hands: state.hands });
+
+  const wrench = state.mode === 'wrench';
+  wrenchRoot.visible = wrench;
+  wheelGroup.visible = !wrench;
+  wheelStand.visible = !wrench;
+
+  updateControlsUI();
+  if (wrench) updateWrench3D(W);
+  else updateWheel3D(WH);
+  updateHUD();
+  drawTopView();
+}
+
+// ---------- 事件 ----------
+function stopDemo() {
+  demoOn = false;
+  el('demoBtn').classList.remove('on');
+}
+function bindSlider(id, key, parse) {
+  el(id).addEventListener('input', e => {
+    stopDemo();
+    state[key] = parse(e.target.value);
+    updateAll();
+  });
+}
+bindSlider('r', 'r', v => parseFloat(v));
+bindSlider('F', 'F', v => parseFloat(v));
+bindSlider('theta', 'theta', v => parseFloat(v));
+bindSlider('wF', 'wF', v => parseFloat(v));
+bindSlider('R', 'R', v => parseFloat(v));
+bindSlider('alpha', 'alpha', v => parseFloat(v));
+
+el('modeWrench').addEventListener('click', () => {
+  if (state.mode === 'wrench') return;
+  stopDemo();
+  state.mode = 'wrench';
+  homeCamera();
+  updateAll();
+});
+el('modeWheel').addEventListener('click', () => {
+  if (state.mode === 'wheel') return;
+  stopDemo();
+  state.mode = 'wheel';
+  homeCamera();
+  updateAll();
+});
+el('singleHand').addEventListener('click', () => {
+  stopDemo();
+  state.hands = state.hands === 'single' ? 'double' : 'single';
+  updateAll();
+});
+el('resetCam').addEventListener('click', () => { homeCamera(); });
+el('topBtn').addEventListener('click', () => { faceView(); });
+
+let demoOn = false;
+let demoPhase = 0;
+el('demoBtn').addEventListener('click', () => {
+  demoOn = !demoOn;
+  demoPhase = 0;
+  el('demoBtn').classList.toggle('on', demoOn);
+});
+
+function animateDemo(dt) {
+  if (!demoOn) return;
+  demoPhase += dt;
+  if (state.mode === 'wrench') {
+    // θ 從 0° 掃到 180° 再回來（每次 5° 一格，和滑桿一致）
+    const v = 90 + 90 * Math.sin(demoPhase * 1.1 - Math.PI / 2);
+    state.theta = clamp(Math.round(v / 5) * 5, 0, 180);
+  } else {
+    // 握點 α 一直轉：看著 M 的數字動都不動
+    demoPhase = demoPhase % 1000;
+    state.alpha = Math.round((state.alpha + 90 * dt) / 10) * 10 % 360;
+  }
+  updateAll();
+}
+
+// ---------- loop ----------
+homeCamera();
+updateAll();
+// 網頁字型載入後標籤寬度會變，重排一次（STILL 模式也照樣生效）
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { updateTags(); });
+if (STILL) { setTimeout(updateTags, 500); setTimeout(updateTags, 1500); setTimeout(updateTags, 3000); }
+
+let lastT = performance.now();
+let stillFrames = 0;
+function frame(now) {
+  const dt = clamp((now - lastT) / 1000, 0, 0.1);
+  lastT = now;
+  if (demoOn) animateDemo(dt);
+  controls.update();
+  renderer.render(scene, camera);
+  updateTags();
+  if (STILL) {
+    if (!window.__torqueShot) {
+      window.__torqueShot = true;
+      const img = new Image();
+      img.src = renderer.domElement.toDataURL('image/png');
+      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none';
+      stageEl.appendChild(img);
+    }
+    if (stillFrames++ >= 6) return;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+el('loading').classList.add('done');
+
+window.addEventListener('resize', () => {
+  const { w, h } = stageSize();
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+  if (!userTouched) homeCamera();
+  updateAll();
+  updateTags();
+});
+</script>
+</body>
+</html>

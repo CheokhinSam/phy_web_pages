@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>單縫繞射與雙縫干涉 · 3D 光學桌（試作） - Physics Lab</title>
+<script src="/phylab/assets/js/young-slits-kit.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+<link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  .hide { display: none !important; }
+
+  /* 左 Dock：模式切換、寬度開關、相機按鈕 */
+  .ys-seg { display: flex; gap: 3px; padding: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.12); border: 1px solid var(--ls-border); }
+  .ys-seg button { flex: 1; appearance: none; cursor: pointer; border: 0; background: transparent; color: var(--ls-muted); padding: 8px 14px; border-radius: 999px; font-family: inherit; font-weight: 700; font-size: 0.82rem; transition: .16s; white-space: nowrap; }
+  .ys-seg button:hover { color: var(--ls-text); }
+  .ys-seg button.on { background: linear-gradient(135deg, #7dd3fc, #38bdf8); color: #04121f; }
+  .ys-chip { appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; width: 100%; border: 1px solid var(--ls-border); background: rgba(148, 163, 184, 0.06); color: var(--ls-muted); border-radius: 999px; padding: 8px 13px; font-family: inherit; font-size: 0.8rem; font-weight: 600; transition: .16s; white-space: nowrap; text-align: left; }
+  .ys-chip .box { width: 13px; height: 13px; border-radius: 4px; border: 1.5px solid var(--ls-border-strong); display: grid; place-items: center; flex-shrink: 0; }
+  .ys-chip.on { color: var(--ls-text); border-color: var(--ls-accent); background: rgba(56, 189, 248, 0.12); }
+  .ys-chip.on .box { background: var(--ls-accent); border-color: var(--ls-accent); }
+  .ys-chip.on .box::after { content: ""; width: 7px; height: 4px; border-left: 2px solid #04121f; border-bottom: 2px solid #04121f; transform: rotate(-45deg) translate(0.5px, -1px); }
+  #sliders { display: flex; flex-direction: column; gap: 12px; }
+  .slider { min-width: 0; }
+  .ls-dock .control-box label output { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; color: var(--ls-accent); font-size: 0.82rem; }
+  .cm-formula { text-align: center; }
+  .ys-cam-buttons button { background: rgba(148, 163, 184, 0.08) !important; color: var(--ls-text) !important; border: 1px solid var(--ls-border-strong) !important; }
+  .ys-cam-buttons button:hover { border-color: var(--ls-accent) !important; }
+
+  /* 中央舞台：3D 光學桌 + 標籤 */
+  #stage { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; }
+  #stage:active { cursor: grabbing; }
+  #scene3d { display: block; width: 100% !important; height: 100% !important; outline: none; cursor: grab; touch-action: none; }
+  #scene3d:active { cursor: grabbing; }
+  .tag {
+    position: absolute; z-index: 3; left: 0; top: 0;
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 11px 6px 9px; border-radius: 10px;
+    background: rgba(14, 12, 10, 0.74);
+    border: 1px solid rgba(255, 245, 230, 0.16);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.85);
+    font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 11px; color: #f4efe6;
+    white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s; will-change: transform;
+  }
+  .tag.show { opacity: 1; }
+  .tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c, #ffb45c); box-shadow: 0 0 10px var(--c, #ffb45c); }
+  .tag b { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-weight: 700; font-size: 12px; }
+  .tag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 16px; background: linear-gradient(180deg, rgba(255, 245, 230, 0.35), transparent); }
+  .loading {
+    position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+    background: #0b0907; color: rgba(244, 239, 230, 0.62); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px;
+    letter-spacing: .14em; text-transform: uppercase; transition: opacity .5s;
+  }
+  .loading.done { opacity: 0; pointer-events: none; }
+
+  /* 右結果欄：屏幕正視圖 + 讀數卡片 */
+  .viewpanel { border: 1px solid var(--ls-border); border-radius: var(--ls-radius-sm); padding: 10px 11px 9px; background: rgba(2, 6, 16, 0.25); }
+  .vp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ls-dim); white-space: nowrap; }
+  #vpMode { text-transform: none; letter-spacing: .03em; font-size: 0.66rem; color: var(--ls-muted); }
+  #screenView { display: block; width: 100%; height: auto; margin-top: 6px; border-radius: 8px; background: #040507; cursor: crosshair; touch-action: none; }
+  .vp-foot { margin-top: 6px; font-size: 0.65rem; color: var(--ls-dim); display: flex; justify-content: space-between; gap: 8px; }
+  .vp-foot span { white-space: nowrap; }
+  .vp-probe { color: var(--ls-muted); letter-spacing: .02em; }
+  .vp-probe b { color: var(--ls-text); font-weight: 600; }
+  .hud { display: flex; flex-direction: column; gap: 9px; }
+  .hud-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ls-dim); }
+  .mode-pill { color: var(--ls-accent); background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 9px; border-radius: 999px; font-family: inherit; font-weight: 700; letter-spacing: .04em; font-size: 0.7rem; }
+  .hud .data-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .hud .hero { grid-column: 1 / -1; }
+  .hud .card-num.ys-mini { font-size: 0.95rem !important; white-space: normal; line-height: 1.3; }
+  .hud .dim { color: var(--ls-dim); font-weight: 600; }
+  .hud-note { font-size: 0.74rem; line-height: 1.6; color: var(--ls-muted); padding-top: 8px; border-top: 1px solid var(--ls-border); }
+  .hud-note b { color: var(--ls-text); }
+
+  /* 主題 A（明亮教科書） */
+  body.ls-theme-a .ys-seg { background: #eef2ee; border-color: #b8c5bc; border-radius: 2px; }
+  body.ls-theme-a .ys-seg button { color: #4b5a53; border-radius: 2px; font-family: 'Noto Sans TC', sans-serif; }
+  body.ls-theme-a .ys-seg button.on { background: #1e5aa8; color: #fff; }
+  body.ls-theme-a .ys-chip { background: #fff; color: #4b5a53; border-color: #99aaa0; border-radius: 2px; font-family: 'Noto Sans TC', sans-serif; }
+  body.ls-theme-a .ys-chip .box { border-color: #99aaa0; }
+  body.ls-theme-a .ys-chip.on { color: #16201c; border-color: #1e5aa8; background: #eef4fb; }
+  body.ls-theme-a .ys-chip.on .box { background: #1e5aa8; border-color: #1e5aa8; }
+  body.ls-theme-a .ys-chip.on .box::after { border-color: #fff; }
+  body.ls-theme-a .ys-cam-buttons button { background: #fff !important; color: #1e5aa8 !important; border: 1px solid #1e5aa8 !important; border-radius: 2px !important; font-family: 'Noto Sans TC', sans-serif; }
+  body.ls-theme-a .ys-cam-buttons button:hover { background: #eef4fb !important; }
+  body.ls-theme-a .viewpanel { background: #f7f9f7; border-color: #ccd7cf; }
+  body.ls-theme-a .vp-head, body.ls-theme-a .vp-foot { color: #4b5a53; }
+  body.ls-theme-a .vp-probe { color: #2a3832; }
+  body.ls-theme-a .vp-probe b { color: #16201c; }
+  body.ls-theme-a .hud-head { color: #4b5a53; }
+  body.ls-theme-a .mode-pill { color: #1e5aa8; background: #eef4fb; border-color: #b8c5dc; }
+  body.ls-theme-a .hud-note { color: #2a3832; border-top-color: #ccd7cf; }
+  body.ls-theme-a .hud-note b { color: #16201c; }
+  body.ls-theme-a .hud .dim { color: #55665e; }
+
+  /* 主題 C（雜誌／編輯風） */
+  body.ls-theme-c .ys-seg { background: #fff; border: 2px solid #0e1116; border-radius: 0; }
+  body.ls-theme-c .ys-seg button { color: #3a414d; border-radius: 0; }
+  body.ls-theme-c .ys-seg button.on { background: #1f3bff; color: #fff; }
+  body.ls-theme-c .ys-chip { background: #fff; color: #0e1116; border: 2px solid #0e1116; border-radius: 0; }
+  body.ls-theme-c .ys-chip.on { border-color: #1f3bff; background: #eef0ff; }
+  body.ls-theme-c .ys-chip.on .box { background: #1f3bff; border-color: #1f3bff; }
+  body.ls-theme-c .ys-chip.on .box::after { border-color: #fff; }
+  body.ls-theme-c .ys-cam-buttons button { background: #fff !important; color: #0e1116 !important; border: 2px solid #0e1116 !important; border-radius: 0 !important; font-weight: 800; }
+  body.ls-theme-c .ys-cam-buttons button:hover { background: #ffcb2f !important; }
+  body.ls-theme-c .viewpanel { background: #f5f6f8; border-color: #0e1116; border-radius: 0; }
+  body.ls-theme-c .vp-head, body.ls-theme-c .vp-foot { color: #3a414d; }
+  body.ls-theme-c .vp-probe { color: #3a414d; }
+  body.ls-theme-c .vp-probe b { color: #0e1116; }
+  body.ls-theme-c .hud-head { color: #3a414d; }
+  body.ls-theme-c .mode-pill { color: #1f3bff; background: #eef0ff; border-color: #1f3bff; }
+  body.ls-theme-c .hud-note { color: #3a414d; border-top-color: #ccd0d8; }
+  body.ls-theme-c .hud-note b { color: #0e1116; }
+  body.ls-theme-c .hud .dim { color: #6b7280; }
+</style>
+</head>
+<body class="lab-shell-body">
+<script>
+  if (!new URLSearchParams(location.search).get('theme')) document.body.classList.add('ls-theme-a');
+</script>
+<div class="ls-app">
+  <header class="ls-topbar">
+    <a href="/phylab/optics/" class="ls-back">← 光學</a>
+    <div class="ls-title-wrap"><h1 class="ls-title">單縫繞射與雙縫干涉</h1></div>
+    <div class="ls-topbar-actions">
+      <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">實驗說明</button>
+    </div>
+  </header>
+
+  <main class="ls-main">
+    <aside class="ls-dock" aria-label="控制面板">
+      <div class="ls-panel-head"><span class="ls-step">1</span><span>選擇模式與參數</span></div>
+      <section class="control-panel" id="controlPanel">
+        <div class="control-box">
+          <label><span>模式</span></label>
+          <div class="ys-seg" role="tablist" aria-label="模式">
+            <button type="button" id="modeSingle" class="on" role="tab">單縫繞射</button>
+            <button type="button" id="modeDouble" role="tab">楊氏雙縫</button>
+          </div>
+        </div>
+        <button type="button" class="ys-chip hide" id="widthToggle"><span class="box"></span>考慮狹縫寬度 a</button>
+        <div id="sliders">
+          <div class="control-box slider" id="sl_wl">
+            <label for="wl"><span>λ 雷射波長</span><output id="wlOut">650 nm</output></label>
+            <input type="range" id="wl" min="400" max="700" step="5" value="650">
+          </div>
+          <div class="control-box slider" id="sl_a">
+            <label for="a"><span>a 縫寬</span><output id="aOut">0.040 mm</output></label>
+            <input type="range" id="a" min="0.02" max="0.20" step="0.005" value="0.04">
+          </div>
+          <div class="control-box slider" id="sl_d">
+            <label for="d"><span>d 雙縫間距</span><output id="dOut">0.25 mm</output></label>
+            <input type="range" id="d" min="0.10" max="0.60" step="0.01" value="0.25">
+          </div>
+          <div class="control-box slider" id="sl_L">
+            <label for="L"><span>L 屏幕距離</span><output id="LOut">2.0 m</output></label>
+            <input type="range" id="L" min="0.5" max="2.5" step="0.1" value="2.0">
+          </div>
+        </div>
+        <div class="cm-formula" id="formula"></div>
+        <div class="cm-buttons ys-cam-buttons">
+          <button type="button" id="resetCam">重置視角</button>
+          <button type="button" id="faceScreen">正對屏幕</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="ls-stage" aria-label="3D 光學桌">
+      <div class="canvas-wrapper">
+        <div id="stage">
+          <canvas id="scene3d"></canvas>
+          <div class="tag" id="tagLaser"><span class="dot"></span><b>雷射</b><span id="tagLaserTxt">650 nm</span></div>
+          <div class="tag" id="tagSource"><span class="dot"></span><b>光源單縫</b><span>相干線光源</span></div>
+          <div class="tag" id="tagSlit"><span class="dot"></span><b>狹縫片</b><span id="tagSlitTxt">單縫 a = 0.040 mm</span></div>
+          <div class="tag" id="tagScreen"><span class="dot"></span><b>屏幕</b><span id="tagScreenTxt">L = 2.00 m</span></div>
+        </div>
+        <div class="loading" id="loading">正在校準光學桌…</div>
+      </div>
+    </section>
+
+    <aside class="ls-results" aria-label="即時數據">
+      <div class="ls-panel-head"><span class="ls-step">2</span><span>即時數據</span></div>
+      <section class="viewpanel" aria-label="屏幕正視圖">
+        <div class="vp-head">
+          <span>屏幕正視圖 · SCREEN</span>
+          <span id="vpMode">±110 mm</span>
+        </div>
+        <canvas id="screenView" width="1080" height="600"></canvas>
+        <div class="vp-foot">
+          <span class="vp-probe" id="probeTxt">y = <b>+0.0 mm</b> · I/I₀ = <b>1.00</b></span>
+          <span id="vpNote">圖上拖曳探針</span>
+        </div>
+      </section>
+      <section class="hud" aria-label="讀數">
+        <div class="hud-head">
+          <span>讀數 LIVE</span>
+          <span class="mode-pill" id="modePill">單縫繞射</span>
+        </div>
+        <div class="data-cards-grid">
+          <div class="data-card highlight hero">
+            <span class="card-label" id="heroLabel">中央亮帶寬度（屏幕上）</span>
+            <div class="card-num-wrapper"><span class="card-num" id="heroVal">6.50</span><span class="card-unit" id="heroUnit">cm</span></div>
+          </div>
+          <div class="data-card">
+            <span class="card-label" id="r1Label">波長 λ</span>
+            <div class="card-num-wrapper"><span class="card-num ys-mini" id="r1Val">650 nm</span></div>
+          </div>
+          <div class="data-card">
+            <span class="card-label" id="r2Label">縫寬 a</span>
+            <div class="card-num-wrapper"><span class="card-num ys-mini" id="r2Val">0.040 mm</span></div>
+          </div>
+          <div class="data-card">
+            <span class="card-label" id="r3Label">第一暗紋角度 θ₁</span>
+            <div class="card-num-wrapper"><span class="card-num ys-mini" id="r3Val">0.93°</span></div>
+          </div>
+          <div class="data-card">
+            <span class="card-label" id="r4Label">第一暗紋位置 y₁</span>
+            <div class="card-num-wrapper"><span class="card-num ys-mini" id="r4Val">±3.25 cm</span></div>
+          </div>
+        </div>
+        <div class="hud-note" id="hudNote"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+  <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-label="實驗說明" aria-hidden="true">
+    <div class="ls-drawer-head">
+      <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+      <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+    </div>
+    <div class="ls-drawer-body" id="lsInfoPane">
+      <div id="tab-desc" class="tab-pane active">
+        <article class="lab-markdown-content">
+          <h2>實驗介紹</h2>
+          <p>畫面上是一張 3D 光學桌：<b>雷射</b>發出的光先打到<b>狹縫片</b>，再照到最遠方的<b>屏幕</b>；拖曳畫布可轉動視角。右欄「屏幕正視圖」顯示屏幕上的條紋與強度曲線，把滑鼠移到圖上可量任一點的強度。</p>
+          <p>左欄切換<b>單縫繞射</b>與<b>楊氏雙縫</b>，拉波長 λ、縫寬 a、雙縫間距 d 與屏幕距離 L；雙縫模式可勾「考慮狹縫寬度 a」，看包絡如何把某些亮紋壓成缺級。按「重置視角」回到預設視角，「正對屏幕」把鏡頭移到屏幕正前方。</p>
+          <h2>物理知識</h2>
+          <p>單縫的暗紋條件是 $a\sin\theta=n\lambda$，屏幕強度呈 sinc² 分布，中央亮帶是兩側亮帶的兩倍寬。雙縫的理想亮紋條件是 $d\sin\theta=m\lambda$，相鄰亮紋間距約 $\Delta y=\lambda L/d$；考慮縫寬時強度由兩個因子相乘（包絡 × 條紋），當 $d/a$ 為整數時會出現缺級。這一頁是試作頁。</p>
+        </article>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const qs = new URLSearchParams(location.search);
+const STILL = qs.get('still') === '1';
+const el = id => document.getElementById(id);
+
+// 物理全部住在 /phylab/assets/js/young-slits-kit.js（Node 可讀，verify-young-slits.js 直接驗）
+const {
+  clamp, snapParam, maxAForD, sinc2, singleIntensity, doubleIntensity, intensityAt,
+  readouts, featureMm, averagedIntensity, wavelengthRGB, displayRgb, SCREEN_HALF_MM,
+} = window.YoungSlitsKit;
+
+const state = {
+  mode: qs.get('mode') === 'double' ? 'double' : 'single',
+  wl: snapParam(qs.get('wl'), 400, 700, 5, 650),
+  a: snapParam(qs.get('a'), 0.02, 0.20, 0.005, 0.04),
+  aW: snapParam(qs.get('a'), 0.02, 0.20, 0.005, 0.04),
+  d: snapParam(qs.get('d'), 0.10, 0.60, 0.01, 0.25),
+  L: snapParam(qs.get('L'), 0.5, 2.5, 0.1, 2.0),
+  useWidth: qs.get('width') === '1',
+};
+if (state.aW > maxAForD(state.d)) state.aW = maxAForD(state.d);
+let probeMm = 0;
+
+function rgbCss(c, a) {
+  return a == null ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+}
+// 給瀏覽器 console / http 驗證器用
+window.__slits = window.YoungSlitsKit;
+
+// ---------- 3D 常數 ----------
+const TABLE_Y = 0.06;
+const BEAM_H = 1.72;
+const SLIT_Z = 1.10;
+const LASER_Z = 3.95;
+const SCREEN_Y = 1.72;
+const SCREEN_W = 5.96;
+const SCREEN_H = 2.82;
+const screenZFor = L => -1.45 - (L - 0.5) * 1.55;
+
+// ---------- renderer / scene ----------
+const sceneCanvas = el('scene3d');
+const stageEl = el('stage');
+// 場景尺寸取自 #stage 本身（桌機是整個視窗 fixed；手機是頁面裡獨立一塊），
+// 不能直接用 window.innerWidth／innerHeight，否則手機版相機的長寬比會對不上畫布。
+function stageSize() {
+  const r = stageEl.getBoundingClientRect();
+  return { w: Math.max(1, r.width), h: Math.max(1, r.height) };
+}
+const renderer = new THREE.WebGLRenderer({ canvas: sceneCanvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: STILL });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const _initSize = stageSize();
+renderer.setSize(_initSize.w, _initSize.h, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0907);
+scene.fog = new THREE.Fog(0x0b0907, 22, 48);
+
+const camera = new THREE.PerspectiveCamera(30, _initSize.w / _initSize.h, 0.1, 120);
+const CAM_HOME = new THREE.Vector3(6.3, 5.9, 11.6);
+const CAM_TARGET = new THREE.Vector3(0, 1.55, -1.05);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.enablePan = false;
+controls.minDistance = 4.5;
+controls.maxDistance = 30;
+controls.minPolarAngle = 0.2;
+controls.maxPolarAngle = Math.PI / 2;
+controls.rotateSpeed = 0.72;
+
+let fgGroup = null;
+let faceView = false;
+let userTouched = false;
+
+// 先把 OrbitControls 累積的拖曳慣量清掉，再瞬間設定相機，避免殘餘旋轉把視角帶偏
+function snapView(pos, target) {
+  const was = controls.enableDamping;
+  controls.enableDamping = false;
+  controls.update();
+  controls.target.copy(target);
+  camera.position.copy(pos);
+  controls.update();
+  controls.enableDamping = was;
+}
+function setForegroundVisible(v) {
+  if (fgGroup) fgGroup.visible = v;
+}
+
+function homeCamera() {
+  faceView = false;
+  userTouched = false;
+  setForegroundVisible(true);
+  const { w, h } = stageSize();
+  const aspect = Math.max(0.4, w / h);
+  const vfov = camera.fov * Math.PI / 180;
+  // 窄長的手機直式畫面：把 FOV 略開大，整張桌子才不會縮成中間一小條
+  const narrow = aspect < 0.9;
+  camera.fov = narrow ? 38 : 30;
+  camera.updateProjectionMatrix();
+  const fovNow = camera.fov * Math.PI / 180;
+  const mid = w > 860 && w < 1180;
+  const baseDist = CAM_HOME.distanceTo(CAM_TARGET);
+  const halfW = mid ? 7.15 : (narrow ? 5.9 : 6.4);
+  const distFit = halfW / (Math.tan(fovNow / 2) * aspect) * 1.02;
+  const d = Math.min(29, Math.max(baseDist, distFit));
+  const dir = CAM_HOME.clone().sub(CAM_TARGET).normalize();
+  const tgt = CAM_TARGET.clone();
+  if (mid) tgt.x += 0.42;   // 1100 寬時把場景略往左移，避開右側 HUD
+  snapView(tgt.clone().addScaledVector(dir, d), tgt);
+  controls.maxDistance = Math.max(30, d * 1.4);
+  if (scene.fog) { scene.fog.near = Math.max(22, d * 1.45); scene.fog.far = Math.max(48, d * 2.8); }
+}
+homeCamera();
+
+function faceScreen() {
+  faceView = true;
+  setForegroundVisible(false);
+  camera.fov = 30;
+  camera.updateProjectionMatrix();
+  const sz = screenZFor(state.L);
+  const { w, h } = stageSize();
+  const aspect = Math.max(0.4, w / h);
+  const vfov = camera.fov * Math.PI / 180;
+  const panelEl = document.querySelector('.viewpanel');
+  const hudEl = document.querySelector('.hud');
+  const sR = stageEl.getBoundingClientRect();
+  const toLocal = r => ({ left: r.left - sR.left, right: r.right - sR.left, top: r.top - sR.top, bottom: r.bottom - sR.top, width: r.width });
+  const pR = toLocal(panelEl.getBoundingClientRect());
+  const hR = toLocal(hudEl.getBoundingClientRect());
+  let gap;
+  if (pR.width > 0 && hR.width > 0 && hR.left > pR.right) gap = hR.left - pR.right - 24;
+  else gap = w * 0.72;
+  const targetWidthPx = clamp(Math.min(w * 0.8, gap * 0.94), 260, w * 0.86);
+  const widthPerDist = 2 * Math.tan(vfov / 2) * aspect;
+  const dist = clamp(SCREEN_W * w / (targetWidthPx * widthPerDist), 5.5, 28);
+  snapView(new THREE.Vector3(0, SCREEN_Y, sz + dist), new THREE.Vector3(0, SCREEN_Y, sz));
+  controls.maxDistance = Math.max(30, dist * 1.3);
+  if (scene.fog) { scene.fog.near = Math.max(22, dist * 1.45); scene.fog.far = Math.max(48, dist * 2.8); }
+}
+
+controls.addEventListener('start', () => {
+  userTouched = true;
+  if (faceView) {
+    faceView = false;
+    setForegroundVisible(true);
+    const { w, h } = stageSize();
+    camera.fov = (w / h) < 0.9 ? 38 : 30;
+    camera.updateProjectionMatrix();
+  }
+});
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+scene.environment = envRT.texture;
+scene.environmentIntensity = 0.42;
+
+// ---------- lights ----------
+scene.add(new THREE.HemisphereLight(0xffe6cc, 0x1a130d, 0.42));
+const key = new THREE.DirectionalLight(0xfff0dc, 2.5);
+key.position.set(-6.5, 10.5, 8.5);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.camera.left = -9;
+key.shadow.camera.right = 9;
+key.shadow.camera.top = 9;
+key.shadow.camera.bottom = -9;
+key.shadow.camera.near = 0.5;
+key.shadow.camera.far = 40;
+key.shadow.bias = -0.0004;
+key.shadow.normalBias = 0.025;
+key.shadow.radius = 5;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0x9db8ff, 0.5);
+fill.position.set(8, 4.5, -4);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffb066, 0.3);
+rim.position.set(-2, 3.5, -9);
+scene.add(rim);
+
+// ---------- textures ----------
+function woodTexture(baseColors, opts) {
+  opts = opts || {};
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 1024;
+  const g = c.getContext('2d');
+  let seed = opts.seed || 1337;
+  const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const base = g.createLinearGradient(0, 0, 1024, 1024);
+  base.addColorStop(0, baseColors[0]);
+  base.addColorStop(0.5, baseColors[1]);
+  base.addColorStop(1, baseColors[2]);
+  g.fillStyle = base; g.fillRect(0, 0, 1024, 1024);
+  if (opts.planks) {
+    for (let y = 0; y <= 1024; y += 256) {
+      g.strokeStyle = 'rgba(10, 6, 4, 0.55)'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke();
+    }
+  }
+  for (let i = 0; i < (opts.grain || 260); i++) {
+    const y0 = rnd() * 1024;
+    const amp = 2 + rnd() * (opts.amp || 15);
+    const alpha = 0.025 + rnd() * 0.065;
+    g.strokeStyle = rnd() > 0.45 ? `rgba(12, 7, 4, ${alpha})` : `rgba(${opts.light || '120, 80, 48'}, ${alpha * 0.7})`;
+    g.lineWidth = 0.6 + rnd() * 2.0;
+    g.beginPath();
+    for (let x = 0; x <= 1024; x += 32) {
+      const y = y0 + Math.sin(x * 0.006 + i * 1.7) * amp + Math.sin(x * 0.019 + i) * amp * 0.35;
+      if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return tex;
+}
+const tableTex = woodTexture(['#3a281b', '#332317', '#2a1c12'], { seed: 1337, planks: true });
+tableTex.repeat.set(1.8, 1.8);
+const table = new THREE.Mesh(
+  new THREE.PlaneGeometry(60, 46),
+  new THREE.MeshStandardMaterial({ map: tableTex, roughness: 0.68, metalness: 0.03, envMapIntensity: 0.3 })
+);
+table.rotation.x = -Math.PI / 2;
+table.receiveShadow = true;
+scene.add(table);
+
+const matMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(13.8, 0.06, 13.2),
+  new THREE.MeshStandardMaterial({ color: 0x1b1f1d, roughness: 0.9, metalness: 0.08, envMapIntensity: 0.3 })
+);
+matMesh.position.set(0, 0.03, -0.55);
+matMesh.receiveShadow = true; matMesh.castShadow = true;
+scene.add(matMesh);
+
+// ---------- materials ----------
+const brass = new THREE.MeshStandardMaterial({ color: 0xc9954a, metalness: 0.95, roughness: 0.28, envMapIntensity: 1.1 });
+const darkMetal = new THREE.MeshStandardMaterial({ color: 0x22252a, metalness: 0.72, roughness: 0.38, envMapIntensity: 0.85 });
+const blackAnod = new THREE.MeshStandardMaterial({ color: 0x141518, metalness: 0.55, roughness: 0.42, envMapIntensity: 0.8 });
+const plateMat = new THREE.MeshStandardMaterial({ color: 0x0e0f12, metalness: 0.25, roughness: 0.78, envMapIntensity: 0.35 });
+
+// ---------- 光學導軌 ----------
+const rail = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.12, 10.9), darkMetal);
+rail.position.set(0, TABLE_Y + 0.06, -0.55);
+rail.castShadow = true; rail.receiveShadow = true;
+scene.add(rail);
+// 導軌上的細鋁尺條
+const strip = new THREE.Mesh(
+  new THREE.BoxGeometry(0.1, 0.014, 10.7),
+  new THREE.MeshStandardMaterial({ color: 0x9aa1a8, metalness: 0.85, roughness: 0.35, envMapIntensity: 0.9 })
+);
+strip.position.set(0.2, TABLE_Y + 0.127, -0.55);
+strip.receiveShadow = true;
+scene.add(strip);
+
+const RAIL_TOP = TABLE_Y + 0.12;
+
+// ---------- 雷射筆 ----------
+const laser = new THREE.Group();
+scene.add(laser);
+{
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.28, 32), blackAnod);
+  body.rotation.x = Math.PI / 2;
+  body.position.set(0, BEAM_H, LASER_Z);
+  body.castShadow = true;
+  laser.add(body);
+
+  const tailCap = new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.185, 0.1, 32), brass);
+  tailCap.rotation.x = Math.PI / 2;
+  tailCap.position.set(0, BEAM_H, LASER_Z + 0.66);
+  tailCap.castShadow = true;
+  laser.add(tailCap);
+
+  const ring = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.188, 0.188, 0.09, 32),
+    new THREE.MeshStandardMaterial({ color: 0xff4d3d, emissive: 0xff4d3d, emissiveIntensity: 0.8, metalness: 0.2, roughness: 0.3 })
+  );
+  ring.rotation.x = Math.PI / 2;
+  ring.position.set(0, BEAM_H, LASER_Z - 0.45);
+  laser.add(ring);
+  laser.userData.ring = ring;
+
+  const nose = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.17, 0.22, 32), brass);
+  nose.rotation.x = Math.PI / 2;
+  nose.position.set(0, BEAM_H, LASER_Z - 0.73);
+  nose.castShadow = true;
+  laser.add(nose);
+
+  const lens = new THREE.Mesh(
+    new THREE.CircleGeometry(0.085, 24),
+    new THREE.MeshBasicMaterial({ color: 0xff4d3d, toneMapped: false })
+  );
+  lens.position.set(0, BEAM_H, LASER_Z - 0.845);
+  lens.rotation.y = Math.PI;
+  laser.add(lens);
+  laser.userData.lens = lens;
+
+  // 兩個 V 型支架 + 立柱
+  for (const dz of [-0.34, 0.34]) {
+    const cradle = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.2, 0.16), darkMetal);
+    cradle.position.set(0, BEAM_H - 0.24, LASER_Z + dz);
+    cradle.castShadow = true;
+    laser.add(cradle);
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, BEAM_H - 0.34 - RAIL_TOP, 16), darkMetal);
+    post.position.set(0, RAIL_TOP + (BEAM_H - 0.34 - RAIL_TOP) / 2, LASER_Z + dz);
+    post.castShadow = true;
+    laser.add(post);
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.1, 0.26), darkMetal);
+    foot.position.set(0, RAIL_TOP + 0.05, LASER_Z + dz);
+    foot.castShadow = true;
+    laser.add(foot);
+  }
+}
+
+// ---------- 光束（雷射 → 狹縫） ----------
+// 單縫：細光束直達狹縫；雙縫：先過光源單縫，展開的光再蓋住雙縫的兩條縫
+const beamMat = new THREE.MeshBasicMaterial({ color: 0xff4d3d, toneMapped: false });
+const beamGlowMat = new THREE.MeshBasicMaterial({ color: 0xff4d3d, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+const APERTURE_Z = LASER_Z - 0.85;
+const EXP_Z = 2.55;                 // 光源單縫位置（雙縫模式，沿用舊變數名）
+const FAR_Z = SLIT_Z + 0.086;       // 狹縫片正面
+const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 1, 12), beamMat);
+beam.rotation.x = Math.PI / 2;
+scene.add(beam);
+const beamGlow = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 1, 14), beamGlowMat);
+beamGlow.rotation.x = Math.PI / 2;
+scene.add(beamGlow);
+
+// 光源單縫（雙縫模式才出現）：雷射 → 光源單縫 → 雙縫 → 屏幕
+// 標準學校器材：先由單縫做出相干線光源，再照到雙縫；雷射本身已同調，但保留這片單縫與課堂器材一致
+const SRC_Z = 2.55;
+const sourceSlitGroup = new THREE.Group();
+const srcSlitMat = new THREE.MeshBasicMaterial({ color: 0xff4d3d, toneMapped: false });
+const srcSlitGlowMat = new THREE.MeshBasicMaterial({ color: 0xff4d3d, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+{
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.86, 0.06), brass);
+  frame.position.set(0, BEAM_H, SRC_Z + 0.03);
+  frame.castShadow = true;
+  sourceSlitGroup.add(frame);
+  const inner = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.74, 0.08), plateMat);
+  inner.position.set(0, BEAM_H, SRC_Z + 0.04);
+  inner.castShadow = true;
+  sourceSlitGroup.add(inner);
+  const slit = new THREE.Mesh(new THREE.PlaneGeometry(0.032, 0.58), srcSlitMat);
+  slit.position.set(0, BEAM_H, SRC_Z + 0.082);
+  sourceSlitGroup.add(slit);
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.61), srcSlitGlowMat);
+  glow.position.set(0, BEAM_H, SRC_Z + 0.081);
+  sourceSlitGroup.add(glow);
+  const postH = (BEAM_H - 0.43) - RAIL_TOP;
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, postH, 14), darkMetal);
+  post.position.set(0, RAIL_TOP + postH / 2, SRC_Z + 0.03);
+  post.castShadow = true;
+  sourceSlitGroup.add(post);
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.1, 0.34), darkMetal);
+  foot.position.set(0, RAIL_TOP + 0.05, SRC_Z + 0.03);
+  foot.castShadow = true;
+  sourceSlitGroup.add(foot);
+  for (const sx of [-1, 1]) {
+    const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.09, 16), brass);
+    knob.rotation.x = Math.PI / 2;
+    knob.position.set(sx * 0.32, BEAM_H + 0.27, SRC_Z + 0.12);
+    knob.castShadow = true;
+    sourceSlitGroup.add(knob);
+  }
+}
+scene.add(sourceSlitGroup);
+
+// 展開的光束（截角四角錐，從透鏡到狹縫片）
+const beamWideMat = new THREE.MeshBasicMaterial({
+  color: 0xff4d3d, transparent: true, opacity: 0.13, blending: THREE.AdditiveBlending,
+  side: THREE.DoubleSide, depthWrite: false, toneMapped: false,
+});
+const beamWideGeo = new THREE.BufferGeometry();
+beamWideGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(24), 3));
+beamWideGeo.setIndex([
+  0, 1, 5, 0, 5, 4,   1, 2, 6, 1, 6, 5,
+  2, 3, 7, 2, 7, 6,   3, 0, 4, 3, 4, 7,
+]);
+const beamWide = new THREE.Mesh(beamWideGeo, beamWideMat);
+beamWide.renderOrder = 1;
+scene.add(beamWide);
+
+// ---------- 狹縫片 ----------
+const slitGroup = new THREE.Group();
+scene.add(slitGroup);
+{
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(1.64, 1.64, 0.06), brass);
+  frame.position.set(0, BEAM_H, SLIT_Z + 0.03);
+  frame.castShadow = true;
+  slitGroup.add(frame);
+  // 黑色擋板略突出於黃銅框，正面才看得到細縫
+  const inner = new THREE.Mesh(new THREE.BoxGeometry(1.46, 1.46, 0.08), plateMat);
+  inner.position.set(0, BEAM_H, SLIT_Z + 0.04);
+  inner.castShadow = true;
+  slitGroup.add(inner);
+
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, BEAM_H - 0.71 - RAIL_TOP, 16), darkMetal);
+  post.position.set(0, RAIL_TOP + (BEAM_H - 0.71 - RAIL_TOP) / 2, SLIT_Z + 0.03);
+  post.castShadow = true;
+  slitGroup.add(post);
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.12, 0.5), darkMetal);
+  foot.position.set(0, RAIL_TOP + 0.06, SLIT_Z + 0.03);
+  foot.castShadow = true;
+  slitGroup.add(foot);
+
+  for (const sx of [-1, 1]) {
+    const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.12, 20), brass);
+    knob.rotation.x = Math.PI / 2;
+    knob.position.set(sx * 0.56, BEAM_H + 0.62, SLIT_Z + 0.12);
+    knob.castShadow = true;
+    slitGroup.add(knob);
+  }
+}
+
+const slitMatSingle = new THREE.MeshBasicMaterial({ color: 0xff4d3d, toneMapped: false });
+const slitSingle = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), slitMatSingle);
+slitSingle.position.set(0, BEAM_H, SLIT_Z + 0.082);
+slitGroup.add(slitSingle);
+// 單縫外側微光暈
+const slitGlowSingle = new THREE.Mesh(
+  new THREE.PlaneGeometry(1, 1),
+  new THREE.MeshBasicMaterial({ color: 0xff4d3d, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })
+);
+slitGlowSingle.position.set(0, BEAM_H, SLIT_Z + 0.081);
+slitGroup.add(slitGlowSingle);
+
+const slitMatA = new THREE.MeshBasicMaterial({ color: 0xff4d3d, toneMapped: false });
+const slitMatB = new THREE.MeshBasicMaterial({ color: 0xff4d3d, toneMapped: false });
+const slitD1 = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), slitMatA);
+const slitD2 = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), slitMatB);
+slitD1.position.set(0, BEAM_H, SLIT_Z + 0.082);
+slitD2.position.set(0, BEAM_H, SLIT_Z + 0.082);
+slitGroup.add(slitD1, slitD2);
+
+// ---------- 光扇（狹縫 → 屏幕） ----------
+const fanMat = new THREE.MeshBasicMaterial({
+  color: 0xff4d3d, transparent: true, opacity: 0.075, blending: THREE.AdditiveBlending,
+  side: THREE.DoubleSide, depthWrite: false, toneMapped: false,
+});
+const fanGeo = new THREE.BufferGeometry();
+fanGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
+fanGeo.setIndex([0, 2, 1, 1, 2, 3]);
+const fan = new THREE.Mesh(fanGeo, fanMat);
+fan.renderOrder = 2;
+scene.add(fan);
+
+// 前景光學元件（雷射、擴束鏡、光束、狹縫片、光扇）收成一組，「正對屏幕」時可整組隱藏
+fgGroup = new THREE.Group();
+fgGroup.add(laser, beam, beamGlow, beamWide, sourceSlitGroup, slitGroup, fan);
+setForegroundVisible(!faceView);
+scene.add(fgGroup);
+
+// ---------- 屏幕 ----------
+const screenCanvas = document.createElement('canvas');
+screenCanvas.width = 2048; screenCanvas.height = 256;
+const screenCtx = screenCanvas.getContext('2d');
+const screenTex = new THREE.CanvasTexture(screenCanvas);
+screenTex.colorSpace = THREE.SRGBColorSpace;
+screenTex.minFilter = THREE.LinearFilter;
+screenTex.magFilter = THREE.LinearFilter;
+screenTex.anisotropy = 4;
+
+const screenGroup = new THREE.Group();
+scene.add(screenGroup);
+{
+  const plane = new THREE.Mesh(
+    new THREE.PlaneGeometry(SCREEN_W, SCREEN_H),
+    new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false })
+  );
+  plane.position.set(0, 0, 0.012);
+  screenGroup.add(plane);
+
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(SCREEN_W + 0.3, SCREEN_H + 0.3, 0.12), blackAnod);
+  frame.position.set(0, 0, -0.07);
+  frame.castShadow = true; frame.receiveShadow = true;
+  screenGroup.add(frame);
+
+  const bracket = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.18, 0.52), darkMetal);
+  bracket.position.set(0, -SCREEN_H / 2 - 0.2, -0.05);
+  bracket.castShadow = true;
+  screenGroup.add(bracket);
+
+  for (const sx of [-1, 1]) {
+    const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 18), brass);
+    knob.rotation.x = Math.PI / 2;
+    knob.position.set(sx * 0.86, -SCREEN_H / 2 - 0.19, 0.22);
+    screenGroup.add(knob);
+  }
+}
+
+const screenLight = new THREE.PointLight(0xff4d3d, 1.1, 5.5, 2);
+scene.add(screenLight);
+
+// ---------- 物理 → 畫面 ----------
+const C = { rgb: [255, 77, 61] };
+
+let screenImg = null;
+function drawScreenTexture() {
+  const W = screenCanvas.width, H = screenCanvas.height;
+  if (!screenImg) screenImg = screenCtx.createImageData(W, H);
+  const data = screenImg.data;
+  const rgb = C.rgb;
+  const P = Pstate();
+  const R = readouts(P);
+  const mmPerPx = (2 * SCREEN_HALF_MM) / W;
+  const halfw = mmPerPx / 2;
+  const feature = featureMm(P, R);
+  // 2048 px 的紋理下，最小條紋週期約 3.1 px，正常情況直接點取樣；真遇到極密條紋才做像素內平均
+  const unresolved = feature < halfw * 6;
+  const nSub = unresolved ? Math.min(12, Math.max(3, Math.ceil(6 * (2 * halfw) / feature))) : 1;
+  const step = W * 4;
+  for (let x = 0; x < W; x++) {
+    const m0 = (x + 0.5) * mmPerPx - SCREEN_HALF_MM;
+    let I;
+    if (nSub === 1) {
+      I = intensityAt(m0, P);
+    } else {
+      let sum = 0;
+      for (let i = 0; i < nSub; i++) sum += intensityAt(m0 - halfw + (i + 0.5) * 2 * halfw / nSub, P);
+      I = sum / nSub;
+    }
+    const r = Math.round(rgb[0] * I), g = Math.round(rgb[1] * I), b = Math.round(rgb[2] * I);
+    let idx = x * 4;
+    for (let y = 0; y < H; y++) {
+      data[idx] = r; data[idx + 1] = g; data[idx + 2] = b; data[idx + 3] = 255;
+      idx += step;
+    }
+  }
+  screenCtx.putImageData(screenImg, 0, 0);
+  screenTex.needsUpdate = true;
+}
+
+// ---------- 屏幕正視圖（2D） ----------
+const viewCanvas = el('screenView');
+const vctx = viewCanvas.getContext('2d');
+const VW = viewCanvas.width, VH = viewCanvas.height;
+const V_L = 112, V_R = 24;
+const V_PLOT_W = VW - V_L - V_R;
+const V_STRIP_Y = 22, V_STRIP_H = 104;
+const V_GRAPH_Y = 178, V_GRAPH_B = 448;
+const V_GRAPH_H = V_GRAPH_B - V_GRAPH_Y;
+const V_RULER_Y = 472;
+const vpxPerMm = V_PLOT_W / (2 * SCREEN_HALF_MM);
+const vHalfPxMm = 0.5 / vpxPerMm;
+const vx = mm => V_L + (mm + SCREEN_HALF_MM) / (2 * SCREEN_HALF_MM) * V_PLOT_W;
+const vmm = px => ((px - V_L) / V_PLOT_W * 2 - 1) * SCREEN_HALF_MM;
+
+function drawMini() {
+  const P = Pstate();
+  const R = readouts(P);
+  const rgb = C.rgb;
+  const uiRgb = displayRgb(rgb);
+  const laser = rgbCss(uiRgb);
+  vctx.clearRect(0, 0, VW, VH);
+  vctx.fillStyle = '#040507';
+  vctx.fillRect(0, 0, VW, VH);
+
+  const feature = featureMm(P, R);
+  const unresolved = feature < vHalfPxMm * 6;   // 每條紋 < 3 個顯示像素
+
+  // ---- 條紋帶 ----
+  vctx.save();
+  vctx.beginPath(); vctx.rect(V_L, V_STRIP_Y, V_PLOT_W, V_STRIP_H); vctx.clip();
+  for (let px = 0; px < V_PLOT_W; px++) {
+    const mm = vmm(V_L + px + 0.5);
+    const I = averagedIntensity(mm, vHalfPxMm, P, R);
+    if (I < 0.002) continue;
+    vctx.fillStyle = rgbCss([rgb[0] * I, rgb[1] * I, rgb[2] * I]);
+    vctx.fillRect(V_L + px, V_STRIP_Y, 1, V_STRIP_H);
+  }
+  vctx.restore();
+  vctx.strokeStyle = 'rgba(255,245,230,0.14)'; vctx.lineWidth = 1.5;
+  vctx.strokeRect(V_L + 0.5, V_STRIP_Y + 0.5, V_PLOT_W - 1, V_STRIP_H - 1);
+
+  // ---- 強度曲線 ----
+  vctx.strokeStyle = 'rgba(255,245,230,0.09)'; vctx.lineWidth = 1.5;
+  for (const frac of [0, 0.5, 1]) {
+    const y = V_GRAPH_B - frac * V_GRAPH_H;
+    vctx.beginPath(); vctx.moveTo(V_L, y + 0.5); vctx.lineTo(V_L + V_PLOT_W, y + 0.5); vctx.stroke();
+  }
+  vctx.fillStyle = 'rgba(244,239,230,0.55)';
+  vctx.font = '500 32px "JetBrains Mono", Menlo, monospace';
+  vctx.textAlign = 'right'; vctx.textBaseline = 'middle';
+  vctx.fillText('1.0', V_L - 12, V_GRAPH_Y);
+  vctx.fillText('0.5', V_L - 12, V_GRAPH_Y + V_GRAPH_H / 2);
+  vctx.fillText('0', V_L - 12, V_GRAPH_B);
+
+  // 曲線取樣：至少每條紋 8 點，峰的形狀才準；與探針用同一套抽樣
+  const N = Math.max(720, Math.min(3600, Math.ceil(220 / feature * 8 / 2) * 2));
+  const pts = [];
+  for (let i = 0; i <= N; i++) {
+    const mm = -SCREEN_HALF_MM + (2 * SCREEN_HALF_MM) * i / N;
+    const I = averagedIntensity(mm, vHalfPxMm, P, R);
+    pts.push([vx(mm), V_GRAPH_B - I * V_GRAPH_H]);
+  }
+  // 填色
+  vctx.beginPath();
+  vctx.moveTo(vx(-SCREEN_HALF_MM), V_GRAPH_B);
+  for (const [x, y] of pts) vctx.lineTo(x, y);
+  vctx.lineTo(vx(SCREEN_HALF_MM), V_GRAPH_B);
+  vctx.closePath();
+  const grad = vctx.createLinearGradient(0, V_GRAPH_Y, 0, V_GRAPH_B);
+  grad.addColorStop(0, rgbCss(uiRgb, 0.24));
+  grad.addColorStop(1, rgbCss(uiRgb, 0.02));
+  vctx.fillStyle = grad; vctx.fill();
+  // 線
+  vctx.beginPath();
+  pts.forEach(([x, y], i) => i ? vctx.lineTo(x, y) : vctx.moveTo(x, y));
+  vctx.strokeStyle = laser; vctx.lineWidth = 3.2; vctx.lineJoin = 'round';
+  vctx.stroke();
+
+  // ---- 第一暗紋 / 包絡標記 ----
+  const markMinima = (yMm, label, alpha) => {
+    if (!(yMm > 0 && yMm <= SCREEN_HALF_MM)) return;
+    vctx.save();
+    vctx.strokeStyle = `rgba(244,239,230,${alpha})`;
+    vctx.setLineDash([6, 8]); vctx.lineWidth = 1.8;
+    for (const s of [-1, 1]) {
+      const x = vx(s * yMm) + 0.5;
+      vctx.beginPath(); vctx.moveTo(x, V_STRIP_Y); vctx.lineTo(x, V_GRAPH_B); vctx.stroke();
+    }
+    vctx.setLineDash([]);
+    vctx.fillStyle = `rgba(244,239,230,${Math.min(0.85, alpha + 0.32)})`;
+    vctx.font = '500 32px "Noto Sans TC", sans-serif';
+    vctx.textBaseline = 'bottom';
+    const xr = vx(yMm);
+    const tw = vctx.measureText(label).width;
+    if (xr + 12 + tw <= V_L + V_PLOT_W) {
+      vctx.textAlign = 'left';
+      vctx.fillText(label, xr + 12, V_GRAPH_Y - 10);
+    } else {
+      vctx.textAlign = 'right';
+      vctx.fillText(label, xr - 12, V_GRAPH_Y - 10);
+    }
+    vctx.restore();
+  };
+  if (state.mode === 'single') {
+    markMinima(R.y1mm, '第一暗紋 y₁', 0.34);
+  } else if (state.useWidth) {
+    markMinima(R.y1mm, '單縫包絡', 0.3);
+  }
+
+  // ---- 尺 ----
+  vctx.strokeStyle = 'rgba(244,239,230,0.3)'; vctx.lineWidth = 1.5;
+  vctx.beginPath(); vctx.moveTo(V_L, V_RULER_Y + 0.5); vctx.lineTo(V_L + V_PLOT_W, V_RULER_Y + 0.5); vctx.stroke();
+  vctx.font = '500 34px "JetBrains Mono", Menlo, monospace';
+  vctx.textAlign = 'center'; vctx.textBaseline = 'top';
+  for (let mm = -100; mm <= 100; mm += 10) {
+    const x = vx(mm) + 0.5;
+    const major = mm % 50 === 0;
+    vctx.strokeStyle = 'rgba(244,239,230,0.36)'; vctx.lineWidth = 1.5;
+    vctx.beginPath(); vctx.moveTo(x, V_RULER_Y); vctx.lineTo(x, V_RULER_Y + (major ? 18 : 9)); vctx.stroke();
+    if (major) {
+      vctx.fillStyle = 'rgba(244,239,230,0.62)';
+      vctx.fillText(mm === 0 ? '0' : (mm > 0 ? '+' + mm : String(mm)), x, V_RULER_Y + 22);
+    }
+  }
+  // 縱軸標題
+  vctx.fillStyle = 'rgba(244,239,230,0.5)';
+  vctx.font = '500 30px "JetBrains Mono", Menlo, monospace';
+  vctx.textAlign = 'center'; vctx.textBaseline = 'middle';
+  vctx.save();
+  vctx.translate(26, (V_STRIP_Y + V_GRAPH_B) / 2);
+  vctx.rotate(-Math.PI / 2);
+  vctx.fillText('I / I₀', 0, 0);
+  vctx.restore();
+
+  // ---- 探針 ----
+  const px = vx(clamp(probeMm, -SCREEN_HALF_MM, SCREEN_HALF_MM));
+  const pI = averagedIntensity(probeMm, vHalfPxMm, P, R);
+  vctx.strokeStyle = 'rgba(255,255,255,0.55)'; vctx.lineWidth = 1.5;
+  vctx.beginPath(); vctx.moveTo(px + 0.5, V_STRIP_Y - 6); vctx.lineTo(px + 0.5, V_GRAPH_B + 6); vctx.stroke();
+  const py = V_GRAPH_B - pI * V_GRAPH_H;
+  vctx.beginPath(); vctx.arc(px, py, 7.5, 0, Math.PI * 2);
+  vctx.fillStyle = '#fff'; vctx.fill();
+  vctx.strokeStyle = laser; vctx.lineWidth = 3; vctx.stroke();
+  // 頂端小三角
+  vctx.beginPath(); vctx.moveTo(px, V_STRIP_Y - 6); vctx.lineTo(px - 7.5, V_STRIP_Y - 18); vctx.lineTo(px + 7.5, V_STRIP_Y - 18); vctx.closePath();
+  vctx.fillStyle = 'rgba(255,255,255,0.85)'; vctx.fill();
+
+  el('probeTxt').innerHTML = `y = <b>${probeMm >= 0 ? '+' : ''}${probeMm.toFixed(1)} mm</b> · I/I₀ = <b>${pI.toFixed(2)}</b>`;
+  el('vpMode').textContent = `±${SCREEN_HALF_MM} mm`;
+  el('vpNote').textContent = unresolved ? '條紋太密，已取像素平均' : '圖上拖曳探針';
+}
+
+// ---------- DOM 同步 ----------
+let lastFormula = '';
+function renderHud(R) {
+  const single = state.mode === 'single';
+  el('modePill').textContent = single ? '單縫繞射' : '楊氏雙縫';
+  el('r1Label').textContent = '波長 λ';
+  el('r1Val').textContent = state.wl + ' nm';
+  if (single) {
+    el('heroLabel').textContent = '中央亮帶寬度（屏幕上）';
+    el('heroVal').textContent = R.centralCm.toFixed(2);
+    el('heroUnit').textContent = 'cm';
+    el('r2Label').textContent = '縫寬 a';
+    el('r2Val').textContent = state.a.toFixed(3) + ' mm';
+    el('r3Label').textContent = '第一暗紋角度 θ₁';
+    el('r3Val').textContent = R.th1Deg.toFixed(2) + '°';
+    el('r4Label').textContent = '第一暗紋位置 y₁';
+    el('r4Val').textContent = '±' + (R.y1mm / 10).toFixed(2) + ' cm';
+    el('hudNote').innerHTML = '縫寬 <b>a</b> 愈窄，中央亮帶愈寬（a 在分母）；λ 或 L 愈大也愈寬。<b>中央亮帶是兩側亮帶的兩倍寬。</b>公式的 m = ±1、±2… 是暗紋。';
+    if (lastFormula !== 'single') {
+      katex.render('a\\sin\\theta = m\\lambda', el('formula'), { throwOnError: false });
+      lastFormula = 'single';
+    }
+  } else {
+    el('heroLabel').textContent = '相鄰亮紋間距 Δy';
+    el('heroVal').textContent = R.dyMm.toFixed(2);
+    el('heroUnit').textContent = 'mm';
+    el('r2Label').textContent = '雙縫間距 d';
+    el('r2Val').textContent = state.d.toFixed(2) + ' mm';
+    el('r3Label').textContent = '屏幕距離 L';
+    el('r3Val').textContent = state.L.toFixed(1) + ' m';
+    if (state.useWidth) {
+      el('r4Label').textContent = '單縫包絡第一暗紋';
+      el('r4Val').textContent = '±' + (R.y1mm / 10).toFixed(2) + ' cm';
+      el('hudNote').innerHTML = '<b>包絡由縫寬 a 決定（暗紋 a sinθ = nλ）、細條紋由縫距 d 決定（亮紋 d sinθ = mλ）。</b>當 m = n·(d/a) 是整數時，第 m 級亮紋會落在包絡暗線上（缺級）。';
+      if (lastFormula !== 'doubleW') {
+        katex.render('d\\sin\\theta=m\\lambda,\\quad \\Delta y=\\frac{\\lambda L}{d}', el('formula'), { throwOnError: false });
+        lastFormula = 'doubleW';
+      }
+    } else {
+      el('r4Label').textContent = '單縫包絡';
+      el('r4Val').innerHTML = '<span class="dim">不計（點狀狹縫）</span>';
+      el('hudNote').innerHTML = '光源單縫先把雷射變成線光源，再照到雙縫。理想點狀雙縫的亮紋等亮、等距（d sinθ = mλ），<b>d 愈大條紋愈密</b>；開啟「考慮狹縫寬度 a」可看到包絡。';
+      if (lastFormula !== 'doubleI') {
+        katex.render('d\\sin\\theta=m\\lambda,\\quad \\Delta y=\\frac{\\lambda L}{d}', el('formula'), { throwOnError: false });
+        lastFormula = 'doubleI';
+      }
+    }
+  }
+}
+
+function syncControls() {
+  const single = state.mode === 'single';
+  el('modeSingle').classList.toggle('on', single);
+  el('modeDouble').classList.toggle('on', !single);
+  el('widthToggle').classList.toggle('hide', single);
+  el('widthToggle').classList.toggle('on', state.useWidth);
+  el('modeSingle').setAttribute('aria-selected', String(single));
+  el('modeDouble').setAttribute('aria-selected', String(!single));
+  el('widthToggle').setAttribute('aria-pressed', String(state.useWidth));
+
+  el('sl_wl').classList.remove('hide');
+  el('sl_L').classList.remove('hide');
+  el('sl_a').classList.toggle('hide', !single && !state.useWidth);
+  el('sl_d').classList.toggle('hide', single);
+  el('sl_wl').style.order = 1;
+  el('sl_a').style.order = single ? 2 : 3;
+  el('sl_d').style.order = 2;
+  el('sl_L').style.order = 4;
+  el('sliders').style.gridTemplateColumns = '1fr';
+
+  const set = (id, v, min, max, out, text) => {
+    const e = el(id);
+    e.value = v;
+    e.style.setProperty('--pct', clamp((v - min) / (max - min), 0, 1) * 100 + '%');
+    el(out).textContent = text;
+  };
+  set('wl', state.wl, 400, 700, 'wlOut', state.wl + ' nm');
+  // a 的範圍隨模式／d 改變：單縫 0.02–0.20；雙縫＋寬度時上限 min(0.20, 0.8 d)，確保 a < d
+  const aVal = single ? state.a : state.aW;
+  const aMax = single ? 0.20 : maxAForD(state.d);
+  const ae = el('a');
+  ae.min = '0.02'; ae.max = aMax.toFixed(3); ae.step = '0.005';
+  ae.value = aVal;
+  ae.style.setProperty('--pct', clamp((aVal - 0.02) / (aMax - 0.02), 0, 1) * 100 + '%');
+  el('aOut').textContent = aVal.toFixed(3) + ' mm';
+  el('aOut').style.color = '';
+  set('d', state.d, 0.10, 0.60, 'dOut', state.d.toFixed(2) + ' mm');
+  set('L', state.L, 0.5, 2.5, 'LOut', state.L.toFixed(1) + ' m');
+  if (window.LabShell && window.LabShell.syncRanges) window.LabShell.syncRanges(el('controlPanel'));
+}
+
+// ---------- 3D tags ----------
+const tagAnchors = [
+  { el: el('tagLaser'), pos: new THREE.Vector3(0, 2.28, LASER_Z), side: false },
+  { el: el('tagSource'), pos: new THREE.Vector3(0, BEAM_H + 0.68, SRC_Z), side: false, onlyDouble: true },
+  { el: el('tagSlit'), pos: new THREE.Vector3(0, 2.68, SLIT_Z), side: false },
+  { el: el('tagScreen'), pos: new THREE.Vector3(0, SCREEN_Y + 1.72, 0), side: false },
+];
+const _v = new THREE.Vector3();
+function updateTags() {
+  // 標籤住在 #stage 裡，座標一律用 stage 的本地座標（與 updateTags 所在的畫布同一塊）
+  const sR = stageEl.getBoundingClientRect();
+  const w = Math.max(1, sR.width), h = Math.max(1, sR.height);
+  const panelEl = document.querySelector('.viewpanel');
+  const hudEl = document.querySelector('.hud');
+  const localRect = r => {
+    if (!r || !r.width) return { width: 0, left: 0, right: 0, top: 0, bottom: 0 };
+    return { width: r.width, left: r.left - sR.left, right: r.right - sR.left, top: r.top - sR.top, bottom: r.bottom - sR.top };
+  };
+  const pR = panelEl ? localRect(panelEl.getBoundingClientRect()) : { width: 0 };
+  const hR = hudEl ? localRect(hudEl.getBoundingClientRect()) : { width: 0 };
+  for (let i = 0; i < tagAnchors.length; i++) {
+    const t = tagAnchors[i];
+    if ((faceView && i !== 3) || (t.onlyDouble && state.mode === 'single')) { t.el.classList.remove('show'); continue; }
+    _v.copy(t.pos).project(camera);
+    const visible = _v.z < 1 && _v.z > -1;
+    if (!visible) { t.el.classList.remove('show'); continue; }
+    const x = (_v.x * 0.5 + 0.5) * w;
+    const y = (-_v.y * 0.5 + 0.5) * h;
+    const tw = t.el.offsetWidth || 160, th = t.el.offsetHeight || 28;
+    let bottom = y - 10;
+    let cx = x;
+    let left = cx - tw / 2, right = cx + tw / 2, top = bottom - th;
+    const hit = r => r.width > 0 && right > r.left - 6 && left < r.right + 6 && bottom > r.top - 6 && top < r.bottom + 6;
+    if (hit(pR)) {
+      cx = pR.right + 8 + tw / 2;
+      left = cx - tw / 2; right = cx + tw / 2;
+    }
+    if (hit(hR)) {
+      cx = hR.left - 8 - tw / 2;
+      left = cx - tw / 2; right = cx + tw / 2;
+    }
+    cx = clamp(cx, tw / 2 + 6, w - tw / 2 - 6);
+    bottom = clamp(bottom, th + 12, h - 8);
+    t.el.style.transform = `translate(-50%, -100%) translate(${cx.toFixed(1)}px, ${bottom.toFixed(1)}px)`;
+    t.el.classList.add('show');
+  }
+}
+
+// ---------- 更新全部 ----------
+function effectiveA() { return state.mode === 'single' ? state.a : state.aW; }
+const Pstate = () => ({ mode: state.mode, wl: state.wl, a: effectiveA(), d: state.d, L: state.L, useWidth: state.useWidth });
+
+function placeCoreBeam(zNear, zFar) {
+  const len = zNear - zFar;
+  const mid = (zNear + zFar) / 2;
+  beam.scale.set(1, len, 1); beam.position.set(0, BEAM_H, mid);
+  beamGlow.scale.set(1, len, 1); beamGlow.position.set(0, BEAM_H, mid);
+}
+
+function updateAll() {
+  const single = state.mode === 'single';
+  // 雙縫時 a 必須 < d（上限 0.8 d）
+  if (!single) {
+    const amax = maxAForD(state.d);
+    if (state.aW > amax + 1e-9) state.aW = amax;
+  }
+  const P = Pstate();
+  const rgb = wavelengthRGB(state.wl);
+  C.rgb = rgb;
+  const uiRgb = displayRgb(rgb);
+  const css = rgbCss(uiRgb);
+  const col = new THREE.Color(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255);
+  document.documentElement.style.setProperty('--laser', css);
+  el('sliders').parentElement.style.setProperty('--acc', css);
+  for (const t of tagAnchors) t.el.style.setProperty('--c', css);
+
+  // 3D 材質顏色（用光本身的顏色，不用 UI 提亮色）
+  beamMat.color.copy(col); beamGlowMat.color.copy(col);
+  beamWideMat.color.copy(col);
+  fanMat.color.copy(col);
+  slitMatSingle.color.copy(col); slitMatA.color.copy(col); slitMatB.color.copy(col);
+  slitGlowSingle.material.color.copy(col);
+  srcSlitMat.color.copy(col); srcSlitGlowMat.color.copy(col);
+  laser.userData.ring.material.color.copy(col);
+  laser.userData.ring.material.emissive.copy(col);
+  laser.userData.lens.material.color.copy(col);
+  screenLight.color.copy(col);
+
+  // 狹縫幾何：a、d 用同一把尺（1 mm ↔ 0.9 世界單位），比例與物理值一致
+  const th = 0.86;
+  let halfSlit;
+  if (single) {
+    slitSingle.visible = true; slitGlowSingle.visible = true;
+    slitD1.visible = false; slitD2.visible = false;
+    const w = 0.9 * state.a;
+    slitSingle.scale.set(w, th, 1);
+    slitGlowSingle.scale.set(w * 3.2, th * 1.04, 1);
+    halfSlit = w / 2 + 0.03;
+    // 細光束直達狹縫片
+    placeCoreBeam(APERTURE_Z, FAR_Z);
+    beamWide.visible = false;
+    sourceSlitGroup.visible = false;
+  } else {
+    slitSingle.visible = false; slitGlowSingle.visible = false;
+    slitD1.visible = true; slitD2.visible = true;
+    const sep = 0.9 * state.d;
+    const w = state.useWidth ? 0.9 * state.aW : 0.026;
+    slitD1.scale.set(w, th, 1); slitD2.scale.set(w, th, 1);
+    slitD1.position.x = -sep / 2; slitD2.position.x = sep / 2;
+    halfSlit = sep / 2 + w / 2 + 0.02;
+    // 先過光源單縫，再展開蓋住雙縫的兩條縫
+    placeCoreBeam(APERTURE_Z, SRC_Z + 0.084);
+    beamWide.visible = true;
+    sourceSlitGroup.visible = true;
+    const nearZ = SRC_Z - 0.03, nearHalfX = 0.05, nearHalfY = 0.28;
+    const farHalfX = sep / 2 + w / 2 + 0.06;
+    const farHalfY = 0.46;
+    const sxArr = [-1, 1, 1, -1], syArr = [-1, -1, 1, 1];
+    const bp = beamWideGeo.attributes.position;
+    for (let i = 0; i < 4; i++) {
+      bp.setXYZ(i, sxArr[i] * nearHalfX, BEAM_H + syArr[i] * nearHalfY, nearZ);
+      bp.setXYZ(i + 4, sxArr[i] * farHalfX, BEAM_H + syArr[i] * farHalfY, FAR_Z);
+    }
+    bp.needsUpdate = true;
+    beamWideGeo.computeBoundingSphere();
+  }
+
+  // 屏幕位置
+  const sz = screenZFor(state.L);
+  screenGroup.position.set(0, SCREEN_Y, sz);
+  screenLight.position.set(0, BEAM_H * 0.92, sz + 1.1);
+  tagAnchors[3].pos.set(0, SCREEN_Y + 1.66, sz);
+
+  // 光扇
+  const pos = fanGeo.attributes.position;
+  const frontZ = SLIT_Z - 0.02;
+  pos.setXYZ(0, -halfSlit, BEAM_H, frontZ);
+  pos.setXYZ(1, halfSlit, BEAM_H, frontZ);
+  pos.setXYZ(2, -SCREEN_W / 2 * 0.97, BEAM_H, sz + 0.05);
+  pos.setXYZ(3, SCREEN_W / 2 * 0.97, BEAM_H, sz + 0.05);
+  pos.needsUpdate = true;
+  fanGeo.computeBoundingSphere();
+
+  // 紋理與 UI
+  drawScreenTexture();
+  const R = readouts(P);
+  renderHud(R);
+  drawMini();
+  syncControls();
+
+  // tags 文字
+  const aVal = effectiveA();
+  el('tagLaserTxt').textContent = state.wl + ' nm';
+  el('tagSlitTxt').textContent = single
+    ? `單縫 a = ${state.a.toFixed(3)} mm`
+    : `雙縫 d = ${state.d.toFixed(2)} mm` + (state.useWidth ? ` · a = ${state.aW.toFixed(3)} mm` : '');
+  el('tagScreenTxt').textContent = `L = ${state.L.toFixed(1)} m`;
+
+  // 「正對屏幕」時 L 改變，相機跟著重新置中
+  if (faceView) faceScreen();
+}
+
+// ---------- 事件 ----------
+function bindSlider(id, key, parse) {
+  el(id).addEventListener('input', e => {
+    state[key] = parse(e.target.value);
+    updateAll();
+  });
+}
+bindSlider('wl', 'wl', v => Math.round(parseFloat(v)));
+el('a').addEventListener('input', e => {
+  const v = parseFloat(e.target.value);
+  if (state.mode === 'single') state.a = clamp(v, 0.02, 0.20);
+  else state.aW = clamp(v, 0.02, maxAForD(state.d));
+  updateAll();
+});
+bindSlider('d', 'd', v => parseFloat(v));
+bindSlider('L', 'L', v => parseFloat(v));
+
+el('modeSingle').addEventListener('click', () => { if (state.mode !== 'single') { state.mode = 'single'; updateAll(); } });
+el('modeDouble').addEventListener('click', () => { if (state.mode !== 'double') { state.mode = 'double'; updateAll(); } });
+el('widthToggle').addEventListener('click', () => { state.useWidth = !state.useWidth; updateAll(); });
+el('resetCam').addEventListener('click', homeCamera);
+el('faceScreen').addEventListener('click', faceScreen);
+
+// 探針
+function probeFromEvent(e) {
+  const rect = viewCanvas.getBoundingClientRect();
+  const px = (e.clientX - rect.left) / rect.width * VW;
+  probeMm = clamp(vmm(px), -SCREEN_HALF_MM, SCREEN_HALF_MM);
+  drawMini();
+}
+viewCanvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) probeFromEvent(e); });
+viewCanvas.addEventListener('pointerdown', e => { viewCanvas.setPointerCapture(e.pointerId); probeFromEvent(e); });
+viewCanvas.addEventListener('pointerleave', () => {});
+
+// ---------- loop ----------
+updateAll();
+if (qs.get('face') === '1') faceScreen();
+
+let stillFrames = 0;
+function frame() {
+  controls.update();
+  renderer.render(scene, camera);
+  updateTags();
+  if (STILL) {
+    if (!window.__dbgShot) {
+      window.__dbgShot = true;
+      const dbgImg = new Image();
+      dbgImg.src = renderer.domElement.toDataURL('image/png');
+      dbgImg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none';
+      stageEl.appendChild(dbgImg);
+    }
+    if (stillFrames++ < 2) requestAnimationFrame(frame);
+  } else {
+    requestAnimationFrame(frame);
+  }
+}
+requestAnimationFrame(frame);
+el('loading').classList.add('done');
+
+window.addEventListener('resize', () => {
+  const { w, h } = stageSize();
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+  if (faceView) faceScreen();
+  else if (!userTouched) homeCamera();
+  updateAll();
+  updateTags();
+});
+</script>
+</body>
+</html>

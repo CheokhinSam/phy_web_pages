@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚖️ 共點力的平衡與摩擦力 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
+
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true }
+      };
+    </script>
+    <script id="MathJax-script" async crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="lab-shell-body">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/mechanics/" class="ls-back">
+                ←經典力學</a><div class="ls-title-wrap">
+            <h1 class="ls-title">⚖️ 共點力的平衡與摩擦力</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">實驗說明</button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <div class="ls-panel-head"><span class="ls-step">1</span><span>選擇模式與參數</span></div>
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <section class="ls-stage" aria-label="實驗舞台">
+            <div class="canvas-wrapper">
+                <canvas id="physicsCanvas" role="img" aria-label="⚖️ 共點力的平衡與摩擦力：互動物理模擬"></canvas>
+            </div>
+        </section>
+
+        <aside class="ls-results" id="lsResults" aria-label="即時數據">
+            <div class="ls-panel-head"><span class="ls-step">2</span><span>即時數據</span></div>
+            <div class="data-cards-grid" id="dataCardsGrid"></div>
+        </aside>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-label="實驗說明" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>畫面有兩種平衡情境，用左側「模式」切換：</p>
+
+<ul>
+  <li><strong>三力懸掛</strong>：兩條繩把重物吊在天花板下，畫出張力 $T_1$、$T_2$、重力 $G$ 與封閉力三角形。</li>
+  <li><strong>斜面摩擦力</strong>：木塊放在斜面上，畫出 $mg$、$N$、$f$ 與兩個分力，灰色虛線是臨界角。</li>
+</ul>
+
+<p>拖曳滑桿，箭頭、力三角形與右側數據即時更新。按「開始」會自動慢掃一個關鍵角度，再按一次暫停；按「重設」停止示範、把所有滑桿恢復成預設值（模式不變）。</p>
+
+<p>張力箭頭太長會在天花板前截短並標 ×倍率，力三角形始終用真實比例。斜面箭頭從木塊表面出發、共用同一個比例尺；m 在 8–10 kg 時箭頭不再伸長，數值看右側卡片。</p>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="共點力平衡">共點力平衡</h3>
+
+<p>幾個力作用在同一點而平衡時，合力為零：</p>
+
+\[\sum \vec F = 0\]
+
+<h3 id="三力懸掛">三力懸掛</h3>
+
+<p>把結點與重物當成一個研究對象，它受 $T_1$、$T_2$、$G$。圖中 $\theta_1$、$\theta_2$ 都是<strong>繩與鉛直線的夾角</strong>（不是兩繩之間的夾角），藍色弧與鉛直虛線標出這兩個角。水平與豎直方向各寫一條：</p>
+
+\[\begin{aligned}
+T_1\sin\theta_1 &amp;= T_2\sin\theta_2 \\
+T_1\cos\theta_1 + T_2\cos\theta_2 &amp;= G
+\end{aligned}\]
+
+<p>解得</p>
+
+\[\begin{aligned}
+T_1 &amp;= \frac{G\sin\theta_2}{\sin(\theta_1+\theta_2)} \\
+T_2 &amp;= \frac{G\sin\theta_1}{\sin(\theta_1+\theta_2)}
+\end{aligned}\]
+
+<p>對稱懸掛 $\theta_1=\theta_2=\theta$ 時 $T_1=T_2=T$：</p>
+
+\[T = \frac{G}{2\cos\theta}\]
+
+<p>$\theta=0^\circ$ 時 $T=G/2$；$\theta$ 變大，$\cos\theta$ 變小，$T$ 變大。例如 $G=50\ \text{N}$、$\theta=30^\circ$ 時 $T\approx28.9\ \text{N}$；$\theta=70^\circ$ 時 $T\approx73.1\ \text{N}$。</p>
+
+<h3 id="斜面摩擦力">斜面摩擦力</h3>
+
+<p>把重力拆成沿斜面與垂直斜面兩個方向：</p>
+
+\[\begin{aligned}
+mg\sin\theta &amp;\quad \text{（沿斜面向下）} \\
+mg\cos\theta &amp;\quad \text{（壓進斜面）}
+\end{aligned}\]
+
+<p>垂直方向沒有運動，所以 $N = mg\cos\theta$。本實驗取「最大靜摩擦係數與滑動摩擦係數取同一個」$\mu$，所以 $f_{\max} = \mu N = \mu mg\cos\theta$。</p>
+
+<p>木塊靜止時，靜摩擦只抵銷沿斜面的重力分量：</p>
+
+\[f = mg\sin\theta \quad (\text{靜止時，不是直接等於 }\mu N)\]
+
+<p>只要 $mg\sin\theta \le \mu N$ 就靜止；臨界時兩者相等，得</p>
+
+\[\tan\theta_c = \mu\]
+
+<p>超過臨界角就下滑，此時摩擦力是 $\mu N$，合力與加速度為</p>
+
+\[\begin{aligned}
+F_{\text{合}} &amp;= mg\sin\theta - \mu N \\
+a &amp;= g(\sin\theta - \mu\cos\theta)
+\end{aligned}\]
+
+<h3 id="預設數字">預設數字</h3>
+
+<p>懸掛預設 $G=50\ \text{N}$、$\theta_1=\theta_2=30^\circ$，$T_1=T_2\approx28.9\ \text{N}$，合力為 0。</p>
+
+<p>斜面預設 $m=2\ \text{kg}$、$\theta=20^\circ$、$\mu=0.5$：</p>
+
+\[\begin{aligned}
+mg &amp;= 20.0\ \text{N} \\
+N &amp;= mg\cos20^\circ \approx 18.8\ \text{N} \\
+mg\sin20^\circ &amp;\approx 6.8\ \text{N} \\
+\mu N &amp;\approx 9.4\ \text{N}
+\end{aligned}\]
+
+<p>$\theta_c=\arctan0.5\approx26.6^\circ$；$20^\circ&lt;26.6^\circ$，木塊靜止，$f=6.8\ \text{N}$ 而不是 $9.4\ \text{N}$。</p>
+
+<h3 id="約定">約定</h3>
+
+<ul>
+  <li>取 $g = 10\ \text{N/kg}$。</li>
+  <li>$\mu=0$ 時 $\theta_c=0^\circ$，只要 $\theta&gt;0^\circ$ 就下滑。</li>
+  <li>$\theta=0^\circ$ 時斜面放平，$mg\sin\theta=0$，摩擦力也是 0。</li>
+  <li>$\mu$ 滑桿上限 1.0、$\theta$ 上限 $45^\circ$：$\mu=1$ 時 $\theta_c=45^\circ$，所以兩者同時拉到最大剛好是臨界（仍靜止）。</li>
+  <li>m=8–10 kg 時箭頭長度封頂、不再伸長，實際數值看右側卡片。</li>
+</ul>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script src="/phylab/assets/js/lab-scene.js"></script>
+
+
+
+
+
+
+<script src="/phylab/assets/js/force-kit.js"></script>
+
+
+
+
+
+
+<script src="/phylab/assets/js/force-scene.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/equilibrium-friction.js"></script>
+
+</body>
+</html>

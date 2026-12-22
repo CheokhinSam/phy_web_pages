@@ -1,0 +1,834 @@
+/* ==========================================================================
+   LAB SHELL — 四個設計方向（?theme=a|b|c|d）
+   --------------------------------------------------------------------------
+   a  明亮教科書／實驗講義
+   b  實驗室儀器
+   c  科普雜誌／編輯風
+   d  深色但去 AI 感（檔案室／天文台）
+   只覆蓋 lab-shell.css 的 token 與表面；版面骨架不變。
+   ========================================================================== */
+
+/* ==========================================================================
+   A — 明亮教科書／實驗講義
+   紙白偏冷、墨綠黑字、深藍重點、琥珀螢光筆；直角細框、無陰影、襯線標題。
+   ========================================================================== */
+body.ls-theme-a {
+    --ls-bg: #f1f4f0;
+    --ls-text: #16201c;
+    background: #f1f4f0;
+    color: #16201c;
+}
+body.ls-theme-a .ls-topbar {
+    background: #fbfcfa;
+    border-bottom: 2px solid #16201c;
+}
+body.ls-theme-a .ls-back {
+    border: 1px solid #16201c;
+    border-radius: 0;
+    background: #fff;
+    color: #16201c;
+    font-family: 'Noto Sans TC', sans-serif;
+}
+body.ls-theme-a .ls-back:hover { background: #16201c; color: #fff; border-color: #16201c; }
+body.ls-theme-a .ls-kicker { color: #1e5aa8; font-family: 'Noto Sans TC', sans-serif; letter-spacing: .04em; }
+body.ls-theme-a .ls-title {
+    font-family: 'Noto Serif TC', 'Songti TC', serif;
+    font-weight: 700;
+    color: #16201c;
+    letter-spacing: 0.01em;
+}
+body.ls-theme-a .ls-subtitle { color: #4b5a53; }
+
+body.ls-theme-a .ls-dock,
+body.ls-theme-a .ls-results {
+    background: #fbfcfa;
+    border: 1px solid #b8c5bc;
+    border-radius: 4px;
+    box-shadow: none;
+}
+body.ls-theme-a .ls-dock { border-top: 3px solid #1e5aa8; }
+body.ls-theme-a .ls-results { border-top: 3px solid #16201c; }
+body.ls-theme-a .ls-panel-head { color: #16201c; font-size: 0.8rem; letter-spacing: .02em; }
+body.ls-theme-a .ls-step {
+    border-radius: 0;
+    background: #1e5aa8;
+    border-color: #1e5aa8;
+    color: #fff;
+    font-family: 'Noto Sans TC', sans-serif;
+}
+body.ls-theme-a .ls-dock .control-box label { color: #16201c; font-weight: 600; }
+body.ls-theme-a .ls-dock .control-box label > span:last-child { color: #4b5a53; }
+body.ls-theme-a .ls-dock .control-box input[type="range"] { accent-color: #1e5aa8; }
+body.ls-theme-a .ls-dock .control-box select { background: #fff; color: #16201c; border-color: #99aaa0; border-radius: 2px; }
+body.ls-theme-a .ls-dock .cm-val { color: #1e5aa8 !important; }
+body.ls-theme-a .ls-dock .cm-mode-select,
+body.ls-theme-a .ls-dock .cm-slider-select {
+    background: #fff !important;
+    color: #16201c !important;
+    border: 1px solid #99aaa0 !important;
+    border-radius: 2px !important;
+}
+body.ls-theme-a .ls-dock .cm-formula {
+    background: #f3f6f2 !important;
+    border: 1px solid #ccd7cf !important;
+    border-left: 3px solid #1e5aa8 !important;
+    border-radius: 0 !important;
+}
+body.ls-theme-a .ls-dock .cm-formula-title { color: #1e5aa8 !important; }
+body.ls-theme-a .ls-dock .cm-formula .katex { color: #16201c; }
+body.ls-theme-a .ls-dock .cm-buttons { border-top: 1px solid #ccd7cf; background: linear-gradient(180deg, rgba(251,252,250,.6), #fbfcfa 35%); }
+body.ls-theme-a .ls-dock .cm-buttons button { border-radius: 2px !important; font-family: 'Noto Sans TC', sans-serif; }
+body.ls-theme-a .ls-dock #cmStart {
+    background: #1e5aa8 !important;
+    color: #fff !important;
+    border: 1px solid #164a8a !important;
+    box-shadow: none;
+}
+body.ls-theme-a .ls-dock #cmStart:hover { background: #164a8a !important; }
+body.ls-theme-a .ls-dock #cmPause,
+body.ls-theme-a .ls-dock #cmReset {
+    background: #fff !important;
+    color: #16201c !important;
+    border: 1px solid #16201c !important;
+}
+body.ls-theme-a .ls-dock #cmPause:hover,
+body.ls-theme-a .ls-dock #cmReset:hover { background: #eef2ee !important; }
+body.ls-theme-a .ls-hint {
+    background: #f7f4e6;
+    border: 1px solid #e2cf8a;
+    border-left: 3px solid #d8a51b;
+    border-radius: 0;
+    color: #4b4a3c;
+}
+body.ls-theme-a .ls-hint b { color: #16201c; }
+
+body.ls-theme-a .ls-stage {
+    background:
+        linear-gradient(rgba(22, 32, 28, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(22, 32, 28, 0.045) 1px, transparent 1px),
+        #eef2ef;
+    background-size: 28px 28px, 28px 28px, auto;
+    border: 1px solid #b8c5bc;
+    border-radius: 4px;
+    box-shadow: none;
+}
+body.ls-theme-a .ls-results .data-card {
+    background: #fff;
+    border: 1px solid #b8c5bc;
+    border-radius: 2px;
+    padding: 10px 11px;
+}
+body.ls-theme-a .ls-results .data-card.highlight {
+    border: 1px solid #1e5aa8;
+    border-left: 4px solid #1e5aa8;
+    background: #f2f7fd;
+    box-shadow: none;
+}
+body.ls-theme-a .ls-results .data-card.highlight::before { display: none; }
+body.ls-theme-a .ls-results .card-label { color: #4b5a53; font-weight: 700; }
+body.ls-theme-a .ls-results .data-card.highlight .card-label { color: #1e5aa8; }
+body.ls-theme-a .ls-results .card-num { color: #16201c; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+body.ls-theme-a .ls-results .data-card.highlight .card-num { color: #1e5aa8; }
+body.ls-theme-a .ls-results .card-unit { color: #55665e; }
+body.ls-theme-a .ls-info { border-top: 1px solid #ccd7cf; }
+body.ls-theme-a .ls-info .tab-btn {
+    border-radius: 0;
+    border: none;
+    border-bottom: 2px solid #ccd7cf;
+    background: transparent;
+    color: #4b5a53;
+    padding: 7px 4px;
+}
+body.ls-theme-a .ls-info .tab-btn.active {
+    background: transparent;
+    border-bottom: 3px solid #1e5aa8;
+    color: #16201c;
+    font-weight: 800;
+}
+body.ls-theme-a.lab-shell-body .lab-markdown-content { color: #2a3832; font-size: 0.85rem; line-height: 1.78; }
+body.ls-theme-a.lab-shell-body .lab-markdown-content h1,
+body.ls-theme-a.lab-shell-body .lab-markdown-content h2,
+body.ls-theme-a.lab-shell-body .lab-markdown-content h3 {
+    font-family: 'Noto Serif TC', serif;
+    color: #16201c;
+}
+body.ls-theme-a.lab-shell-body .lab-markdown-content a { color: #1e5aa8; }
+
+/* ==========================================================================
+   B — 實驗室儀器
+   石墨機身、暖象牙讀數、琥珀指示；IBM Plex、直邊、刻度尺細節、LCD 公式窗。
+   ========================================================================== */
+body.ls-theme-b {
+    --ls-bg: #1b1e20;
+    --ls-text: #e9e5da;
+    background: #1b1e20;
+    color: #e9e5da;
+    font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif;
+}
+body.ls-theme-b .ls-topbar {
+    background: #222629;
+    border-bottom: 1px solid #3b4146;
+    background-image: repeating-linear-gradient(90deg, rgba(233,229,218,.14) 0 1px, transparent 1px 24px);
+    background-size: 100% 5px;
+    background-repeat: no-repeat;
+    background-position: bottom;
+}
+body.ls-theme-b .ls-back {
+    border: 1px solid #4a5258;
+    border-radius: 2px;
+    background: #2b3034;
+    color: #e9e5da;
+    font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif;
+}
+body.ls-theme-b .ls-back:hover { border-color: #e0a04a; background: #343a3f; color: #fff; }
+body.ls-theme-b .ls-kicker { color: #e0a04a; font-family: 'IBM Plex Mono', monospace; }
+body.ls-theme-b .ls-title { font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; font-weight: 600; letter-spacing: .01em; }
+body.ls-theme-b .ls-subtitle { color: #9aa2a8; }
+
+body.ls-theme-b .ls-dock,
+body.ls-theme-b .ls-results {
+    background: #24282b;
+    border: 1px solid #3b4146;
+    border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 10px 26px rgba(0,0,0,.28);
+}
+body.ls-theme-b .ls-panel-head { color: #e0a04a; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: .08em; }
+body.ls-theme-b .ls-step {
+    border-radius: 1px;
+    background: #171a1c;
+    border: 1px solid #4a5258;
+    color: #e0a04a;
+    font-family: 'IBM Plex Mono', monospace;
+}
+body.ls-theme-b .ls-dock .control-box label { color: #d8d3c7; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; font-weight: 500; }
+body.ls-theme-b .ls-dock .control-box label > span:last-child { color: #e0a04a; font-family: 'IBM Plex Mono', monospace; }
+body.ls-theme-b .ls-dock .control-box input[type="range"] {
+    accent-color: #e0a04a;
+    height: 6px;
+}
+body.ls-theme-b .ls-dock .control-box select { background: #141719; color: #efe9dc; border-color: #4a5258; border-radius: 2px; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; }
+body.ls-theme-b .ls-dock .cm-val { color: #e0a04a !important; font-family: 'IBM Plex Mono', monospace; }
+body.ls-theme-b .ls-dock .cm-mode-select,
+body.ls-theme-b .ls-dock .cm-slider-select {
+    background: #121517 !important;
+    color: #efe9dc !important;
+    border: 1px solid #4a5258 !important;
+    border-radius: 2px !important;
+}
+body.ls-theme-b .ls-dock .cm-formula {
+    background: #101619 !important;
+    border: 1px solid #343a3f !important;
+    border-radius: 2px !important;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,.55) !important;
+}
+body.ls-theme-b .ls-dock .cm-formula-title { color: #7f8a90 !important; font-family: 'IBM Plex Mono', monospace; }
+body.ls-theme-b .ls-dock .cm-formula .katex { color: #efe6cf; }
+body.ls-theme-b .ls-dock .cm-buttons { border-top: 1px solid #3b4146; background: linear-gradient(180deg, rgba(36,40,43,.6), #24282b 35%); }
+body.ls-theme-b .ls-dock .cm-buttons button { border-radius: 2px !important; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; letter-spacing: .04em; }
+body.ls-theme-b .ls-dock #cmStart {
+    background: #e0a04a !important;
+    color: #1a1410 !important;
+    border: 1px solid #f0bd72 !important;
+    box-shadow: 0 1px 0 rgba(0,0,0,.5);
+}
+body.ls-theme-b .ls-dock #cmStart:hover { background: #f0b25f !important; }
+body.ls-theme-b .ls-dock #cmPause,
+body.ls-theme-b .ls-dock #cmReset {
+    background: #2c3135 !important;
+    color: #d8d3c7 !important;
+    border: 1px solid #4a5258 !important;
+}
+body.ls-theme-b .ls-dock #cmPause:hover,
+body.ls-theme-b .ls-dock #cmReset:hover { border-color: #e0a04a !important; background: #343a3f !important; }
+body.ls-theme-b .ls-hint {
+    border: 1px solid #3b4146;
+    border-left: 2px solid #e0a04a;
+    border-radius: 2px;
+    background: #1b1f21;
+    color: #aab2b7;
+    font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif;
+}
+body.ls-theme-b .ls-hint b { color: #e0a04a; }
+
+body.ls-theme-b .ls-stage {
+    background:
+        linear-gradient(rgba(233,229,218,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(233,229,218,.035) 1px, transparent 1px),
+        #171b1e;
+    background-size: 36px 36px, 36px 36px, auto;
+    border: 1px solid #3b4146;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 6px #202427, inset 0 0 70px rgba(0,0,0,.55);
+}
+body.ls-theme-b .ls-results .data-card {
+    background: #101619;
+    border: 1px solid #343a3f;
+    border-radius: 2px;
+    box-shadow: inset 0 1px 8px rgba(0,0,0,.5);
+}
+body.ls-theme-b .ls-results .data-card.highlight {
+    border: 1px solid #e0a04a;
+    background: #131a1d;
+    box-shadow: inset 0 1px 8px rgba(0,0,0,.5), inset 0 0 0 1px rgba(224,160,74,.18);
+}
+body.ls-theme-b .ls-results .data-card.highlight::before { display: none; }
+body.ls-theme-b .ls-results .card-label { color: #9aa2a8; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; font-size: 0.68rem; font-weight: 500; }
+body.ls-theme-b .ls-results .data-card.highlight .card-label { color: #e0a04a; }
+body.ls-theme-b .ls-results .card-num { color: #efe6cf; font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
+body.ls-theme-b .ls-results .data-card.highlight .card-num { color: #f3c67d; }
+body.ls-theme-b .ls-results .card-unit { color: #7f8a90; font-family: 'IBM Plex Mono', monospace; }
+body.ls-theme-b .ls-info { border-top: 1px solid #3b4146; }
+body.ls-theme-b .ls-info .tab-btn {
+    border-radius: 2px;
+    border: 1px solid #3b4146;
+    background: #1d2124;
+    color: #9aa2a8;
+    font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif;
+}
+body.ls-theme-b .ls-info .tab-btn.active {
+    background: #101619;
+    border-color: #e0a04a;
+    color: #e0a04a;
+}
+body.ls-theme-b.lab-shell-body .lab-markdown-content { color: #c4c9c7; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; font-size: 0.83rem; line-height: 1.72; }
+body.ls-theme-b.lab-shell-body .lab-markdown-content h1,
+body.ls-theme-b.lab-shell-body .lab-markdown-content h2,
+body.ls-theme-b.lab-shell-body .lab-markdown-content h3 { color: #efe9dc; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; }
+body.ls-theme-b.lab-shell-body .lab-markdown-content a { color: #e0a04a; }
+
+/* ==========================================================================
+   C — 科普雜誌／編輯風
+   冷白紙、純黑粗框、鈷藍／信號紅／太陽黃；大字襯線標題、不對稱感覺、零圓角。
+   ========================================================================== */
+body.ls-theme-c {
+    --ls-bg: #f5f6f8;
+    --ls-text: #0e1116;
+    background: #f5f6f8;
+    color: #0e1116;
+}
+body.ls-theme-c .ls-topbar {
+    background: #fff;
+    border-bottom: 3px solid #0e1116;
+    height: 72px;
+}
+body.ls-theme-c .ls-back {
+    border: 2px solid #0e1116;
+    border-radius: 0;
+    background: #ffcb2f;
+    color: #0e1116;
+    font-weight: 800;
+}
+body.ls-theme-c .ls-back:hover { background: #0e1116; color: #fff; border-color: #0e1116; }
+body.ls-theme-c .ls-kicker {
+    color: #e23a2e;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: -.01em;
+}
+body.ls-theme-c .ls-title {
+    font-family: 'Noto Serif TC', 'Songti TC', serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #0e1116;
+    letter-spacing: -.01em;
+}
+body.ls-theme-c .ls-subtitle { color: #3a414d; font-size: 0.78rem; }
+
+body.ls-theme-c .ls-dock,
+body.ls-theme-c .ls-results {
+    background: #fff;
+    border: 2px solid #0e1116;
+    border-radius: 0;
+    box-shadow: 5px 5px 0 #0e1116;
+}
+body.ls-theme-c .ls-dock { border-top: 10px solid #1f3bff; }
+body.ls-theme-c .ls-results { border-top: 10px solid #e23a2e; }
+body.ls-theme-c .ls-panel-head { color: #0e1116; font-size: 0.86rem; font-weight: 900; letter-spacing: 0; }
+body.ls-theme-c .ls-step {
+    border-radius: 0;
+    background: #0e1116;
+    border-color: #0e1116;
+    color: #ffcb2f;
+    font-family: 'Noto Sans TC', sans-serif;
+}
+body.ls-theme-c .ls-dock .control-box label { color: #0e1116; font-weight: 800; }
+body.ls-theme-c .ls-dock .control-box label > span:last-child { color: #1f3bff; font-weight: 800; }
+body.ls-theme-c .ls-dock .control-box input[type="range"] { accent-color: #e23a2e; }
+body.ls-theme-c .ls-dock .control-box select { background: #fff; color: #0e1116; border: 2px solid #0e1116; border-radius: 0; font-weight: 800; }
+body.ls-theme-c .ls-dock .cm-val { color: #1f3bff !important; }
+body.ls-theme-c .ls-dock .cm-mode-select,
+body.ls-theme-c .ls-dock .cm-slider-select {
+    background: #fff !important;
+    color: #0e1116 !important;
+    border: 2px solid #0e1116 !important;
+    border-radius: 0 !important;
+}
+body.ls-theme-c .ls-dock .cm-formula {
+    background: #ffcb2f !important;
+    border: 2px solid #0e1116 !important;
+    border-radius: 0 !important;
+}
+body.ls-theme-c .ls-dock .cm-formula-title { color: #0e1116 !important; font-weight: 900; }
+body.ls-theme-c .ls-dock .cm-formula .katex { color: #0e1116; }
+body.ls-theme-c .ls-dock .cm-buttons { border-top: 2px solid #0e1116; background: #fff; }
+body.ls-theme-c .ls-dock .cm-buttons button { border-radius: 0 !important; font-weight: 900; }
+body.ls-theme-c .ls-dock #cmStart {
+    background: #1f3bff !important;
+    color: #fff !important;
+    border: 2px solid #0e1116 !important;
+    box-shadow: 3px 3px 0 #0e1116;
+}
+body.ls-theme-c .ls-dock #cmStart:hover { background: #0e1116 !important; }
+body.ls-theme-c .ls-dock #cmPause,
+body.ls-theme-c .ls-dock #cmReset {
+    background: #fff !important;
+    color: #0e1116 !important;
+    border: 2px solid #0e1116 !important;
+}
+body.ls-theme-c .ls-dock #cmPause:hover,
+body.ls-theme-c .ls-dock #cmReset:hover { background: #ffcb2f !important; }
+body.ls-theme-c .ls-hint {
+    background: #fff;
+    border: 2px dashed #0e1116;
+    border-radius: 0;
+    color: #0e1116;
+}
+body.ls-theme-c .ls-hint b { color: #e23a2e; }
+
+body.ls-theme-c .ls-stage {
+    background:
+        radial-gradient(circle at 72% 18%, rgba(255, 203, 47, 0.9) 0 16%, transparent 16.2%),
+        linear-gradient(160deg, #dbe4ff 0%, #eef2ff 55%, #ffffff 100%);
+    border: 2px solid #0e1116;
+    border-radius: 0;
+    box-shadow: 5px 5px 0 #0e1116;
+}
+body.ls-theme-c .ls-results .data-card {
+    background: #fff;
+    border: 1px solid #0e1116;
+    border-radius: 0;
+    padding: 10px 11px;
+}
+body.ls-theme-c .ls-results .data-card.highlight {
+    background: #ffcb2f;
+    border: 2px solid #0e1116;
+    box-shadow: none;
+}
+body.ls-theme-c .ls-results .data-card.highlight::before { display: none; }
+body.ls-theme-c .ls-results .card-label { color: #0e1116; font-weight: 800; font-family: 'Noto Sans TC', sans-serif; }
+body.ls-theme-c .ls-results .data-card.highlight .card-label { color: #0e1116; }
+body.ls-theme-c .ls-results .card-num { color: #0e1116; font-family: 'Noto Serif TC', serif; font-weight: 900; }
+body.ls-theme-c .ls-results .data-card.highlight .card-num { color: #1f3bff; }
+body.ls-theme-c .ls-results .card-unit { color: #3a414d; font-weight: 700; }
+body.ls-theme-c .ls-info { border-top: 2px solid #0e1116; }
+body.ls-theme-c .ls-info .tab-btn {
+    border-radius: 0;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #3a414d;
+    font-weight: 800;
+}
+body.ls-theme-c .ls-info .tab-btn.active {
+    background: transparent;
+    border-bottom: 4px solid #e23a2e;
+    color: #0e1116;
+}
+body.ls-theme-c.lab-shell-body .lab-markdown-content { color: #1c232e; font-size: 0.85rem; line-height: 1.78; }
+body.ls-theme-c.lab-shell-body .lab-markdown-content h1,
+body.ls-theme-c.lab-shell-body .lab-markdown-content h2,
+body.ls-theme-c.lab-shell-body .lab-markdown-content h3 {
+    font-family: 'Noto Serif TC', serif;
+    color: #0e1116;
+    font-weight: 900;
+}
+body.ls-theme-c.lab-shell-body .lab-markdown-content a { color: #1f3bff; }
+
+/* ==========================================================================
+   D — 深色但去 AI 感（檔案室／天文台）
+   暖炭黑、啞面、細線、黃銅單一重點；無漸層、無發光、無玻璃；襯線標題。
+   ========================================================================== */
+body.ls-theme-d {
+    --ls-bg: #131416;
+    --ls-text: #e8e5dd;
+    background: #131416;
+    color: #e8e5dd;
+}
+body.ls-theme-d .ls-topbar {
+    background: #131416;
+    border-bottom: 1px solid #2c2f33;
+}
+body.ls-theme-d .ls-back {
+    border: 1px solid #3a3e43;
+    border-radius: 4px;
+    background: transparent;
+    color: #e8e5dd;
+    font-weight: 600;
+}
+body.ls-theme-d .ls-back:hover { border-color: #c9a227; background: #1c1e21; color: #f4f1e8; }
+body.ls-theme-d .ls-kicker { color: #c9a227; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: .06em; }
+body.ls-theme-d .ls-title {
+    font-family: 'Noto Serif TC', 'Songti TC', serif;
+    font-weight: 700;
+    color: #f1eee5;
+    letter-spacing: .01em;
+}
+body.ls-theme-d .ls-subtitle { color: #8d8b84; }
+
+body.ls-theme-d .ls-dock,
+body.ls-theme-d .ls-results {
+    background: #1a1c1f;
+    border: 1px solid #2e3236;
+    border-radius: 6px;
+    box-shadow: none;
+}
+body.ls-theme-d .ls-panel-head { color: #9a978e; font-size: 0.76rem; letter-spacing: .04em; }
+body.ls-theme-d .ls-step {
+    border-radius: 3px;
+    background: transparent;
+    border: 1px solid #5a5140;
+    color: #c9a227;
+    font-family: 'Inter', sans-serif;
+}
+body.ls-theme-d .ls-dock .control-box label { color: #ddd9cf; font-weight: 500; }
+body.ls-theme-d .ls-dock .control-box label > span:last-child { color: #c9a227; }
+body.ls-theme-d .ls-dock .control-box input[type="range"] { accent-color: #c9a227; }
+body.ls-theme-d .ls-dock .control-box select { background: #131517; color: #e8e5dd; border-color: #3a3e43; border-radius: 4px; }
+body.ls-theme-d .ls-dock .cm-val { color: #c9a227 !important; }
+body.ls-theme-d .ls-dock .cm-mode-select,
+body.ls-theme-d .ls-dock .cm-slider-select {
+    background: #131517 !important;
+    color: #e8e5dd !important;
+    border: 1px solid #3a3e43 !important;
+    border-radius: 4px !important;
+}
+body.ls-theme-d .ls-dock .cm-formula {
+    background: #151719 !important;
+    border: 1px solid #2e3236 !important;
+    border-radius: 4px !important;
+}
+body.ls-theme-d .ls-dock .cm-formula-title { color: #7f7c75 !important; }
+body.ls-theme-d .ls-dock .cm-formula .katex { color: #e8e5dd; }
+body.ls-theme-d .ls-dock .cm-buttons { border-top: 1px solid #2e3236; background: linear-gradient(180deg, rgba(26,28,31,.6), #1a1c1f 35%); }
+body.ls-theme-d .ls-dock .cm-buttons button { border-radius: 4px !important; }
+body.ls-theme-d .ls-dock #cmStart {
+    background: #c9a227 !important;
+    color: #17140c !important;
+    border: 1px solid #c9a227 !important;
+    box-shadow: none;
+}
+body.ls-theme-d .ls-dock #cmStart:hover { background: #d9b13a !important; }
+body.ls-theme-d .ls-dock #cmPause,
+body.ls-theme-d .ls-dock #cmReset {
+    background: #1f2225 !important;
+    color: #ddd9cf !important;
+    border: 1px solid #3a3e43 !important;
+}
+body.ls-theme-d .ls-dock #cmPause:hover,
+body.ls-theme-d .ls-dock #cmReset:hover { border-color: #c9a227 !important; background: #24272b !important; }
+body.ls-theme-d .ls-hint {
+    border: 1px solid #2e3236;
+    border-radius: 4px;
+    background: #17191b;
+    color: #9a978e;
+}
+body.ls-theme-d .ls-hint b { color: #c9a227; }
+
+body.ls-theme-d .ls-stage {
+    background: #0f1113;
+    border: 1px solid #2e3236;
+    border-radius: 6px;
+    box-shadow: none;
+}
+body.ls-theme-d .ls-results .data-card {
+    background: #151719;
+    border: 1px solid #2e3236;
+    border-radius: 4px;
+}
+body.ls-theme-d .ls-results .data-card.highlight {
+    border: 1px solid #5a5140;
+    border-left: 3px solid #c9a227;
+    background: #1c1e20;
+    box-shadow: none;
+}
+body.ls-theme-d .ls-results .data-card.highlight::before { display: none; }
+body.ls-theme-d .ls-results .card-label { color: #9a978e; font-weight: 600; }
+body.ls-theme-d .ls-results .data-card.highlight .card-label { color: #c9a227; }
+body.ls-theme-d .ls-results .card-num { color: #eeeae0; font-family: 'Inter', sans-serif; font-weight: 700; }
+body.ls-theme-d .ls-results .data-card.highlight .card-num { color: #dfbd5c; }
+body.ls-theme-d .ls-results .card-unit { color: #7f7c75; }
+body.ls-theme-d .ls-info { border-top: 1px solid #2e3236; }
+body.ls-theme-d .ls-info .tab-btn {
+    border-radius: 4px;
+    border: 1px solid #2e3236;
+    background: transparent;
+    color: #9a978e;
+}
+body.ls-theme-d .ls-info .tab-btn.active {
+    background: #1c1e20;
+    border-color: #5a5140;
+    color: #c9a227;
+}
+body.ls-theme-d.lab-shell-body .lab-markdown-content { color: #b8b5ad; font-size: 0.84rem; line-height: 1.76; }
+body.ls-theme-d.lab-shell-body .lab-markdown-content h1,
+body.ls-theme-d.lab-shell-body .lab-markdown-content h2,
+body.ls-theme-d.lab-shell-body .lab-markdown-content h3 { font-family: 'Noto Serif TC', serif; color: #ece8de; }
+body.ls-theme-d.lab-shell-body .lab-markdown-content a { color: #c9a227; }
+
+/* 淺色主題：畫布上的 3D 白／淺色物件加一點邊緣陰影，避免融入背景 */
+body.ls-theme-a .ls-stage #physicsCanvas,
+body.ls-theme-c .ls-stage #physicsCanvas {
+    filter: drop-shadow(0 1px 1.5px rgba(14, 17, 22, 0.35));
+}
+body.ls-theme-a.lab-shell-body .lab-markdown-content strong,
+body.ls-theme-a.lab-shell-body .lab-markdown-content b { color: #16201c; }
+body.ls-theme-c.lab-shell-body .lab-markdown-content strong,
+body.ls-theme-c.lab-shell-body .lab-markdown-content b { color: #0e1116; }
+body.ls-theme-a .ls-results .cm-card-note { color: #55665e; }
+body.ls-theme-c .ls-results .cm-card-note { color: #3a414d; }
+body.ls-theme-a.lab-shell-body .lab-markdown-content code { background: #e6ebe7; color: #16201c; }
+body.ls-theme-c.lab-shell-body .lab-markdown-content code { background: #eceff5; color: #0e1116; }
+body.ls-theme-b .ls-stage #physicsCanvas { filter: none; }
+body.ls-theme-d .ls-stage #physicsCanvas { filter: none; }
+
+/* ==========================================================================
+   A — 後續調整：單一字體、自訂滑桿、單一顆開始／暫停
+   ========================================================================== */
+body.ls-theme-a,
+body.ls-theme-a .ls-back,
+body.ls-theme-a .ls-title,
+body.ls-theme-a .ls-subtitle,
+body.ls-theme-a .ls-panel-head,
+body.ls-theme-a .ls-step,
+body.ls-theme-a .ls-dock .control-box label,
+body.ls-theme-a .ls-dock .control-box label > span:last-child,
+body.ls-theme-a .ls-dock .cm-val,
+body.ls-theme-a .ls-dock .cm-formula-title,
+body.ls-theme-a .ls-dock .cm-buttons button,
+body.ls-theme-a .ls-dock .cm-mode-select,
+body.ls-theme-a .ls-dock .cm-slider-select,
+body.ls-theme-a .ls-results .card-label,
+body.ls-theme-a .ls-results .card-num,
+body.ls-theme-a .ls-results .card-unit,
+body.ls-theme-a .ls-results .cm-card-note,
+body.ls-theme-a .lab-markdown-content,
+body.ls-theme-a .lab-markdown-content h1,
+body.ls-theme-a .lab-markdown-content h2,
+body.ls-theme-a .lab-markdown-content h3 {
+    font-family: 'Noto Sans TC', 'PingFang TC', sans-serif !important;
+}
+body.ls-theme-a .ls-title { font-size: 1.28rem; font-weight: 800; letter-spacing: 0; }
+body.ls-theme-a .ls-panel-head { letter-spacing: 0; text-transform: none; }
+body.ls-theme-a .ls-dock .cm-val { font-variant-numeric: tabular-nums; font-weight: 700; }
+body.ls-theme-a .ls-dock .cm-formula-title { letter-spacing: 0; text-transform: none; font-weight: 700; }
+body.ls-theme-a .ls-results .card-num { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: 0; }
+body.ls-theme-a .ls-results .card-label {
+    font-weight: 600;
+    letter-spacing: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.5;
+}
+body.ls-theme-a .ls-results .card-label .katex { font-size: 1.04em; color: inherit; }
+body.ls-theme-a .ls-results .card-unit { font-weight: 500; }
+
+/* 自訂滑桿：細軌＋已填藍線＋圓形白鈕 */
+body.ls-theme-a .ls-dock .control-box input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+body.ls-theme-a .ls-dock .control-box input[type="range"]::-webkit-slider-runnable-track {
+    height: 5px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #1e5aa8 0%, #1e5aa8 var(--ls-p, 0%), #d5ded8 var(--ls-p, 0%), #d5ded8 100%);
+}
+body.ls-theme-a .ls-dock .control-box input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6.5px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2.5px solid #1e5aa8;
+    box-shadow: 0 1px 3px rgba(22, 32, 28, 0.22);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+body.ls-theme-a .ls-dock .control-box input[type="range"]:hover::-webkit-slider-thumb {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 5px rgba(30, 90, 168, 0.12);
+}
+body.ls-theme-a .ls-dock .control-box input[type="range"]:focus-visible { outline: none; }
+body.ls-theme-a .ls-dock .control-box input[type="range"]:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px rgba(30, 90, 168, 0.28);
+}
+body.ls-theme-a .ls-dock .control-box input[type="range"]::-moz-range-track {
+    height: 5px;
+    border-radius: 3px;
+    background: #d5ded8;
+}
+body.ls-theme-a .ls-dock .control-box input[type="range"]::-moz-range-progress {
+    height: 5px;
+    border-radius: 3px;
+    background: #1e5aa8;
+}
+body.ls-theme-a .ls-dock .control-box input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2.5px solid #1e5aa8;
+    box-shadow: 0 1px 3px rgba(22, 32, 28, 0.22);
+}
+
+/* 單一顆開始／暫停＋重設 */
+body.ls-theme-a .ls-dock .cm-buttons { grid-template-columns: 1fr 1fr; }
+body.ls-theme-a .ls-dock #cmStart,
+body.ls-theme-a .ls-dock #cmReset { grid-column: 1 / -1; }
+body.ls-theme-a .ls-dock #cmStart.is-running {
+    background: #fff !important;
+    color: #1e5aa8 !important;
+    border: 1px solid #1e5aa8 !important;
+}
+body.ls-theme-a .ls-dock #cmStart.is-running:hover { background: #eef4fb !important; }
+
+/* A — 實驗說明按鈕與抽屜 */
+body.ls-theme-a .ls-info-btn {
+    border-radius: 2px;
+    border: 1px solid #16201c;
+    background: #fff;
+    color: #16201c;
+    font-family: 'Noto Sans TC', sans-serif !important;
+    font-weight: 700;
+}
+body.ls-theme-a .ls-info-btn:hover { background: #16201c; color: #fff; border-color: #16201c; }
+body.ls-theme-a .ls-drawer-backdrop { background: rgba(22, 32, 28, 0.32); }
+body.ls-theme-a .ls-drawer {
+    background: #fbfcfa;
+    border-left: 1px solid #b8c5bc;
+    box-shadow: -14px 0 40px rgba(22, 32, 28, 0.14);
+}
+body.ls-theme-a .ls-drawer-head { border-bottom: 1px solid #ccd7cf; padding: 14px 22px; }
+body.ls-theme-a .ls-drawer-title {
+    font-family: 'Noto Sans TC', 'PingFang TC', sans-serif !important;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #16201c;
+}
+body.ls-theme-a .ls-drawer-close {
+    border-radius: 2px;
+    border: 1px solid #16201c;
+    background: #fff;
+    color: #16201c;
+    font-family: 'Noto Sans TC', sans-serif !important;
+}
+body.ls-theme-a .ls-drawer-close:hover { background: #16201c; color: #fff; border-color: #16201c; }
+body.ls-theme-a .ls-drawer-body { padding: 18px 24px 32px; }
+body.ls-theme-a .ls-drawer-body .lab-markdown-content {
+    font-family: 'Noto Sans TC', 'PingFang TC', sans-serif !important;
+    color: #2a3832;
+    font-size: 0.88rem;
+    line-height: 1.82;
+}
+body.ls-theme-a .ls-drawer-body .lab-markdown-content h2 { font-size: 1.05rem; }
+body.ls-theme-a .ls-drawer-body .lab-markdown-content h3 { font-size: 0.92rem; }
+
+/* A — Lab Scene（p5 頁面，例如 53 共點力）的控制項與卡片對齊 */
+body.ls-theme-a .ls-dock .control-box select {
+    background: #fff !important;
+    color: #16201c !important;
+    border: 1px solid #99aaa0 !important;
+    border-radius: 2px !important;
+    font-family: 'Noto Sans TC', 'PingFang TC', sans-serif !important;
+    font-weight: 600 !important;
+}
+body.ls-theme-a .ls-dock .control-box label > span:last-child {
+    font-family: 'Noto Sans TC', 'PingFang TC', sans-serif !important;
+    color: #4b5a53;
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+body.ls-theme-a .ls-dock .control-box label > span:last-child span[id$="Val"] {
+    color: #1e5aa8 !important;
+    font-family: 'Noto Sans TC', 'PingFang TC', sans-serif !important;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+body.ls-theme-a .ls-dock .ls-formula-box {
+    background: #f3f6f2 !important;
+    border: 1px solid #ccd7cf !important;
+    border-left: 3px solid #1e5aa8 !important;
+    border-radius: 0 !important;
+    color: #16201c !important;
+}
+body.ls-theme-a .ls-dock .ls-formula-box > div:first-child {
+    color: #1e5aa8 !important;
+    font-family: 'Noto Sans TC', 'PingFang TC', sans-serif !important;
+    font-weight: 700 !important;
+}
+body.ls-theme-a .ls-dock .ls-formula-box .katex { color: #16201c; }
+body.ls-theme-a .ls-dock .ls-buttons-box { gap: 8px; margin-top: 2px; }
+body.ls-theme-a .ls-dock .ls-buttons-box button {
+    width: 100%;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    border-radius: 2px !important;
+    font-family: 'Noto Sans TC', 'PingFang TC', sans-serif !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0;
+    cursor: pointer;
+}
+body.ls-theme-a .ls-dock .ls-buttons-box #startBtn {
+    background: #1e5aa8 !important;
+    color: #fff !important;
+    border: 1px solid #164a8a !important;
+}
+body.ls-theme-a .ls-dock .ls-buttons-box #startBtn:hover { background: #164a8a !important; }
+body.ls-theme-a .ls-dock .ls-buttons-box #startBtn.is-running {
+    background: #fff !important;
+    color: #1e5aa8 !important;
+    border: 1px solid #1e5aa8 !important;
+}
+body.ls-theme-a .ls-dock .ls-buttons-box #startBtn.is-running:hover { background: #eef4fb !important; }
+body.ls-theme-a .ls-dock .ls-buttons-box #resetBtn,
+body.ls-theme-a .ls-dock .ls-buttons-box #pauseBtn {
+    background: #fff !important;
+    color: #16201c !important;
+    border: 1px solid #16201c !important;
+}
+body.ls-theme-a .ls-dock .ls-buttons-box #resetBtn:hover,
+body.ls-theme-a .ls-dock .ls-buttons-box #pauseBtn:hover { background: #eef2ee !important; }
+body.ls-theme-a .ls-results .data-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+body.ls-theme-a .ls-results #cardState {
+    font-size: 0.84rem !important;
+    line-height: 1.4 !important;
+    white-space: normal;
+}
+
+/* ==========================================================================
+   A — 手機版觸控目標與可讀性
+   ========================================================================== */
+@media (max-width: 1023px), (orientation: portrait) {
+    body.ls-theme-a .ls-dock .control-box input[type="range"] { height: 30px; }
+    body.ls-theme-a .ls-dock .control-box input[type="range"]::-webkit-slider-thumb {
+        width: 22px; height: 22px; margin-top: -8.5px;
+    }
+    body.ls-theme-a .ls-dock .cm-buttons {
+        background: #fbfcfa;
+        border-top: 1px solid #ccd7cf;
+        padding-bottom: 2px;
+    }
+    body.ls-theme-a .ls-dock .ls-buttons-box {
+        border-top: 1px solid #ccd7cf;
+        padding-top: 10px;
+    }
+    body.ls-theme-a .ls-results .cm-card-note { color: #55665e; }
+}
