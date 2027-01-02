@@ -1,0 +1,267 @@
+/* ==========================================================================
+   kinematics-graphs.css — 物理練習室 03：運動學圖形判讀（藍圖鈷藍系主題）
+   ========================================================================== */
+
+body.pp-theme-kinematics {
+    --pp-accent: #1d4ed8;
+    --pp-accent-deep: #1e40af;
+    --pp-accent-soft: #eff6ff;
+    --pp-accent-shadow: rgba(29, 78, 216, 0.35);
+    --pp-accent-border: #bfdbfe;
+    --pp-accent-table-border: #dbeafe;
+    --pp-accent-table-head: #dbeafe;
+    --kin-curve: #1d4ed8;
+    --kin-pos: #0f766e;
+    --kin-neg: #c83226;
+    --kin-aux: #64748b;
+}
+
+/* ---------- 複習頁：雙圖連動沙盒 ---------- */
+.kin-sandbox {
+    margin-bottom: 18px;
+    border: 1px solid #d5dde6;
+    border-top: 3px solid var(--pp-accent);
+    border-radius: 3px;
+    background: #ffffff;
+    padding: 18px 20px;
+}
+
+.kin-sandbox-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.kin-sandbox-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--sw-ink);
+}
+
+.kin-sandbox-sub {
+    margin: 2px 0 0;
+    font-size: 0.84rem;
+    color: var(--sw-ink-2);
+}
+
+.kin-preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.kin-preset-btn {
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--sw-line);
+    border-radius: 2px;
+    background: #f8fafc;
+    color: var(--sw-ink-2);
+    font-family: var(--sw-font);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.kin-preset-btn:hover {
+    border-color: var(--pp-accent);
+    color: var(--pp-accent);
+    background: var(--pp-accent-soft);
+}
+
+.kin-preset-btn.is-active {
+    border-color: var(--pp-accent);
+    background: var(--pp-accent);
+    color: #ffffff;
+}
+
+.kin-dual-svgs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.kin-svg-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    background: #fcfcfd;
+    padding: 8px 8px 4px;
+    overflow: hidden;
+}
+
+.kin-svg-label {
+    margin: 0 0 4px;
+    font-family: var(--sw-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--sw-ink-2);
+}
+
+.kin-sandbox-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.kin-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+    margin-bottom: 12px;
+}
+
+.kin-slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.kin-slider-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--sw-ink);
+}
+
+.kin-slider-val {
+    font-family: var(--sw-mono);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--pp-accent);
+}
+
+.kin-range {
+    width: 100%;
+    accent-color: #1d4ed8;
+    cursor: pointer;
+    height: 6px;
+}
+
+.kin-readout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.kin-readout-card {
+    padding: 9px 11px;
+    border: 1px solid var(--sw-line-soft);
+    border-left: 3px solid var(--pp-accent);
+    border-radius: 2px;
+    background: #f8fafc;
+    overflow-x: auto;
+}
+
+.kin-readout-card.is-pos {
+    border-left-color: var(--kin-pos);
+}
+
+.kin-readout-card.is-neg {
+    border-left-color: var(--kin-neg);
+}
+
+.kin-readout-tag {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--sw-ink-2);
+}
+
+.kin-readout-val {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--sw-ink);
+}
+
+/* ---------- 練習頁：動態圖形題圖 ---------- */
+.kin-q-diagram {
+    margin: 0 auto 16px;
+    max-width: 440px;
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    background: #fcfcfd;
+    padding: 8px 8px 6px;
+}
+
+.kin-q-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.kin-q-diagram .kin-sol-layer {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.kin-q-diagram.is-revealed .kin-sol-layer {
+    opacity: 1;
+}
+
+.kin-q-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px;
+    padding-top: 6px;
+    margin-top: 4px;
+    border-top: 1px solid #eef2f6;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--sw-ink-2);
+}
+
+.kin-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.kin-leg-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 3px;
+    border-radius: 1px;
+}
+
+.kin-leg-swatch.is-curve { background: var(--kin-curve); }
+.kin-leg-swatch.is-pos { background: var(--kin-pos); }
+.kin-leg-swatch.is-neg { background: var(--kin-neg); }
+.kin-leg-swatch.is-dashed {
+    height: 0;
+    border-top: 2px dashed var(--kin-aux);
+    background: transparent;
+}
+
+.pp-q-formula.is-empty {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .kin-sandbox {
+        padding: 14px;
+    }
+
+    .kin-dual-svgs,
+    .kin-controls-grid,
+    .kin-readout {
+        grid-template-columns: 1fr;
+    }
+
+    .kin-q-diagram {
+        max-width: 100%;
+    }
+}

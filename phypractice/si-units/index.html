@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SI 單位換算與科學記號 — 物理練習室</title>
+    <meta name="description" content="選擇練習主題後先快速複習概念與方程式，再進行四選一短練習，每題附步驟詳解與常見錯因提示。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="/phylab/assets/css/phylab-hub.css">
+    <link rel="stylesheet" href="/phypractice/assets/css/phypractice.css">
+</head>
+<body class="sw-body pp-body">
+    <nav class="sw-nav" aria-label="頂部導覽">
+        <div class="sw-nav-inner">
+            <a href="/phypractice/" class="sw-back">← 物理練習室</a>
+            <div class="pp-nav-right">
+                <span class="pp-stat-pill" id="ppTotalStat">累計已練 0 題</span>
+                <button type="button" class="pp-btn-ghost" id="ppCheatBtn" aria-controls="ppCheatsheet" aria-expanded="false">換算小抄</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pp-main">
+        <header class="pp-header">
+            <p class="pp-kicker">PHYSICS PRACTICE · 01</p>
+            <h1 class="pp-title">SI 單位換算與科學記號</h1>
+            <p class="pp-sub">先選這次想練的主題，看完簡短複習就直接做題。</p>
+        </header>
+
+        <nav class="pp-stepper" aria-label="練習步驟">
+            <button type="button" class="pp-step-btn is-active" data-step="pick" aria-current="step">1. 選擇項目</button>
+            <button type="button" class="pp-step-btn" data-step="review">2. 主題複習</button>
+            <button type="button" class="pp-step-btn" data-step="practice">3. 開始練習</button>
+        </nav>
+
+        <section class="pp-cheatsheet" id="ppCheatsheet" hidden aria-label="詞頭與常用換算表">
+            <h2 class="pp-cs-title">SI 詞頭與常用換算速查</h2>
+            <div class="pp-cs-grid">
+                <table class="pp-cs-table">
+                    <thead>
+                        <tr><th>詞頭</th><th>符號</th><th>倍率</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>吉 giga</td><td class="mono">G</td><td class="mono">10⁹</td></tr>
+                        <tr><td>兆 mega</td><td class="mono">M</td><td class="mono">10⁶</td></tr>
+                        <tr><td>千 kilo</td><td class="mono">k</td><td class="mono">10³</td></tr>
+                        <tr><td>釐 centi</td><td class="mono">c</td><td class="mono">10⁻²</td></tr>
+                        <tr><td>毫 milli</td><td class="mono">m</td><td class="mono">10⁻³</td></tr>
+                        <tr><td>微 micro</td><td class="mono">μ</td><td class="mono">10⁻⁶</td></tr>
+                        <tr><td>奈 nano</td><td class="mono">n</td><td class="mono">10⁻⁹</td></tr>
+                    </tbody>
+                </table>
+                <table class="pp-cs-table">
+                    <thead>
+                        <tr><th>常用複合單位</th><th>換算關係</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>速度</td><td class="mono">1 m/s = 3.6 km/h</td></tr>
+                        <tr><td>面積</td><td class="mono">1 m² = 10⁴ cm²</td></tr>
+                        <tr><td>體積</td><td class="mono">1 m³ = 10⁶ cm³ = 10³ L</td></tr>
+                        <tr><td>密度</td><td class="mono">1 g/cm³ = 1000 kg/m³</td></tr>
+                        <tr><td>電能</td><td class="mono">1 kW·h = 3.6 MJ</td></tr>
+                        <tr><td>力／功</td><td class="mono">N = kg·m·s⁻²，J = N·m</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 步驟 1：選擇練習項目 -->
+        <section class="pp-pick" id="ppPickSection" aria-label="選擇練習項目">
+            <div class="pp-pick-bar">
+                <p class="pp-review-lead">先選這次想練的項目：</p>
+                <div class="pp-count-seg" role="group" aria-label="每回合題數">
+                    <button type="button" class="pp-count-btn" data-count="5">5 題</button>
+                    <button type="button" class="pp-count-btn is-active" data-count="10">10 題</button>
+                </div>
+            </div>
+
+            <div class="pp-pick-grid">
+                <button type="button" class="pp-pick-card" data-mode="prefix">
+                    <span class="pp-pick-num">01</span>
+                    <span class="pp-pick-title">SI 詞頭換算</span>
+                    <span class="pp-pick-summary">在 G、M、k、c、m、μ、n 等倍率之間換算。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card" data-mode="scinot">
+                    <span class="pp-pick-num">02</span>
+                    <span class="pp-pick-title">科學記號轉換</span>
+                    <span class="pp-pick-summary">一般小數與標準科學記號雙向轉換。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card" data-mode="compound">
+                    <span class="pp-pick-num">03</span>
+                    <span class="pp-pick-title">複合單位換算</span>
+                    <span class="pp-pick-summary">速度、面積、體積、密度與電能單位。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card" data-mode="dimension">
+                    <span class="pp-pick-num">04</span>
+                    <span class="pp-pick-title">量綱與因次檢查</span>
+                    <span class="pp-pick-summary">拆回基本單位 kg、m、s、A 檢查公式。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card pp-pick-card-all" data-mode="mixed">
+                    <span class="pp-pick-num">05</span>
+                    <span class="pp-pick-title">綜合練習</span>
+                    <span class="pp-pick-summary">混合上述全部 4 類題型，適合一次快速複習。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 步驟 2：主題複習（由 si-units-app.js 依所選項目動態渲染） -->
+        <section class="pp-review" id="ppReviewSection" hidden aria-label="主題複習">
+            <div class="pp-review-bar">
+                <p class="pp-review-lead" id="ppReviewTitle">主題複習</p>
+                <button type="button" class="pp-link-btn" id="ppBackToPickBtn">← 重選項目</button>
+            </div>
+
+            <div class="pp-review-grid" id="ppReviewGrid"></div>
+
+            <div class="pp-review-cta">
+                <button type="button" class="pp-btn-primary" id="ppStartPracticeBtn">複習好了，開始練習（10 題） →</button>
+            </div>
+        </section>
+
+        <!-- 步驟 3：開始練習 -->
+        <div id="ppPracticeSection" hidden>
+            <div class="pp-practice-bar">
+                <span class="pp-q-badge" id="ppCurrentModeLabel">綜合練習</span>
+                <button type="button" class="pp-link-btn" id="ppPracticePickBtn">← 換其他項目</button>
+            </div>
+
+            <div class="pp-progress-wrap">
+                <div class="pp-progress-meta">
+                    <span id="ppProgressText">第 1 / 10 題</span>
+                    <span id="ppScoreText">答對 0 題</span>
+                </div>
+                <div class="pp-progress-track">
+                    <div class="pp-progress-fill" id="ppProgressFill"></div>
+                </div>
+            </div>
+
+            <section class="pp-stage" id="ppStage" aria-live="polite">
+                <div class="pp-q-head">
+                    <span class="pp-q-badge" id="ppQBadge">SI 詞頭換算</span>
+                </div>
+                <p class="pp-q-prompt" id="ppQPrompt"></p>
+                <div class="pp-q-formula" id="ppQFormula"></div>
+
+                <div id="ppAnswerArea"></div>
+
+                <div class="pp-actions">
+                    <button type="button" class="pp-btn-primary" id="ppNextBtn" hidden>下一題 →</button>
+                    <button type="button" class="pp-btn-secondary" id="ppHintBtn">看提示</button>
+                </div>
+
+                <div class="pp-hint-box" id="ppHintBox" hidden></div>
+                <div class="pp-feedback" id="ppFeedback" hidden></div>
+            </section>
+
+            <section class="pp-stage" id="ppSummary" hidden aria-label="本次練習結果">
+                <p class="pp-kicker">ROUND COMPLETE</p>
+                <div class="pp-summary-score">
+                    <span class="pp-score-big" id="ppSummaryScore">0 / 10</span>
+                    <span class="pp-score-sub" id="ppSummaryPct">正確率 0%</span>
+                </div>
+                <p class="pp-sub" id="ppSummaryMsg"></p>
+                <div class="pp-cat-stats" id="ppCatStats"></div>
+                <div class="pp-actions">
+                    <button type="button" class="pp-btn-primary" id="ppRetryWrongBtn" hidden>只重練錯題</button>
+                    <button type="button" class="pp-btn-secondary" id="ppNewRoundBtn">再練一回合</button>
+                    <button type="button" class="pp-btn-secondary" id="ppChangeTopicBtn">換其他項目</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="sw-footer">
+        <span>&copy; 2026 SAMEXPLORER</span>
+        <span>PHYSICS PRACTICE</span>
+    </footer>
+
+    <script src="/phypractice/assets/js/si-units-kit.js"></script>
+    <script src="/phypractice/assets/js/si-units-app.js"></script>
+</body>
+</html>

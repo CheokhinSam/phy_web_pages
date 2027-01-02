@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oscillations & Waves / 振動與波動</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/phylab/assets/css/phylab-hub.css">
+</head><body id="top" class="sw-body" style="--accent: #0A706B; --card-bg: #0B7F7A; --card-fg: #FFFFFF;">
+    <nav class="sw-nav" aria-label="頂部導覽">
+        <div class="sw-nav-inner">
+            <a href="/phylab/" class="sw-back">← PHYSICS LAB</a>
+            <div class="sw-stat" id="swShownCount">16 / 16 LABS</div>
+        </div>
+    </nav>
+
+    <nav class="sw-switcher" aria-label="切換物理主題">
+        <div class="sw-switcher-inner">
+            <a href="/phylab/mechanics/" class="sw-sw-link" style="--dot-color: #C83226;"><span class="sw-sw-dot" aria-hidden="true"></span>力學與運動</a>
+            <a href="/phylab/waves/" class="sw-sw-link is-current" aria-current="page" style="--dot-color: #0B7F7A;"><span class="sw-sw-dot" aria-hidden="true"></span>振動與波動</a>
+            <a href="/phylab/optics/" class="sw-sw-link" style="--dot-color: #5B35C9;"><span class="sw-sw-dot" aria-hidden="true"></span>光學</a>
+            <a href="/phylab/thermal/" class="sw-sw-link" style="--dot-color: #D14612;"><span class="sw-sw-dot" aria-hidden="true"></span>熱學</a>
+            <a href="/phylab/electricity/" class="sw-sw-link" style="--dot-color: #EAB308;"><span class="sw-sw-dot" aria-hidden="true"></span>電場與電路</a>
+            <a href="/phylab/magnetism/" class="sw-sw-link" style="--dot-color: #1A56B8;"><span class="sw-sw-dot" aria-hidden="true"></span>磁場與電磁感應</a>
+            <a href="/phylab/modern-physics/" class="sw-sw-link" style="--dot-color: #B81D63;"><span class="sw-sw-dot" aria-hidden="true"></span>近代物理</a>
+            <a href="/phylab/astrophysics/" class="sw-sw-link" style="--dot-color: #1E2559;"><span class="sw-sw-dot" aria-hidden="true"></span>引力與天體</a>
+        </div>
+    </nav>
+
+    <main class="sw-main">
+        <header class="sw-theme-banner ">
+            <svg class="sw-banner-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <line x1="0" y1="44" x2="280" y2="44" stroke-width="0.9" stroke-dasharray="4 4"/>
+    <path d="M 0 44 C 24 10, 46 10, 70 44 C 94 78, 116 78, 140 44 C 164 10, 186 10, 210 44 C 234 78, 256 78, 280 44" stroke-width="1.5"/>
+    <path d="M 0 44 C 24 78, 46 78, 70 44 C 94 10, 116 10, 140 44 C 164 78, 186 78, 210 44 C 234 10, 256 10, 280 44" stroke-width="1.1" stroke-dasharray="4 4"/>
+    <path d="M 0 44 C 12 24, 23 24, 35 44 C 47 64, 58 64, 70 44 C 82 24, 93 24, 105 44 C 117 64, 128 64, 140 44 C 152 24, 163 24, 175 44 C 187 64, 198 64, 210 44 C 222 24, 233 24, 245 44 C 257 64, 268 64, 280 44" stroke-width="0.9" stroke-opacity="0.55"/>
+    <circle cx="70" cy="44" r="2.6" fill="currentColor" stroke="none"/>
+    <circle cx="140" cy="44" r="2.6" fill="currentColor" stroke="none"/>
+    <circle cx="210" cy="44" r="2.6" fill="currentColor" stroke="none"/>
+</svg>
+            <div class="sw-banner-left">
+                <p class="sw-banner-kicker">02 · OSCILLATIONS & WAVES</p>
+                <h1 class="sw-banner-title">振動與波動</h1>
+            </div>
+            
+            <div class="sw-banner-formula" aria-hidden="true">v = fλ</div>
+            
+        </header>
+
+        <div class="sw-filterbar" id="swFilterbar">
+            <div id="swTabs" class="sw-tabs" role="tablist" aria-label="依子主題篩選"></div>
+            <input type="search" id="swFilterInput" class="sw-filter-input" placeholder="篩選標題、關鍵字…" autocomplete="off" aria-label="篩選實驗">
+        </div>
+
+        <section class="sw-index" id="swIndex" aria-label="實驗清單">
+            
+            <a href="/phylab/experiments/15-spring-oscillator/" class="sw-row"
+               data-tags="機械振動"
+               data-keywords="彈簧振子 豎直彈簧 簡諧運動 SHM 振動方程 初相位 週期 回復力 胡克定律 阻尼 2D 3D">
+                <span class="sw-num">01</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🌀 彈簧振子（水平與豎直）</span>
+                    <span class="sw-3d-mark">3D</span>
+                </span>
+                <span class="sw-row-desc">切換水平或豎直彈簧振子與 3D／2D 視角，右側以三張獨立同步大圖（x–t、v–t、a–t）對應標準簡諧振動方程 x = A sin(ωt + φ)。</span>
+                <span class="sw-row-tags">機械振動</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/10-pendulum/" class="sw-row"
+               data-tags="振動與簡諧"
+               data-keywords="單擺 擺動 週期 鐘擺 能量 動能 位能 振盪 阻尼 相空間 力分解 小角度 pendulum">
+                <span class="sw-num">02</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🔮 單擺運動實驗</span>
+                    
+                </span>
+                <span class="sw-row-desc">力分解、相空間圖、自動週期量測、阻尼控制、小角度近似比較</span>
+                <span class="sw-row-tags">振動與簡諧</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/01-waves/" class="sw-row"
+               data-tags="機械波"
+               data-keywords="橫波 縱波 疏密波 螺旋彈簧 波速 波長 頻率 介質">
+                <span class="sw-num">03</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🌊 橫波與縱波</span>
+                    
+                </span>
+                <span class="sw-row-desc">在同一座彈簧實驗台上並排比較橫波與縱波，支援實體螺旋彈簧與示意圖雙視角，觀察質點只在原地振動而不會隨波前進。</span>
+                <span class="sw-row-tags">機械波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/32-sound-pressure/" class="sw-row"
+               data-tags="聲波,機械波"
+               data-keywords="聲波 位移波 壓力波 疏密波 縱波 真空 介質聲速 相位差 密部 疏部">
+                <span class="sw-num">04</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🔉 聲波的傳播：位移波與壓力波</span>
+                    
+                </span>
+                <span class="sw-row-desc">在透明聲波管中切換空氣、水、鋼鐵與真空，同步對照空氣分子疏密、位移波與壓力波的 λ/4 相位差。</span>
+                <span class="sw-row-tags">聲波 · 機械波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/04-string-wave-basics/" class="sw-row"
+               data-tags="機械波"
+               data-keywords="繩波 張力 線密度 波速 波長 頻率 週期 振動">
+                <span class="sw-num">05</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🪢 繩波的產生與傳播</span>
+                    
+                </span>
+                <span class="sw-row-desc">調整繩子張力、線密度與振盪頻率，在實體電動振盪繩或示意圖中驗證 v = √(T/μ) 與 v = fλ。</span>
+                <span class="sw-row-tags">機械波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/05-wave-superposition/" class="sw-row"
+               data-tags="機械波,干涉與駐波"
+               data-keywords="波的疊加 干涉 建設性干涉 破壞性干涉 脈衝 疊加原理 相位">
+                <span class="sw-num">06</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🪢 波的疊加與干涉</span>
+                    
+                </span>
+                <span class="sw-row-desc">讓兩個脈衝在同一條繩子上迎面相遇，支援同相疊加、反相抵消與不等幅對撞，驗證疊加原理。</span>
+                <span class="sw-row-tags">機械波 · 干涉與駐波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/28-waveform-vibration/" class="sw-row"
+               data-tags="波的性質與行為,繩波"
+               data-keywords="波形圖 振動圖 y-x圖 y-t圖 位移時間圖 質點 斜率 速度 橫軸 相位 2D">
+                <span class="sw-num">07</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">📈 波形圖與振動圖</span>
+                    
+                </span>
+                <span class="sw-row-desc">左側 2D 波動機呈現質點只在原地上下振動，右側同步顯示 y–x 波形圖與 3 個週期的 y–t 振動圖，點選任意質點即時追蹤。</span>
+                <span class="sw-row-tags">波的性質與行為 · 繩波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/06-string-wave-reflection/" class="sw-row"
+               data-tags="機械波,干涉與駐波"
+               data-keywords="繩波 反射 透射 折射 固定端 自由端 多重反射 相位反轉 阻抗 能量守恆">
+                <span class="sw-num">08</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🪢 繩波的反射與透射</span>
+                    
+                </span>
+                <span class="sw-row-desc">在同一條繩波工作台切換單端反射、粗細繩界面與多重反射，並支援實體器材與示意圖雙視角、慢動作與時間軸拖曳。</span>
+                <span class="sw-row-tags">機械波 · 干涉與駐波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/08-standing-wave/" class="sw-row"
+               data-tags="機械波,干涉與駐波"
+               data-keywords="駐波 諧音 波節 波腹 梅爾德實驗 弦張力 節點數 駐波條件">
+                <span class="sw-num">09</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🎸 弦的駐波與諧音</span>
+                    
+                </span>
+                <span class="sw-row-desc">切換諧音駐波與梅爾德實驗（鎖定頻率調張力），支援實體光學桌與示意圖雙視角，並可拆解成兩列反向行進波。</span>
+                <span class="sw-row-tags">機械波 · 干涉與駐波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/31-air-column/" class="sw-row"
+               data-tags="聲波,干涉與駐波"
+               data-keywords="空氣柱 駐波 開管 閉管 共鳴管 諧音 基頻 泛音 波節 波腹">
+                <span class="sw-num">10</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🎺 開管與閉管的空氣柱駐波</span>
+                    
+                </span>
+                <span class="sw-row-desc">在黃銅共鳴管中切換開管與閉管，觀察為什麼開管有全部諧音、閉管只剩奇數諧音，並對照位移波節與波腹。</span>
+                <span class="sw-row-tags">聲波 · 干涉與駐波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/26-doppler/" class="sw-row"
+               data-tags="聲波,機械波"
+               data-keywords="都卜勒效應 音爆 馬赫錐 馬赫角 聲波 頻率偏移 超音速 波長壓縮">
+                <span class="sw-num">11</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🚑 都卜勒效應與音爆</span>
+                    
+                </span>
+                <span class="sw-row-desc">從次音速救護車的頻率偏移，一路加速到超音速噴射機的馬赫錐與音爆，支援實體視角與波前示意圖雙模式切換。</span>
+                <span class="sw-row-tags">聲波 · 機械波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/02-wave-reflection/" class="sw-row"
+               data-tags="波的性質與行為,波的傳播與邊界,水波"
+               data-keywords="水波 反射 反射定律 入射角 反射角 波前 法線 水波槽 疊加 干涉 焦散">
+                <span class="sw-num">12</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🌊 水波的反射實驗</span>
+                    
+                </span>
+                <span class="sw-row-desc">光學水波槽模擬：法線光照呈現波峰亮帶、反光與焦散干涉格，動態驗證反射定律。</span>
+                <span class="sw-row-tags">波的性質與行為 · 波的傳播與邊界 · 水波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/03-wave-refraction/" class="sw-row"
+               data-tags="波的性質與行為,波的傳播與邊界,水波"
+               data-keywords="水波 折射 Snell定律 折射角 波速 深水 淺水 水波槽 全反射 焦散">
+                <span class="sw-num">13</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🌊 水波折射</span>
+                    
+                </span>
+                <span class="sw-row-desc">光學兩水深水波槽模擬：法線光照呈現波峰亮帶與水下台階，驗證 Snell's law 與全反射。</span>
+                <span class="sw-row-tags">波的性質與行為 · 波的傳播與邊界 · 水波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/27-wave-diffraction/" class="sw-row"
+               data-tags="水波,繞射與干涉"
+               data-keywords="水波 繞射 單縫 障礙物 波長 縫寬 光學水波槽 惠更斯">
+                <span class="sw-num">14</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🌊 水波的繞射</span>
+                    
+                </span>
+                <span class="sw-row-desc">在光學水波槽中觀察平面水波通過單縫或障礙物邊緣時的繞射現象，對照縫寬 a 與波長 λ 的比值如何決定繞射明顯程度。</span>
+                <span class="sw-row-tags">水波 · 繞射與干涉</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/34-water-interference/" class="sw-row"
+               data-tags="水波,繞射與干涉"
+               data-keywords="水波 干涉 腹線 節線 波程差 同相 反相 光學水波槽">
+                <span class="sw-num">15</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">💧 水波的干涉</span>
+                    
+                </span>
+                <span class="sw-row-desc">兩根同頻波源在光學水波槽中產生明暗干涉條紋，切換同相與反相並調整間距 d 與波長 λ，觀察腹線與節線分布。</span>
+                <span class="sw-row-tags">水波 · 繞射與干涉</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/35-echo-ranging/" class="sw-row"
+               data-tags="聲波"
+               data-keywords="回聲 測距 聲速 反射 鳴笛 山壁 聲程 車程">
+                <span class="sw-num">16</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">📣 回聲測距</span>
+                    
+                </span>
+                <span class="sw-row-desc">汽車一邊前進一邊鳴笛，聲音撞上山壁後反彈回來；用兩條距離尺對照聲程與車程，直觀看出回聲測距公式的由來。</span>
+                <span class="sw-row-tags">聲波</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+
+            
+        </section>
+
+        <div id="swEmpty" class="sw-empty">
+            <div id="swEmptyMsg">找不到符合的實驗。</div>
+            <button type="button" class="sw-clear-btn" id="swClearAll">清除篩選</button>
+        </div>
+    </main>
+
+    <footer class="sw-footer">
+        <a href="/phylab/">← PHYSICS LAB</a>
+        <a href="#top" class="sw-top-link">↑ 回到頂部</a>
+    </footer>
+
+    <script>
+        (function () {
+            const input = document.getElementById('swFilterInput');
+            const tabsEl = document.getElementById('swTabs');
+            const emptyBox = document.getElementById('swEmpty');
+            const emptyMsg = document.getElementById('swEmptyMsg');
+            const clearAll = document.getElementById('swClearAll');
+            const countEl = document.getElementById('swShownCount');
+            const rows = Array.from(document.querySelectorAll('.sw-row'));
+            const total = rows.length;
+            let activeTag = null;
+
+            function stripEmoji(s) {
+                return String(s || '').replace(/^\s*[^\p{L}\p{N}\u3400-\u9fff]+\s*/u, '');
+            }
+            function tagsOf(row) {
+                return (row.dataset.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+            }
+
+            rows.forEach(row => {
+                const t = row.querySelector('.sw-row-title');
+                const d = row.querySelector('.sw-row-desc');
+                if (t) t.textContent = stripEmoji(t.textContent);
+                row.dataset.searchText = [
+                    t ? t.textContent : '',
+                    d ? d.textContent : '',
+                    row.dataset.keywords || '',
+                    row.dataset.tags || ''
+                ].join(' ').toLowerCase();
+            });
+
+            const tagCounts = new Map();
+            rows.forEach(r => tagsOf(r).forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
+
+            function renderTabs() {
+                if (tagCounts.size < 2) {
+                    tabsEl.style.display = 'none';
+                    return;
+                }
+                const allBtn = `<button type="button" class="sw-tab" role="tab" data-tag="">全部<span class="sw-tab-n">${total}</span></button>`;
+                const rest = Array.from(tagCounts.entries())
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([tag, n]) => `<button type="button" class="sw-tab" role="tab" data-tag="${tag}">${tag}<span class="sw-tab-n">${n}</span></button>`)
+                    .join('');
+                tabsEl.innerHTML = allBtn + rest;
+                tabsEl.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.sw-tab');
+                    if (!btn) return;
+                    const t = btn.dataset.tag;
+                    activeTag = (!t || activeTag === t) ? null : t;
+                    apply();
+                });
+            }
+
+            function apply() {
+                const q = input ? input.value.trim().toLowerCase() : '';
+                const terms = q ? q.split(/\s+/) : [];
+                let shown = 0;
+
+                tabsEl.querySelectorAll('.sw-tab').forEach(btn => {
+                    const t = btn.dataset.tag;
+                    const on = (!activeTag && !t) || (activeTag && t === activeTag);
+                    btn.classList.toggle('is-active', on);
+                    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+
+                rows.forEach(row => {
+                    const okTag = !activeTag || tagsOf(row).includes(activeTag);
+                    const okTxt = terms.every(tm => row.dataset.searchText.includes(tm));
+                    const show = okTag && okTxt;
+                    row.style.display = show ? '' : 'none';
+                    if (show) shown++;
+                });
+
+                countEl.textContent = `${shown} / ${total} LABS`;
+                emptyBox.style.display = shown ? 'none' : 'block';
+                if (!shown) {
+                    emptyMsg.textContent = activeTag && q
+                        ? `找不到同時符合「${activeTag}」與「${q}」的實驗。`
+                        : activeTag
+                            ? `找不到標籤「${activeTag}」的實驗。`
+                            : `找不到符合「${q}」的實驗。`;
+                }
+
+                const url = new URL(window.location.href);
+                if (activeTag) url.searchParams.set('tag', activeTag);
+                else url.searchParams.delete('tag');
+                history.replaceState(null, '', url);
+            }
+
+            clearAll.addEventListener('click', () => {
+                if (input) input.value = '';
+                activeTag = null;
+                apply();
+                if (input) input.focus();
+            });
+            renderTabs();
+            const initTag = new URLSearchParams(window.location.search).get('tag');
+            if (initTag && tagCounts.has(initTag)) activeTag = initTag;
+            if (input) input.addEventListener('input', apply);
+            apply();
+        })();
+    </script>
+</body>
+</html>

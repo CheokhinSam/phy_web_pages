@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🪐 克卜勒定律 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/astrophysics/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">引力與天體</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">🪐 克卜勒定律</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="🪐 克卜勒定律：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>這是一座 3D 太陽系軌道工作室——<strong>拖曳畫布</strong>可旋轉視角、<strong>滾輪</strong>可縮放，也可以按左欄「斜視全景／正上方俯視」快速切換。</p>
+
+<ul>
+  <li>發光太陽位於橢圓的一個焦點 $F_1$，另一個空焦點標為 $F_2$。</li>
+  <li>金色半透明扇形代表<strong>相等時間 $\Delta t$</strong> 在近日點與遠日點掃過的區域：近日點短而寬、遠日點長而窄，面積完全相等。</li>
+  <li>上方暗色示波窗可切換 <strong><code class="language-plaintext highlighter-rouge">v–t</code> 速率曲線</strong>與 <strong><code class="language-plaintext highlighter-rouge">T²–a³</code> 對照直線</strong>。按「開始」播放公轉，拖曳半長軸 $a$ 或離心率 $e$ 即時變形軌道。</li>
+</ul>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="克卜勒第一定律軌道定律">克卜勒第一定律（軌道定律）</h3>
+
+<p>所有行星繞太陽的軌道都是橢圓，太陽位於其中一個焦點：</p>
+
+\[r = \frac{a(1 - e^2)}{1 + e\cos\theta}\]
+
+<p>其中 $a$ 為半長軸，$e$ 為離心率（$e = 0$ 為圓，$0 &lt; e &lt; 1$ 為橢圓），近日點距離 $r_p = a(1-e)$、遠日點距離 $r_a = a(1+e)$。</p>
+
+<h3 id="克卜勒第二定律面積定律">克卜勒第二定律（面積定律）</h3>
+
+<p>行星與太陽的連線在相等時間內掃過相等的面積：</p>
+
+\[\frac{dA}{dt} = \frac{\pi ab}{T} = \frac{1}{2}|\vec{r} \times \vec{v}| = \text{常數}\]
+
+<h3 id="克卜勒第三定律週期定律">克卜勒第三定律（週期定律）</h3>
+
+<p>採用天文單位 $\text{AU}$ 與地球年 $\text{yr}$ 時：</p>
+
+\[T^2 = a^3\]
+
+<h3 id="約定">約定</h3>
+
+<ul>
+  <li>取太陽引力參數 $\mu = GM = 4\pi^2\ \text{AU}^3/\text{yr}^2$，忽略行星之間的攝動。</li>
+  <li>行星位置由牛頓法求解克卜勒方程 $M = E - e\sin E$ 精確計算。</li>
+</ul>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/kepler-kit.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/kepler.js"></script>
+
+</body>
+</html>

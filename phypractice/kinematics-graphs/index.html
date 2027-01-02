@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>運動學圖形判讀 — 物理練習室</title>
+    <meta name="description" content="練習 x–t、v–t、a–t 圖的斜率判讀、面積與位移、折返與加減速判斷、以及圖形轉換，每題附動態圖解與錯因提示。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="/phylab/assets/css/phylab-hub.css">
+    <link rel="stylesheet" href="/phypractice/assets/css/phypractice.css">
+    <link rel="stylesheet" href="/phypractice/assets/css/kinematics-graphs.css">
+</head>
+<body class="sw-body pp-body pp-theme-kinematics">
+    <nav class="sw-nav" aria-label="頂部導覽">
+        <div class="sw-nav-inner">
+            <a href="/phypractice/" class="sw-back">← 物理練習室</a>
+            <div class="pp-nav-right">
+                <span class="pp-stat-pill" id="ppTotalStat">累計已練 0 題</span>
+                <button type="button" class="pp-btn-ghost" id="ppCheatBtn" aria-controls="ppCheatsheet" aria-expanded="false">圖形判讀小抄</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pp-main">
+        <header class="pp-header">
+            <p class="pp-kicker">PHYSICS PRACTICE · 03</p>
+            <h1 class="pp-title">運動學圖形判讀</h1>
+            <p class="pp-sub">分清楚斜率、面積、折返點與加減速，答題後直接在圖上高亮重點。</p>
+        </header>
+
+        <nav class="pp-stepper" aria-label="練習步驟">
+            <button type="button" class="pp-step-btn is-active" data-step="pick" aria-current="step">1. 選擇項目</button>
+            <button type="button" class="pp-step-btn" data-step="review">2. 主題複習</button>
+            <button type="button" class="pp-step-btn" data-step="practice">3. 開始練習</button>
+        </nav>
+
+        <section class="pp-cheatsheet" id="ppCheatsheet" hidden aria-label="運動學圖形速查表">
+            <h2 class="pp-cs-title">x–t、v–t、a–t 圖形意義速查</h2>
+            <div class="pp-cs-grid">
+                <table class="pp-cs-table">
+                    <thead>
+                        <tr><th>圖形</th><th>斜率意義</th><th>圍出面積意義</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="mono">x–t</td><td>瞬時速度 v</td><td>無直接物理意義</td></tr>
+                        <tr><td class="mono">v–t</td><td>瞬時加速度 a</td><td>位移 Δx（取正負）</td></tr>
+                        <tr><td class="mono">a–t</td><td>急動度</td><td>速度變化 Δv</td></tr>
+                    </tbody>
+                </table>
+                <table class="pp-cs-table">
+                    <thead>
+                        <tr><th>常見易錯判斷</th><th>正確判準</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>折返點在哪？</td><td>v–t 圖穿過 v = 0 且變號</td></tr>
+                        <tr><td>加速或減速？</td><td>v、a 同號加速，異號減速</td></tr>
+                        <tr><td>位移 vs 路徑長</td><td>位移=上−下；路徑長=上+下</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 步驟 1：選擇練習項目 -->
+        <section class="pp-pick" id="ppPickSection" aria-label="選擇練習項目">
+            <div class="pp-pick-bar">
+                <p class="pp-review-lead">先選這次想練的項目：</p>
+                <div class="pp-count-seg" role="group" aria-label="每回合題數">
+                    <button type="button" class="pp-count-btn" data-count="5">5 題</button>
+                    <button type="button" class="pp-count-btn is-active" data-count="10">10 題</button>
+                </div>
+            </div>
+
+            <div class="pp-pick-grid">
+                <button type="button" class="pp-pick-card" data-mode="slope">
+                    <span class="pp-pick-num">01</span>
+                    <span class="pp-pick-title">斜率判讀</span>
+                    <span class="pp-pick-summary">從 x–t 圖讀速度、從 v–t 圖讀加速度，含負斜率與靜止段。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card" data-mode="area">
+                    <span class="pp-pick-num">02</span>
+                    <span class="pp-pick-title">面積與位移</span>
+                    <span class="pp-pick-summary">計算 v–t 圖在時間軸上下圍出的面積，分辨位移與路徑長。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card" data-mode="sign_motion">
+                    <span class="pp-pick-num">03</span>
+                    <span class="pp-pick-title">方向與加減速</span>
+                    <span class="pp-pick-summary">辨識真正的折返點，破解「加速度為負就是減速」的迷思。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card" data-mode="convert">
+                    <span class="pp-pick-num">04</span>
+                    <span class="pp-pick-title">圖形轉換</span>
+                    <span class="pp-pick-summary">由 x–t 拋物線與直線推導對應的 v–t 與 a–t 圖形。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card pp-pick-card-all" data-mode="mixed">
+                    <span class="pp-pick-num">05</span>
+                    <span class="pp-pick-title">綜合練習</span>
+                    <span class="pp-pick-summary">混合上述全部 4 類題型，答後直接在圖上疊加斜率三角形與面積色塊。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 步驟 2：主題複習（含雙圖連動沙盒） -->
+        <section class="pp-review" id="ppReviewSection" hidden aria-label="主題複習">
+            <div class="pp-review-bar">
+                <p class="pp-review-lead" id="ppReviewTitle">主題複習</p>
+                <button type="button" class="pp-link-btn" id="ppBackToPickBtn">← 重選項目</button>
+            </div>
+
+            <div class="kin-sandbox" id="kinSandbox" aria-label="運動學雙圖連動沙盒">
+                <div class="kin-sandbox-head">
+                    <div>
+                        <h2 class="kin-sandbox-title">x–t 與 v–t 雙圖連動沙盒</h2>
+                        <p class="kin-sandbox-sub">調整初速度 v₀ 與加速度 a，觀察拋物線、直線斜率、折返點與正負面積的關係。</p>
+                    </div>
+                    <div class="kin-preset-row" role="group" aria-label="常見運動情境">
+                        <button type="button" class="kin-preset-btn" data-v0="4" data-a="0">等速前進</button>
+                        <button type="button" class="kin-preset-btn" data-v0="0" data-a="2">等加速</button>
+                        <button type="button" class="kin-preset-btn is-active" data-v0="4" data-a="-2">減速折返</button>
+                        <button type="button" class="kin-preset-btn" data-v0="-2" data-a="-2">負向加速</button>
+                    </div>
+                </div>
+
+                <div class="kin-dual-svgs">
+                    <div class="kin-svg-card">
+                        <p class="kin-svg-label">位置–時間 x–t 圖</p>
+                        <svg id="kinSbXtSvg" class="kin-sandbox-svg" viewBox="0 0 320 200" aria-label="x–t 圖"></svg>
+                    </div>
+                    <div class="kin-svg-card">
+                        <p class="kin-svg-label">速度–時間 v–t 圖（著色面積＝位移）</p>
+                        <svg id="kinSbVtSvg" class="kin-sandbox-svg" viewBox="0 0 320 200" aria-label="v–t 圖"></svg>
+                    </div>
+                </div>
+
+                <div class="kin-controls-grid">
+                    <div class="kin-slider-row">
+                        <label class="kin-slider-label" for="kinSbV0">
+                            <span>初速度 v₀</span>
+                            <span class="kin-slider-val" id="kinSbV0Val">4 m/s</span>
+                        </label>
+                        <input type="range" id="kinSbV0" class="kin-range" min="-8" max="8" step="2" value="4">
+                    </div>
+                    <div class="kin-slider-row">
+                        <label class="kin-slider-label" for="kinSbA">
+                            <span>加速度 a</span>
+                            <span class="kin-slider-val" id="kinSbAVal">-2 m/s²</span>
+                        </label>
+                        <input type="range" id="kinSbA" class="kin-range" min="-4" max="4" step="1" value="-2">
+                    </div>
+                </div>
+
+                <div class="kin-readout">
+                    <div class="kin-readout-card is-pos">
+                        <span class="kin-readout-tag">0–4 s 位移 Δx</span>
+                        <div class="kin-readout-val" id="kinSbDx"></div>
+                    </div>
+                    <div class="kin-readout-card is-neg">
+                        <span class="kin-readout-tag">0–4 s 路徑長 d</span>
+                        <div class="kin-readout-val" id="kinSbDist"></div>
+                    </div>
+                    <div class="kin-readout-card">
+                        <span class="kin-readout-tag">運動狀態</span>
+                        <div class="kin-readout-val" id="kinSbStatus"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pp-review-grid" id="ppReviewGrid"></div>
+
+            <div class="pp-review-cta">
+                <button type="button" class="pp-btn-primary" id="ppStartPracticeBtn">複習好了，開始練習（10 題） →</button>
+            </div>
+        </section>
+
+        <!-- 步驟 3：開始練習 -->
+        <div id="ppPracticeSection" hidden>
+            <div class="pp-practice-bar">
+                <span class="pp-q-badge" id="ppCurrentModeLabel">綜合練習</span>
+                <button type="button" class="pp-link-btn" id="ppPracticePickBtn">← 換其他項目</button>
+            </div>
+
+            <div class="pp-progress-wrap">
+                <div class="pp-progress-meta">
+                    <span id="ppProgressText">第 1 / 10 題</span>
+                    <span id="ppScoreText">答對 0 題</span>
+                </div>
+                <div class="pp-progress-track">
+                    <div class="pp-progress-fill" id="ppProgressFill"></div>
+                </div>
+            </div>
+
+            <section class="pp-stage" id="ppStage" aria-live="polite">
+                <div class="pp-q-head">
+                    <span class="pp-q-badge" id="ppQBadge">斜率判讀</span>
+                </div>
+                <p class="pp-q-prompt" id="ppQPrompt"></p>
+
+                <div class="kin-q-diagram" id="kinQDiagram">
+                    <svg id="kinQSvg" class="kin-q-svg" viewBox="0 0 420 260" aria-label="題目運動學圖形"></svg>
+                    <div class="kin-q-legend" id="kinQLegend"></div>
+                </div>
+
+                <div class="pp-q-formula" id="ppQFormula"></div>
+
+                <div id="ppAnswerArea"></div>
+
+                <div class="pp-actions">
+                    <button type="button" class="pp-btn-primary" id="ppNextBtn" hidden>下一題 →</button>
+                    <button type="button" class="pp-btn-secondary" id="ppHintBtn">看提示</button>
+                </div>
+
+                <div class="pp-hint-box" id="ppHintBox" hidden></div>
+                <div class="pp-feedback" id="ppFeedback" hidden></div>
+            </section>
+
+            <section class="pp-stage" id="ppSummary" hidden aria-label="本次練習結果">
+                <p class="pp-kicker">ROUND COMPLETE</p>
+                <div class="pp-summary-score">
+                    <span class="pp-score-big" id="ppSummaryScore">0 / 10</span>
+                    <span class="pp-score-sub" id="ppSummaryPct">正確率 0%</span>
+                </div>
+                <p class="pp-sub" id="ppSummaryMsg"></p>
+                <div class="pp-cat-stats" id="ppCatStats"></div>
+                <div class="pp-actions">
+                    <button type="button" class="pp-btn-primary" id="ppRetryWrongBtn" hidden>只重練錯題</button>
+                    <button type="button" class="pp-btn-secondary" id="ppNewRoundBtn">再練一回合</button>
+                    <button type="button" class="pp-btn-secondary" id="ppChangeTopicBtn">換其他項目</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="sw-footer">
+        <span>&copy; 2026 SAMEXPLORER</span>
+        <span>PHYSICS PRACTICE</span>
+    </footer>
+
+    <script src="/phypractice/assets/js/kinematics-graphs-kit.js"></script>
+    <script src="/phypractice/assets/js/kinematics-graphs-app.js"></script>
+</body>
+</html>

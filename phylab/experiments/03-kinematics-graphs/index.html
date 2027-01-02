@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📈 運動學三圖（x–t / v–t / a–t） - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/mechanics/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">力學與運動</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">📈 運動學三圖（x–t / v–t / a–t）</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="📈 運動學三圖（x–t / v–t / a–t）：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>這個實驗將原本分開的 <strong>x–t（位移–時間）</strong>、<strong>v–t（速度–時間）</strong> 與 <strong>a–t（加速度–時間）</strong> 整合成同一座互動舞台。左側是 2D 小車軌道，附帶每秒一顆的藍色打點軌跡、旋轉車輪以及即時的速度 $v$、加速度 $a$ 向量箭頭；右側同時並列三張暗色示波器圖表，共用一條白色垂直時間同步線。</p>
+
+<p>直接<strong>點擊或拖曳右側圖表</strong>即可把小車拉到任意時刻 $t$，對照同一瞬間的斜率三角形與著色面積。</p>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="三張圖的核心對應">三張圖的核心對應</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>圖表</th>
+      <th>縱軸</th>
+      <th>斜率代表</th>
+      <th>圖形與時間軸圍成的面積代表</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>$x\text{–}t$ 圖</strong></td>
+      <td>位移 $x$</td>
+      <td>瞬時速度 $v = \dfrac{dx}{dt}$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><strong>$v\text{–}t$ 圖</strong></td>
+      <td>速度 $v$</td>
+      <td>加速度 $a = \dfrac{dv}{dt}$</td>
+      <td>位移 $x$（軸上為正、軸下為負）</td>
+    </tr>
+    <tr>
+      <td><strong>$a\text{–}t$ 圖</strong></td>
+      <td>加速度 $a$</td>
+      <td>—</td>
+      <td>速度變化量 $\Delta v = v - v_0$</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="核心公式">核心公式</h3>
+
+<p>等加速度運動：</p>
+
+\[v = v_0 + at, \qquad x = v_0 t + \frac{1}{2}at^2\]
+
+<p>分段或變加速度運動時，直接利用面積分段累加：</p>
+
+\[x = S_{v\text{–}t}, \qquad \Delta v = S_{a\text{–}t}, \qquad v = v_0 + \Delta v\]
+
+<h3 id="四種運動模式的圖形特徵">四種運動模式的圖形特徵</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>運動模式</th>
+      <th>$x\text{–}t$ 圖</th>
+      <th>$v\text{–}t$ 圖</th>
+      <th>$a\text{–}t$ 圖</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>等速運動</strong></td>
+      <td>斜直線</td>
+      <td>水平線在 $v_0$</td>
+      <td>貼在零線（$a = 0$）</td>
+    </tr>
+    <tr>
+      <td><strong>等加速度</strong></td>
+      <td>凹向上的拋物線</td>
+      <td>往上斜的直線</td>
+      <td>零線上方的水平線</td>
+    </tr>
+    <tr>
+      <td><strong>等減速</strong></td>
+      <td>凹向下，停住後變水平</td>
+      <td>斜向零線，歸零後貼軸</td>
+      <td>零線下方，停住後跳回 $0$</td>
+    </tr>
+    <tr>
+      <td><strong>分段變速</strong></td>
+      <td>加速彎 → 直線 → 反向回折 → 水平</td>
+      <td>上升 → 水平 → 穿過零線 → 歸零</td>
+      <td>正負高低起伏的階梯</td>
+    </tr>
+  </tbody>
+</table>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/motion-scene.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/kinematics-graphs.js"></script>
+
+</body>
+</html>

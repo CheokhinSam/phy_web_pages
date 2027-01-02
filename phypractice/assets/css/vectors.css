@@ -1,0 +1,296 @@
+/* ==========================================================================
+   vectors.css — 物理練習室 02：向量運算與力的分解（力學朱紅系主題）
+   ========================================================================== */
+
+body.pp-theme-vectors {
+    --pp-accent: #c83226;
+    --pp-accent-deep: #b8291e;
+    --pp-accent-soft: #fef2f2;
+    --pp-accent-shadow: rgba(200, 50, 38, 0.38);
+    --pp-accent-border: #fecaca;
+    --pp-accent-table-border: #f5d0d0;
+    --pp-accent-table-head: #fee2e2;
+    --vec-primary: #c83226;
+    --vec-x: #1e3a5f;
+    --vec-y: #0f766e;
+    --vec-aux: #64748b;
+}
+
+/* ---------- 複習頁：互動向量分解沙盒 ---------- */
+.vec-sandbox {
+    margin-bottom: 18px;
+    border: 1px solid #d5dde6;
+    border-top: 3px solid var(--pp-accent);
+    border-radius: 3px;
+    background: #ffffff;
+    padding: 18px 20px;
+}
+
+.vec-sandbox-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.vec-sandbox-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--sw-ink);
+}
+
+.vec-sandbox-sub {
+    margin: 2px 0 0;
+    font-size: 0.84rem;
+    color: var(--sw-ink-2);
+}
+
+.vec-mode-seg {
+    display: inline-flex;
+    border: 1px solid var(--sw-line);
+    border-radius: 3px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.vec-mode-btn {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--sw-ink-2);
+    font-family: var(--sw-font);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.14s ease, color 0.14s ease;
+}
+
+.vec-mode-btn + .vec-mode-btn {
+    border-left: 1px solid var(--sw-line);
+}
+
+.vec-mode-btn:hover {
+    background: #f8fafc;
+    color: var(--sw-ink);
+}
+
+.vec-mode-btn.is-active {
+    background: var(--pp-accent);
+    color: #ffffff;
+}
+
+.vec-sandbox-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+}
+
+.vec-sandbox-svg-wrap {
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    background: #fcfcfd;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.vec-sandbox-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.vec-sandbox-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.vec-slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.vec-slider-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--sw-ink);
+}
+
+.vec-slider-val {
+    font-family: var(--sw-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--pp-accent);
+}
+
+.vec-range {
+    width: 100%;
+    accent-color: #c83226;
+    cursor: pointer;
+    height: 6px;
+}
+
+.vec-preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.vec-preset-btn {
+    min-height: 30px;
+    padding: 0 9px;
+    border: 1px solid var(--sw-line);
+    border-radius: 2px;
+    background: #f8fafc;
+    color: var(--sw-ink-2);
+    font-family: var(--sw-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.vec-preset-btn:hover {
+    border-color: var(--pp-accent);
+    color: var(--pp-accent);
+    background: var(--pp-accent-soft);
+}
+
+.vec-preset-btn.is-active {
+    border-color: var(--pp-accent);
+    background: var(--pp-accent);
+    color: #ffffff;
+}
+
+.vec-readout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.vec-readout-card {
+    padding: 9px 11px;
+    border: 1px solid var(--sw-line-soft);
+    border-left: 3px solid var(--sw-navy);
+    border-radius: 2px;
+    background: #f8fafc;
+    overflow-x: auto;
+}
+
+.vec-readout-card.is-x {
+    border-left-color: var(--vec-x);
+}
+
+.vec-readout-card.is-y {
+    border-left-color: var(--vec-y);
+}
+
+.vec-readout-tag {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--sw-ink-2);
+}
+
+.vec-readout-math {
+    font-size: 0.94rem;
+    color: var(--sw-ink);
+    white-space: nowrap;
+}
+
+/* ---------- 練習頁：動態向量題圖 ---------- */
+.vec-q-diagram {
+    margin: 0 auto 16px;
+    max-width: 440px;
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    background: #fcfcfd;
+    padding: 8px 8px 6px;
+}
+
+.vec-q-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.vec-q-diagram .vec-sol-layer {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.vec-q-diagram.is-revealed .vec-sol-layer {
+    opacity: 1;
+}
+
+.vec-q-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px;
+    padding-top: 6px;
+    margin-top: 4px;
+    border-top: 1px solid #eef2f6;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--sw-ink-2);
+}
+
+.vec-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.vec-leg-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 3px;
+    border-radius: 1px;
+}
+
+.vec-leg-swatch.is-primary { background: var(--vec-primary); }
+.vec-leg-swatch.is-x { background: var(--vec-x); }
+.vec-leg-swatch.is-y { background: var(--vec-y); }
+.vec-leg-swatch.is-dashed {
+    height: 0;
+    border-top: 2px dashed var(--vec-aux);
+    background: transparent;
+}
+
+.pp-q-formula.is-empty {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .vec-sandbox {
+        padding: 14px 14px;
+    }
+
+    .vec-sandbox-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vec-readout {
+        grid-template-columns: 1fr;
+    }
+
+    .vec-q-diagram {
+        max-width: 100%;
+    }
+}

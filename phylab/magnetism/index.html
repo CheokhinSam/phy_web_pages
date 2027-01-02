@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetism & Induction / 磁場與電磁感應</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/phylab/assets/css/phylab-hub.css">
+</head><body id="top" class="sw-body" style="--accent: #1A56B8; --card-bg: #1A56B8; --card-fg: #FFFFFF;">
+    <nav class="sw-nav" aria-label="頂部導覽">
+        <div class="sw-nav-inner">
+            <a href="/phylab/" class="sw-back">← PHYSICS LAB</a>
+            <div class="sw-stat" id="swShownCount">4 / 4 LABS</div>
+        </div>
+    </nav>
+
+    <nav class="sw-switcher" aria-label="切換物理主題">
+        <div class="sw-switcher-inner">
+            <a href="/phylab/mechanics/" class="sw-sw-link" style="--dot-color: #C83226;"><span class="sw-sw-dot" aria-hidden="true"></span>力學與運動</a>
+            <a href="/phylab/waves/" class="sw-sw-link" style="--dot-color: #0B7F7A;"><span class="sw-sw-dot" aria-hidden="true"></span>振動與波動</a>
+            <a href="/phylab/optics/" class="sw-sw-link" style="--dot-color: #5B35C9;"><span class="sw-sw-dot" aria-hidden="true"></span>光學</a>
+            <a href="/phylab/thermal/" class="sw-sw-link" style="--dot-color: #D14612;"><span class="sw-sw-dot" aria-hidden="true"></span>熱學</a>
+            <a href="/phylab/electricity/" class="sw-sw-link" style="--dot-color: #EAB308;"><span class="sw-sw-dot" aria-hidden="true"></span>電場與電路</a>
+            <a href="/phylab/magnetism/" class="sw-sw-link is-current" aria-current="page" style="--dot-color: #1A56B8;"><span class="sw-sw-dot" aria-hidden="true"></span>磁場與電磁感應</a>
+            <a href="/phylab/modern-physics/" class="sw-sw-link" style="--dot-color: #B81D63;"><span class="sw-sw-dot" aria-hidden="true"></span>近代物理</a>
+            <a href="/phylab/astrophysics/" class="sw-sw-link" style="--dot-color: #1E2559;"><span class="sw-sw-dot" aria-hidden="true"></span>引力與天體</a>
+        </div>
+    </nav>
+
+    <main class="sw-main">
+        <header class="sw-theme-banner ">
+            <svg class="sw-banner-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <path d="M 16 20 Q 56 32 85 32 L 195 32 Q 224 32 264 20" stroke-width="1.05"/>
+    <path d="M 10 44 L 270 44" stroke-width="1.2"/>
+    <path d="M 16 68 Q 56 56 85 56 L 195 56 Q 224 56 264 68" stroke-width="1.05"/>
+    <ellipse cx="96" cy="44" rx="11" ry="28" stroke-width="1.3"/>
+    <ellipse cx="118" cy="44" rx="11" ry="28" stroke-width="1.3"/>
+    <ellipse cx="140" cy="44" rx="11" ry="28" stroke-width="1.3"/>
+    <ellipse cx="162" cy="44" rx="11" ry="28" stroke-width="1.3"/>
+    <ellipse cx="184" cy="44" rx="11" ry="28" stroke-width="1.3"/>
+</svg>
+            <div class="sw-banner-left">
+                <p class="sw-banner-kicker">06 · MAGNETISM & INDUCTION</p>
+                <h1 class="sw-banner-title">磁場與電磁感應</h1>
+            </div>
+            
+            <div class="sw-banner-formula" aria-hidden="true">F = qv × B</div>
+            
+        </header>
+
+        <div class="sw-filterbar" id="swFilterbar">
+            <div id="swTabs" class="sw-tabs" role="tablist" aria-label="依子主題篩選"></div>
+            <input type="search" id="swFilterInput" class="sw-filter-input" placeholder="篩選標題、關鍵字…" autocomplete="off" aria-label="篩選實驗">
+        </div>
+
+        <section class="sw-index" id="swIndex" aria-label="實驗清單">
+            
+            <a href="/phylab/experiments/08-field-lines/" class="sw-row"
+               data-tags="磁場與磁力,電流與磁場"
+               data-keywords="磁場 磁力線 磁力 羅盤 指南針 安培定律 螺線管 條形磁鐵 右手定則">
+                <span class="sw-num">01</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🧲 磁場與磁力線</span>
+                    
+                </span>
+                <span class="sw-row-desc">切換磁鐵、導線與螺線管，用羅盤指針探測磁場的方向與強度，看磁力線怎麼畫出來。</span>
+                <span class="sw-row-tags">磁場與磁力 · 電流與磁場</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/07-lorentz-force/" class="sw-row"
+               data-tags="磁場與磁力"
+               data-keywords="洛倫茲力 帶電粒子 圓周運動 磁場 迴旋加速器 左手定則 電子 質子">
+                <span class="sw-num">02</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🧲 帶電粒子在磁場中</span>
+                    
+                </span>
+                <span class="sw-row-desc">拉動速率與磁場滑桿，看帶電粒子的圓周運動怎麼變大變小——以及為什麼繞一圈的時間跟速率無關。</span>
+                <span class="sw-row-tags">磁場與磁力</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/06-motor/" class="sw-row"
+               data-tags="電流與磁場"
+               data-keywords="電動機 馬達 線圈 磁場 力矩 安培力 換向器 反電動勢 啟動電流">
+                <span class="sw-num">03</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">⚙️ 直流電動機</span>
+                    
+                </span>
+                <span class="sw-row-desc">通電的線圈在磁場中轉起來——但它為什麼不會一直加速下去？看反電動勢怎麼把電流壓住。</span>
+                <span class="sw-row-tags">電流與磁場</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/11-helical-motion/" class="sw-row"
+               data-tags="磁場與磁力"
+               data-keywords="螺旋運動 洛倫茲力 帶電粒子 磁場 螺距 圓周運動 速度分解 極光 磁鏡 托卡馬克 質子 電子 立體 3D">
+                <span class="sw-num">04</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🌀 帶電粒子在磁場中的螺旋運動</span>
+                    <span class="sw-3d-mark">3D</span>
+                </span>
+                <span class="sw-row-desc">速度多了一個沿著磁場的分量，圓周運動就被拉成一條螺旋線——半徑只看垂直分量，螺距只看平行分量。拖曳畫布可以轉動視角。</span>
+                <span class="sw-row-tags">磁場與磁力</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+
+            
+        </section>
+
+        <div id="swEmpty" class="sw-empty">
+            <div id="swEmptyMsg">找不到符合的實驗。</div>
+            <button type="button" class="sw-clear-btn" id="swClearAll">清除篩選</button>
+        </div>
+    </main>
+
+    <footer class="sw-footer">
+        <a href="/phylab/">← PHYSICS LAB</a>
+        <a href="#top" class="sw-top-link">↑ 回到頂部</a>
+    </footer>
+
+    <script>
+        (function () {
+            const input = document.getElementById('swFilterInput');
+            const tabsEl = document.getElementById('swTabs');
+            const emptyBox = document.getElementById('swEmpty');
+            const emptyMsg = document.getElementById('swEmptyMsg');
+            const clearAll = document.getElementById('swClearAll');
+            const countEl = document.getElementById('swShownCount');
+            const rows = Array.from(document.querySelectorAll('.sw-row'));
+            const total = rows.length;
+            let activeTag = null;
+
+            function stripEmoji(s) {
+                return String(s || '').replace(/^\s*[^\p{L}\p{N}\u3400-\u9fff]+\s*/u, '');
+            }
+            function tagsOf(row) {
+                return (row.dataset.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+            }
+
+            rows.forEach(row => {
+                const t = row.querySelector('.sw-row-title');
+                const d = row.querySelector('.sw-row-desc');
+                if (t) t.textContent = stripEmoji(t.textContent);
+                row.dataset.searchText = [
+                    t ? t.textContent : '',
+                    d ? d.textContent : '',
+                    row.dataset.keywords || '',
+                    row.dataset.tags || ''
+                ].join(' ').toLowerCase();
+            });
+
+            const tagCounts = new Map();
+            rows.forEach(r => tagsOf(r).forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
+
+            function renderTabs() {
+                if (tagCounts.size < 2) {
+                    tabsEl.style.display = 'none';
+                    return;
+                }
+                const allBtn = `<button type="button" class="sw-tab" role="tab" data-tag="">全部<span class="sw-tab-n">${total}</span></button>`;
+                const rest = Array.from(tagCounts.entries())
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([tag, n]) => `<button type="button" class="sw-tab" role="tab" data-tag="${tag}">${tag}<span class="sw-tab-n">${n}</span></button>`)
+                    .join('');
+                tabsEl.innerHTML = allBtn + rest;
+                tabsEl.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.sw-tab');
+                    if (!btn) return;
+                    const t = btn.dataset.tag;
+                    activeTag = (!t || activeTag === t) ? null : t;
+                    apply();
+                });
+            }
+
+            function apply() {
+                const q = input ? input.value.trim().toLowerCase() : '';
+                const terms = q ? q.split(/\s+/) : [];
+                let shown = 0;
+
+                tabsEl.querySelectorAll('.sw-tab').forEach(btn => {
+                    const t = btn.dataset.tag;
+                    const on = (!activeTag && !t) || (activeTag && t === activeTag);
+                    btn.classList.toggle('is-active', on);
+                    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+
+                rows.forEach(row => {
+                    const okTag = !activeTag || tagsOf(row).includes(activeTag);
+                    const okTxt = terms.every(tm => row.dataset.searchText.includes(tm));
+                    const show = okTag && okTxt;
+                    row.style.display = show ? '' : 'none';
+                    if (show) shown++;
+                });
+
+                countEl.textContent = `${shown} / ${total} LABS`;
+                emptyBox.style.display = shown ? 'none' : 'block';
+                if (!shown) {
+                    emptyMsg.textContent = activeTag && q
+                        ? `找不到同時符合「${activeTag}」與「${q}」的實驗。`
+                        : activeTag
+                            ? `找不到標籤「${activeTag}」的實驗。`
+                            : `找不到符合「${q}」的實驗。`;
+                }
+
+                const url = new URL(window.location.href);
+                if (activeTag) url.searchParams.set('tag', activeTag);
+                else url.searchParams.delete('tag');
+                history.replaceState(null, '', url);
+            }
+
+            clearAll.addEventListener('click', () => {
+                if (input) input.value = '';
+                activeTag = null;
+                apply();
+                if (input) input.focus();
+            });
+            renderTabs();
+            const initTag = new URLSearchParams(window.location.search).get('tag');
+            if (initTag && tagCounts.has(initTag)) activeTag = initTag;
+            if (input) input.addEventListener('input', apply);
+            apply();
+        })();
+    </script>
+</body>
+</html>

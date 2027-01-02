@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Reference / 物理公式圖譜</title>
+    <meta name="description" content="互動式物理公式關聯圖譜與速查手冊：點變數即時移項，查看 SI 單位、適用條件與常見誤用，並直達實驗室模擬與練習室。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="/phylab/assets/css/phylab-hub.css">
+    <link rel="stylesheet" href="/phyref/assets/css/phyref.css">
+</head>
+<body class="sw-body pr-body">
+    <nav class="sw-nav" aria-label="頂部導覽">
+        <div class="sw-nav-inner">
+            <a href="/" class="sw-back">← SAMEXPLORER</a>
+            <div class="sw-search" role="search">
+                <svg class="sw-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.5-3.5"/>
+                </svg>
+                <input type="search" id="prSearchInput" class="sw-search-input" placeholder="搜尋公式、符號或單位…" autocomplete="off" aria-label="搜尋公式、符號或單位">
+                <kbd class="sw-kbd" aria-hidden="true">/</kbd>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pr-main">
+        <header class="pr-header">
+            <div>
+                <p class="pr-kicker">PHYSICS REFERENCE · 03</p>
+                <h1 class="pr-title">物理公式圖譜</h1>
+                <p class="pr-sub">點任何變數即時移項，看清適用條件、常見誤用，並直達對應實驗與練習。</p>
+            </div>
+            <div class="pr-view-seg" role="group" aria-label="檢視模式">
+                <button type="button" class="pr-view-btn is-active" id="prViewMapBtn" data-view="map">互動關聯圖譜</button>
+                <button type="button" class="pr-view-btn" id="prViewGridBtn" data-view="grid">公式卡片目錄</button>
+            </div>
+        </header>
+
+        <div class="pr-theme-bar" id="prThemeBar" role="group" aria-label="主題篩選"></div>
+
+        <div class="pr-workspace">
+            <div class="pr-stage-col">
+                <div class="pr-map-wrap" id="prMapView">
+                    <p class="pr-map-hint" id="prMapHint">點選任一公式節點，可高亮相關聯的推導路徑並在右側即時移項檢視。</p>
+                    <div class="pr-map-canvas" id="prMapCanvas">
+                        <svg id="prMapSvg" class="pr-map-edges-svg" viewBox="0 0 810 760" aria-hidden="true"></svg>
+                        <div id="prMapNodes" class="pr-map-nodes" role="group" aria-label="公式節點"></div>
+                    </div>
+                </div>
+
+                <div class="pr-grid-wrap" id="prGridView" hidden aria-label="公式卡片目錄"></div>
+            </div>
+
+            <aside class="pr-inspector" id="prInspector" aria-label="公式詳情與移項檢視器"></aside>
+        </div>
+    </main>
+
+    <footer class="sw-footer">
+        <span>&copy; 2026 SAMEXPLORER</span>
+        <span>PHYSICS REFERENCE</span>
+    </footer>
+
+    <script src="/phyref/assets/js/phyref-data.js"></script>
+    <script src="/phyref/assets/js/phyref-app.js"></script>
+</body>
+</html>

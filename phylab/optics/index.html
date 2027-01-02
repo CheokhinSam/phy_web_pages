@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optics / 光學</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/phylab/assets/css/phylab-hub.css">
+</head><body id="top" class="sw-body" style="--accent: #5B35C9; --card-bg: #5B35C9; --card-fg: #FFFFFF;">
+    <nav class="sw-nav" aria-label="頂部導覽">
+        <div class="sw-nav-inner">
+            <a href="/phylab/" class="sw-back">← PHYSICS LAB</a>
+            <div class="sw-stat" id="swShownCount">16 / 16 LABS</div>
+        </div>
+    </nav>
+
+    <nav class="sw-switcher" aria-label="切換物理主題">
+        <div class="sw-switcher-inner">
+            <a href="/phylab/mechanics/" class="sw-sw-link" style="--dot-color: #C83226;"><span class="sw-sw-dot" aria-hidden="true"></span>力學與運動</a>
+            <a href="/phylab/waves/" class="sw-sw-link" style="--dot-color: #0B7F7A;"><span class="sw-sw-dot" aria-hidden="true"></span>振動與波動</a>
+            <a href="/phylab/optics/" class="sw-sw-link is-current" aria-current="page" style="--dot-color: #5B35C9;"><span class="sw-sw-dot" aria-hidden="true"></span>光學</a>
+            <a href="/phylab/thermal/" class="sw-sw-link" style="--dot-color: #D14612;"><span class="sw-sw-dot" aria-hidden="true"></span>熱學</a>
+            <a href="/phylab/electricity/" class="sw-sw-link" style="--dot-color: #EAB308;"><span class="sw-sw-dot" aria-hidden="true"></span>電場與電路</a>
+            <a href="/phylab/magnetism/" class="sw-sw-link" style="--dot-color: #1A56B8;"><span class="sw-sw-dot" aria-hidden="true"></span>磁場與電磁感應</a>
+            <a href="/phylab/modern-physics/" class="sw-sw-link" style="--dot-color: #B81D63;"><span class="sw-sw-dot" aria-hidden="true"></span>近代物理</a>
+            <a href="/phylab/astrophysics/" class="sw-sw-link" style="--dot-color: #1E2559;"><span class="sw-sw-dot" aria-hidden="true"></span>引力與天體</a>
+        </div>
+    </nav>
+
+    <main class="sw-main">
+        <header class="sw-theme-banner is-optics">
+            <svg class="sw-banner-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <polygon points="140,12 104,76 176,76" stroke-width="1.5"/>
+    <line x1="0" y1="50" x2="122" y2="44" stroke-width="1.4"/>
+    <line x1="122" y1="44" x2="159" y2="48" stroke-width="1.2"/>
+    <line x1="159" y1="48" x2="280" y2="26" stroke-width="1.1"/>
+    <line x1="159" y1="48" x2="280" y2="38" stroke-width="1.1"/>
+    <line x1="159" y1="48" x2="280" y2="50" stroke-width="1.1"/>
+    <line x1="159" y1="48" x2="280" y2="62" stroke-width="1.1"/>
+</svg>
+            <div class="sw-banner-left">
+                <p class="sw-banner-kicker">03 · OPTICS</p>
+                <h1 class="sw-banner-title">光學</h1>
+            </div>
+            
+            <div class="sw-banner-formula" aria-hidden="true">n<sub>1</sub> sin θ<sub>1</sub></div>
+            
+        </header>
+
+        <div class="sw-filterbar" id="swFilterbar">
+            <div id="swTabs" class="sw-tabs" role="tablist" aria-label="依子主題篩選"></div>
+            <input type="search" id="swFilterInput" class="sw-filter-input" placeholder="篩選標題、關鍵字…" autocomplete="off" aria-label="篩選實驗">
+        </div>
+
+        <section class="sw-index" id="swIndex" aria-label="實驗清單">
+            
+            <a href="/phylab/experiments/48-rectilinear-pinhole/" class="sw-row"
+               data-tags="反射與面鏡"
+               data-keywords="針孔成像 本影 半影 光的直線傳播 模糊圈 放大率">
+                <span class="sw-num">01</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🔦 光的直線傳播：影與針孔成像</span>
+                    
+                </span>
+                <span class="sw-row-desc">在暗室光學桌切換針孔成像與本影／半影模式，調整物距、屏距與孔徑，觀察倒立實像、放大率與模糊圈變化。</span>
+                <span class="sw-row-tags">反射與面鏡</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/37-plane-mirror/" class="sw-row"
+               data-tags="反射與面鏡"
+               data-keywords="光的反射 反射定律 平面鏡 虛像 多次反射 夾角 萬花筒 光路可逆 暗室光學桌">
+                <span class="sw-num">02</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🪞 光的反射與平面鏡成像</span>
+                    
+                </span>
+                <span class="sw-row-desc">在同一座暗室光學桌整合反射定律、單平面鏡成像與雙鏡夾角多次成像，並支援暗室雷射與教科書示意圖雙視角切換。</span>
+                <span class="sw-row-tags">反射與面鏡</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/38-spherical-mirror/" class="sw-row"
+               data-tags="反射與面鏡"
+               data-keywords="球面鏡 凹面鏡 凸面鏡 面鏡公式 焦距 實像 虛像">
+                <span class="sw-num">03</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🪞 球面鏡成像</span>
+                    
+                </span>
+                <span class="sw-row-desc">切換凹面鏡與凸面鏡，在暗室光學桌觀察兩條主光線與方向箭頭，即時驗證面鏡公式 1/u + 1/v = 1/f。</span>
+                <span class="sw-row-tags">反射與面鏡</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/39-refraction-law/" class="sw-row"
+               data-tags="折射與透鏡"
+               data-keywords="光的折射 折射定律 斯涅爾定律 折射率 偏向法線 偏離法線">
+                <span class="sw-num">04</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">💧 光的折射與折射定律</span>
+                    
+                </span>
+                <span class="sw-row-desc">在暗室光學桌調整兩層介質折射率與入射角，附方向箭頭即時驗證斯涅爾定律 n₁ sin θ₁ = n₂ sin θ₂。</span>
+                <span class="sw-row-tags">折射與透鏡</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/45-apparent-depth/" class="sw-row"
+               data-tags="折射與透鏡"
+               data-keywords="實深 視深 多層介質 折射 虛像 硬幣 視差">
+                <span class="sw-num">05</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">💧 實深與視深（含多層平行介質）</span>
+                    
+                </span>
+                <span class="sw-row-desc">切換 1 到 3 層平行介質，觀察水底硬幣的折射光路與虛像位置，驗證視深 h' = Σ(dᵢ/nᵢ)。</span>
+                <span class="sw-row-tags">折射與透鏡</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/40-total-internal-reflection/" class="sw-row"
+               data-tags="折射與全反射"
+               data-keywords="全反射 臨界角 光纖 斯涅爾定律 玻璃磚 全反射稜鏡 折射率">
+                <span class="sw-num">06</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">💎 全反射、臨界角與光纖</span>
+                    
+                </span>
+                <span class="sw-row-desc">在暗室光學桌切換半圓玻璃磚、光纖導光與 45° 全反射稜鏡，即時觀察折射光消失、臨界角與光纖接受角漏光現象。</span>
+                <span class="sw-row-tags">折射與全反射</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/46-prism-dispersion/" class="sw-row"
+               data-tags="色散與彩虹"
+               data-keywords="稜鏡 三稜鏡 色散 最小偏向角 七色光 折射率 紫光 紅光">
+                <span class="sw-num">07</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🔺 稜鏡折射、最小偏向角與色散</span>
+                    
+                </span>
+                <span class="sw-row-desc">在暗室光學桌切換單色光與白光色散，調整入射角尋找最小偏向角，並觀察七色光為何分開、紫光為何偏折最多。</span>
+                <span class="sw-row-tags">色散與彩虹</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/51-rainbow-dispersion/" class="sw-row"
+               data-tags="色散與彩虹"
+               data-keywords="彩虹 主虹 副虹 霓 水滴 色散 內反射 偏向角">
+                <span class="sw-num">08</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🌈 彩虹與水滴中的色散</span>
+                    
+                </span>
+                <span class="sw-row-desc">追蹤陽光射入球形水滴後經歷一次或兩次內反射的色散光路，理解主虹 42°、副虹 51° 與顏色順序相反的原因。</span>
+                <span class="sw-row-tags">色散與彩虹</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/47-color-vision/" class="sw-row"
+               data-tags="光的本性"
+               data-keywords="三原色 加法混色 減法混色 濾光片 RGB 彩色視覺">
+                <span class="sw-num">09</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🌈 彩色視覺（光的三原色、濾光）</span>
+                    
+                </span>
+                <span class="sw-row-desc">在暗室光學桌混合紅、綠、藍三束光線觀察加法混色，或切換濾光片模式理解單色透光與減法混色原理。</span>
+                <span class="sw-row-tags">光的本性</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/41-thin-lens/" class="sw-row"
+               data-tags="折射與透鏡"
+               data-keywords="薄透鏡 凸透鏡 凹透鏡 透鏡公式 實像 虛像 焦距">
+                <span class="sw-num">10</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🔍 薄透鏡成像（凸／凹）</span>
+                    
+                </span>
+                <span class="sw-row-desc">切換凸透鏡與凹透鏡，以三條附方向箭頭的特殊光線即時作圖，驗證透鏡公式 1/u + 1/v = 1/f。</span>
+                <span class="sw-row-tags">折射與透鏡</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/52-camera-projector/" class="sw-row"
+               data-tags="透鏡應用"
+               data-keywords="相機 投影機 凸透鏡 對焦 模糊圈 光圈 景深">
+                <span class="sw-num">11</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">📷 相機與投影機</span>
+                    
+                </span>
+                <span class="sw-row-desc">把凸透鏡裝進相機與投影機，調整感光元件距離與光圈大小，觀察對焦清晰與離焦模糊圈的變化。</span>
+                <span class="sw-row-tags">透鏡應用</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/42-eye-vision/" class="sw-row"
+               data-tags="透鏡應用"
+               data-keywords="眼睛 近視 遠視 散光 凹透鏡 凸透鏡 柱面鏡 視網膜">
+                <span class="sw-num">12</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">👁️ 眼睛與視覺（近視、遠視、散光）</span>
+                    
+                </span>
+                <span class="sw-row-desc">切換正視、近視、遠視與散光，勾選配戴矯正鏡片，觀察平行光線如何在視網膜前後聚焦以及矯正鏡片的拉回效果。</span>
+                <span class="sw-row-tags">透鏡應用</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/43-optical-instruments/" class="sw-row"
+               data-tags="透鏡應用"
+               data-keywords="顯微鏡 望遠鏡 開普勒 物鏡 目鏡 放大率 兩次成像">
+                <span class="sw-num">13</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🔭 光學儀器（顯微鏡、開普勒望遠鏡）</span>
+                    
+                </span>
+                <span class="sw-row-desc">切換顯微鏡與開普勒望遠鏡，調整物鏡與目鏡焦距，觀察兩次成像光路與總放大率變化。</span>
+                <span class="sw-row-tags">透鏡應用</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/49-polarization/" class="sw-row"
+               data-tags="光的本性"
+               data-keywords="偏振 偏振片 檢偏片 透光軸 馬呂斯定律 橫波">
+                <span class="sw-num">14</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🕶️ 偏振：偏振片與透光軸</span>
+                    
+                </span>
+                <span class="sw-row-desc">旋轉偏振片與檢偏片觀察透射光強變化，驗證馬呂斯定律 I = I₀ cos²θ，並親眼見證兩片垂直中間再插 45° 偏振片卻變亮的奇特現象。</span>
+                <span class="sw-row-tags">光的本性</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/56-thin-film/" class="sw-row"
+               data-tags="光的本性"
+               data-keywords="薄膜干涉 肥皂膜 增透膜 半波損失 光程差 等厚干涉 楔形薄膜 白光 光譜 折射率 波長 入射角">
+                <span class="sw-num">15</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🌈 薄膜干涉</span>
+                    
+                </span>
+                <span class="sw-row-desc">調膜厚、折射率與入射角，看肥皂膜為什麼忽亮忽暗；切到白光看反射光譜合成出什麼顏色，再切到楔形薄膜看等厚條紋的間距。</span>
+                <span class="sw-row-tags">光的本性</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+
+            
+            
+            <a href="/phylab/young-slits-lab/" class="sw-row"
+               data-tags="波動光學"
+               data-keywords="楊氏雙縫 雙縫干涉 波長 條紋 光學桌 3D 立體">
+                <span class="sw-num">16</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">楊氏雙縫光學桌</span>
+                    <span class="sw-3d-mark">3D</span>
+                </span>
+                <span class="sw-row-desc">在 3D 光學桌調整雙縫間距、波長與屏距，觀察干涉條紋變化。</span>
+                <span class="sw-row-tags">波動光學</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+        </section>
+
+        <div id="swEmpty" class="sw-empty">
+            <div id="swEmptyMsg">找不到符合的實驗。</div>
+            <button type="button" class="sw-clear-btn" id="swClearAll">清除篩選</button>
+        </div>
+    </main>
+
+    <footer class="sw-footer">
+        <a href="/phylab/">← PHYSICS LAB</a>
+        <a href="#top" class="sw-top-link">↑ 回到頂部</a>
+    </footer>
+
+    <script>
+        (function () {
+            const input = document.getElementById('swFilterInput');
+            const tabsEl = document.getElementById('swTabs');
+            const emptyBox = document.getElementById('swEmpty');
+            const emptyMsg = document.getElementById('swEmptyMsg');
+            const clearAll = document.getElementById('swClearAll');
+            const countEl = document.getElementById('swShownCount');
+            const rows = Array.from(document.querySelectorAll('.sw-row'));
+            const total = rows.length;
+            let activeTag = null;
+
+            function stripEmoji(s) {
+                return String(s || '').replace(/^\s*[^\p{L}\p{N}\u3400-\u9fff]+\s*/u, '');
+            }
+            function tagsOf(row) {
+                return (row.dataset.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+            }
+
+            rows.forEach(row => {
+                const t = row.querySelector('.sw-row-title');
+                const d = row.querySelector('.sw-row-desc');
+                if (t) t.textContent = stripEmoji(t.textContent);
+                row.dataset.searchText = [
+                    t ? t.textContent : '',
+                    d ? d.textContent : '',
+                    row.dataset.keywords || '',
+                    row.dataset.tags || ''
+                ].join(' ').toLowerCase();
+            });
+
+            const tagCounts = new Map();
+            rows.forEach(r => tagsOf(r).forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
+
+            function renderTabs() {
+                if (tagCounts.size < 2) {
+                    tabsEl.style.display = 'none';
+                    return;
+                }
+                const allBtn = `<button type="button" class="sw-tab" role="tab" data-tag="">全部<span class="sw-tab-n">${total}</span></button>`;
+                const rest = Array.from(tagCounts.entries())
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([tag, n]) => `<button type="button" class="sw-tab" role="tab" data-tag="${tag}">${tag}<span class="sw-tab-n">${n}</span></button>`)
+                    .join('');
+                tabsEl.innerHTML = allBtn + rest;
+                tabsEl.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.sw-tab');
+                    if (!btn) return;
+                    const t = btn.dataset.tag;
+                    activeTag = (!t || activeTag === t) ? null : t;
+                    apply();
+                });
+            }
+
+            function apply() {
+                const q = input ? input.value.trim().toLowerCase() : '';
+                const terms = q ? q.split(/\s+/) : [];
+                let shown = 0;
+
+                tabsEl.querySelectorAll('.sw-tab').forEach(btn => {
+                    const t = btn.dataset.tag;
+                    const on = (!activeTag && !t) || (activeTag && t === activeTag);
+                    btn.classList.toggle('is-active', on);
+                    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+
+                rows.forEach(row => {
+                    const okTag = !activeTag || tagsOf(row).includes(activeTag);
+                    const okTxt = terms.every(tm => row.dataset.searchText.includes(tm));
+                    const show = okTag && okTxt;
+                    row.style.display = show ? '' : 'none';
+                    if (show) shown++;
+                });
+
+                countEl.textContent = `${shown} / ${total} LABS`;
+                emptyBox.style.display = shown ? 'none' : 'block';
+                if (!shown) {
+                    emptyMsg.textContent = activeTag && q
+                        ? `找不到同時符合「${activeTag}」與「${q}」的實驗。`
+                        : activeTag
+                            ? `找不到標籤「${activeTag}」的實驗。`
+                            : `找不到符合「${q}」的實驗。`;
+                }
+
+                const url = new URL(window.location.href);
+                if (activeTag) url.searchParams.set('tag', activeTag);
+                else url.searchParams.delete('tag');
+                history.replaceState(null, '', url);
+            }
+
+            clearAll.addEventListener('click', () => {
+                if (input) input.value = '';
+                activeTag = null;
+                apply();
+                if (input) input.focus();
+            });
+            renderTabs();
+            const initTag = new URLSearchParams(window.location.search).get('tag');
+            if (initTag && tagCounts.has(initTag)) activeTag = initTag;
+            if (input) input.addEventListener('input', apply);
+            apply();
+        })();
+    </script>
+</body>
+</html>

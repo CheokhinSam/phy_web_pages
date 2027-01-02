@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 熱傳導 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/thermal/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">熱學</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">🔥 熱傳導</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="🔥 熱傳導：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>這是一根 4 公分長的棒子，左端接著固定溫度的加熱水浴，右端接著冷浴。左上或左欄可切換「實體視角 ↔ 示意圖」，按下「開始」後棒子上每一點的溫度會從一條平線慢慢變成<strong>一條斜直線</strong>——那就是穩態。</p>
+
+<p>畫面上同時有四件事在講同一根棒子：</p>
+<ul>
+  <li><strong>顏色與材質</strong>：實體金屬／木棒上疊加溫度色階（切換示意圖可看純色帶）</li>
+  <li><strong>白色的點</strong>：棒子裡的分子，抖動幅度由它所在位置的溫度決定</li>
+  <li><strong>下方曲線圖</strong>：把棒子上每一點的溫度畫成 $T\text{–}x$ 分布</li>
+  <li><strong>右側卡片</strong>：$k$、$P$、$q$、$R$ 等即時讀數</li>
+</ul>
+
+<p>四者讀的是同一份溫度分布，所以永遠互相吻合。</p>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="熱是怎麼傳過去的">熱是怎麼「傳」過去的？</h3>
+
+<p>把金屬棒的一端放在火上，另一端過一會兒也會燙。中間沒有任何東西流過去——能量是靠<strong>鄰居互相撞擊</strong>傳的：熱端的分子抖得凶，撞到隔壁，把一部分能量交出去；隔壁再撞下一個。一個傳一個，能量就往冷端走了。</p>
+
+<p>所以在這個實驗裡，「熱的地方分子抖得厲害」不是比喻，而是<strong>同一份溫度的另一個長相</strong>：抖動幅度正比於 √T（T 要用克氏溫標）。</p>
+
+<h3 id="傅立葉定律">傅立葉定律</h3>
+
+\[\begin{aligned} P &amp;= \frac{kA\,(T_1 - T_2)}{L} \\[2pt] q &amp;= k\,\frac{T_1 - T_2}{L} \end{aligned}\]
+
+<ul>
+  <li>$q$：<strong>熱流密度</strong>，每秒每平方公尺穿過去多少能量（W/m²）</li>
+  <li>$k$：<strong>熱導率</strong>，材料自己的性質。銅 401、木材 0.15（W/(m·K)）</li>
+  <li>$\dfrac{T_1 - T_2}{L}$：單位長度的溫度差（溫度梯度），熱永遠往溫度<strong>下降</strong>的方向流</li>
+  <li>$P$：整根棒子每秒搬過去的總功率（W），等於 $q$ 乘上截面積</li>
+</ul>
+
+<h3 id="為什麼穩定之後是一條直線">為什麼穩定之後是一條直線？</h3>
+
+<p>穩定狀態（穩態）的意思是「每一點的溫度都不再變」。如果某一小段左右兩邊流進來的能量不一樣，那一小段就會繼續升溫或降溫——所以穩態的條件就是<strong>每一個截面每秒通過的能量都相同</strong>。</p>
+
+<p>$P$ 固定、$A$ 固定、$k$ 固定，所以每單位長度的溫差 $\dfrac{\Delta T}{\Delta x}$ 處處相同——<strong>斜率固定的關係就是直線</strong>。</p>
+
+<h3 id="熱阻跟電路一樣的想法">熱阻：跟電路一樣的想法</h3>
+
+\[R = \frac{L}{kA}\]
+
+<p>把「溫差」想成電壓、「熱流」想成電流，這根棒子就是一個電阻：溫差越大流得越快，$R$ 越大流得越慢。銅棒的熱阻只有約 1 K/W（1 瓦可以撐住 1 度的溫差），木棒是 2667 K/W——同一個溫差下只能搬過去 0.075 瓦。</p>
+
+<h3 id="為什麼要時間壓縮">為什麼要「時間壓縮」？</h3>
+
+<p>銅的熱擴散率是木材的 <strong>790 倍</strong>。同一根 4 公分的棒子，銅 <strong>5.6 秒</strong>就走到穩態，木材要 <strong>1.2 小時</strong>。</p>
+
+<p>如果照真實時間播，木材那條曲線要兩小時才會變成直線，畫面上一動也不動。所以程式讓每一種材質都在<strong>同樣的 6 秒畫面時間</strong>裡走完自己的過程——但卡片上的「已過時間」和「時間壓縮」印的是真實數字：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>材質</th>
+      <th>畫面 6 秒 ≈ 真實</th>
+      <th>時間壓縮</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>銅</td>
+      <td>5.6 秒</td>
+      <td>×0.9（幾乎是真實速度）</td>
+    </tr>
+    <tr>
+      <td>鐵</td>
+      <td>29 秒</td>
+      <td>×4.8</td>
+    </tr>
+    <tr>
+      <td>玻璃</td>
+      <td>23 分鐘</td>
+      <td>×227</td>
+    </tr>
+    <tr>
+      <td>木材</td>
+      <td>1.2 小時</td>
+      <td>×736</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>「木材隔熱」的意思就是：同樣一段畫面時間裡，它只過了 0.008 秒。</strong></p>
+
+<h3 id="生活中的熱傳導">生活中的熱傳導</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>現象</th>
+      <th>為什麼</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>🍳 鍋子用金屬、握把用塑膠或木頭</td>
+      <td>金屬 $k$ 大（傳熱快），木頭 $k$ 小（隔熱）</td>
+    </tr>
+    <tr>
+      <td>🧊 保溫瓶的內膽用玻璃、中間抽真空</td>
+      <td>玻璃 $k$ 小，真空根本沒有分子可以撞</td>
+    </tr>
+    <tr>
+      <td>🚀 太空梭外層貼隔熱磚</td>
+      <td>再入大氣時外表面一千多度，艙內要維持常溫</td>
+    </tr>
+    <tr>
+      <td>🧤 摸鐵欄杆比摸木欄杆冷</td>
+      <td>兩者溫度一樣，但鐵把體溫<strong>搬走得快</strong>——「冷」是熱流出去的速度，不是溫度</td>
+    </tr>
+  </tbody>
+</table>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/lab-scene.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/thermal-kit.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/thermal-scene.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/thermal-upgrade-kit.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/thermal-bench.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/conduction.js"></script>
+
+</body>
+</html>

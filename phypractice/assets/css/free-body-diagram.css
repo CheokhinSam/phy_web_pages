@@ -1,0 +1,265 @@
+/* ==========================================================================
+   free-body-diagram.css — 物理練習室 04：受力分析與自由體圖（琥珀橘系主題）
+   ========================================================================== */
+
+body.pp-theme-fbd {
+    --pp-accent: #c2410c;
+    --pp-accent-deep: #9a3412;
+    --pp-accent-soft: #fff7ed;
+    --pp-accent-shadow: rgba(194, 65, 12, 0.36);
+    --pp-accent-border: #fed7aa;
+    --pp-accent-table-border: #fde6cf;
+    --pp-accent-table-head: #ffedd5;
+    --fbd-weight: #c83226;
+    --fbd-normal: #1e3a5f;
+    --fbd-friction: #c2410c;
+    --fbd-applied: #0f766e;
+    --fbd-phantom: #9333ea;
+}
+
+/* ---------- 複習頁：自由體圖排雷沙盒 ---------- */
+.fbd-sandbox {
+    margin-bottom: 18px;
+    border: 1px solid #d5dde6;
+    border-top: 3px solid var(--pp-accent);
+    border-radius: 3px;
+    background: #ffffff;
+    padding: 18px 20px;
+}
+
+.fbd-sandbox-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.fbd-sandbox-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--sw-ink);
+}
+
+.fbd-sandbox-sub {
+    margin: 2px 0 0;
+    font-size: 0.84rem;
+    color: var(--sw-ink-2);
+}
+
+.fbd-scene-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.fbd-scene-btn {
+    min-height: 32px;
+    padding: 0 11px;
+    border: 1px solid var(--sw-line);
+    border-radius: 2px;
+    background: #f8fafc;
+    color: var(--sw-ink-2);
+    font-family: var(--sw-font);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.fbd-scene-btn:hover {
+    border-color: var(--pp-accent);
+    color: var(--pp-accent);
+    background: var(--pp-accent-soft);
+}
+
+.fbd-scene-btn.is-active {
+    border-color: var(--pp-accent);
+    background: var(--pp-accent);
+    color: #ffffff;
+}
+
+.fbd-phantom-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border: 1px solid #d8b4fe;
+    border-radius: 3px;
+    background: #faf5ff;
+    color: #6b21a8;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+}
+
+.fbd-phantom-toggle input {
+    accent-color: #9333ea;
+    cursor: pointer;
+}
+
+.fbd-sandbox-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.fbd-sandbox-svg-wrap {
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    background: #fcfcfd;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.fbd-sandbox-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fbd-force-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.fbd-scene-caption {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--sw-ink-2);
+}
+
+.fbd-force-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fbd-force-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--sw-line-soft);
+    border-left: 3px solid var(--sw-navy);
+    border-radius: 2px;
+    background: #f8fafc;
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
+.fbd-force-item.is-weight { border-left-color: var(--fbd-weight); }
+.fbd-force-item.is-normal { border-left-color: var(--fbd-normal); }
+.fbd-force-item.is-friction { border-left-color: var(--fbd-friction); }
+.fbd-force-item.is-applied { border-left-color: var(--fbd-applied); }
+
+.fbd-force-badge {
+    flex: 0 0 auto;
+    font-family: var(--sw-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--sw-ink);
+}
+
+.fbd-phantom-warn {
+    padding: 9px 11px;
+    border: 1px dashed #c084fc;
+    border-radius: 3px;
+    background: #faf5ff;
+    color: #6b21a8;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.fbd-phantom-warn[hidden] {
+    display: none;
+}
+
+/* ---------- 練習頁：動態自由體圖 ---------- */
+.fbd-q-diagram {
+    margin: 0 auto 16px;
+    max-width: 440px;
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    background: #fcfcfd;
+    padding: 8px 8px 6px;
+}
+
+.fbd-q-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fbd-q-diagram .fbd-sol-layer {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.fbd-q-diagram.is-revealed .fbd-sol-layer {
+    opacity: 1;
+}
+
+.fbd-q-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+    padding-top: 6px;
+    margin-top: 4px;
+    border-top: 1px solid #eef2f6;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--sw-ink-2);
+}
+
+.fbd-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.fbd-leg-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 3px;
+    border-radius: 1px;
+}
+
+.fbd-leg-swatch.is-weight { background: var(--fbd-weight); }
+.fbd-leg-swatch.is-normal { background: var(--fbd-normal); }
+.fbd-leg-swatch.is-friction { background: var(--fbd-friction); }
+.fbd-leg-swatch.is-applied { background: var(--fbd-applied); }
+
+.pp-q-formula.is-empty {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .fbd-sandbox {
+        padding: 14px;
+    }
+
+    .fbd-sandbox-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fbd-q-diagram {
+        max-width: 100%;
+    }
+}

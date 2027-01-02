@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚛️ 牛頓第二運動定律 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/mechanics/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">力學與運動</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">⚛️ 牛頓第二運動定律</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="⚛️ 牛頓第二運動定律：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>這是一座 3D 牛頓第二定律實驗工作台——<strong>拖曳畫布</strong>可旋轉視角、<strong>滾輪</strong>可縮放，也可以按左欄「斜視全景／正側面視角」快速切換。</p>
+
+<ul>
+  <li><strong>滑輪鉤碼小車</strong>：小車質量 $M$ 與懸掛鉤碼質量 $m$ 會直接改變堆疊的金屬配重片數量；軌道表面會隨摩擦係數 $\mu$ 從光滑鋁面變為粗糙砂面。</li>
+  <li><strong>水平推力與摩擦</strong>：拖曳推力 $F$ 跨過靜摩擦門檻 $\mu Mg$，親眼觀察物體由靜止鎖定轉為等加速啟動。</li>
+</ul>
+
+<p>上方暗色示波窗可切換 <strong><code class="language-plaintext highlighter-rouge">a–F</code></strong>、<strong><code class="language-plaintext highlighter-rouge">a–1/M</code></strong> 與 <strong><code class="language-plaintext highlighter-rouge">v–t</code></strong> 圖表；按「開始」播放時，軌道每隔 $0.5\ \text{s}$ 會留下一顆金色頻閃點，直覺展現等加速度的點距變化。</p>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="牛頓第二定律與摩擦門檻">牛頓第二定律與摩擦門檻</h3>
+
+<p>物體的加速度方向與合力相同，大小與合力成正比、與質量成反比：</p>
+
+\[F_{\text{合}} = ma\]
+
+<p>水平推力 $F$ 作用於質量 $M$ 的物體時，最大摩擦力為 $f_{\max} = \mu Mg$：</p>
+
+<ul>
+  <li>若 $F \le \mu Mg$：物體維持靜止，$a = 0$，靜摩擦力 $f = F$。</li>
+  <li>若 $F &gt; \mu Mg$：物體等加速前進，$a = \dfrac{F - \mu Mg}{M}$。</li>
+</ul>
+
+<h3 id="滑輪連接體小車-m--鉤碼-m">滑輪連接體（小車 $M$ ＋ 鉤碼 $m$）</h3>
+
+<p>對整個系統套用牛頓第二定律（$mg &gt; \mu Mg$ 時）：</p>
+
+\[a = \frac{mg - \mu Mg}{M + m}, \qquad T = m(g - a) &lt; mg\]
+
+<p>因為鉤碼也在向下加速，細繩張力 $T$ 必定小於鉤碼重力 $mg$。</p>
+
+<h3 id="約定">約定</h3>
+
+<ul>
+  <li>取 $g = 9.8\ \text{m/s}^2$，簡化取最大靜摩擦係數等於動摩擦係數（$\mu_s = \mu_k = \mu$）。</li>
+  <li>忽略細繩質量、滑輪轉動慣量與空氣阻力。</li>
+</ul>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/newton2-kit.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/newtons-second-law.js"></script>
+
+</body>
+</html>

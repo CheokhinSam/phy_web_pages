@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💥 兩球碰撞與動量守恆 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/mechanics/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">力學與運動</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">💥 兩球碰撞與動量守恆</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="💥 兩球碰撞與動量守恆：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>這是一座 3D 碰撞實驗工作台——<strong>拖曳畫布</strong>可旋轉視角、<strong>滾輪</strong>可縮放，也可以按左欄「斜視全景／正上方俯視」快速切換。</p>
+
+<ul>
+  <li><strong>3D 氣墊導軌（1D）</strong>：兩台陽極鋁／黃銅滑塊在 CNC 導軌上對撞，調整質量 $m$ 會直接改變滑塊上堆疊的金屬配重片數量；穿過光電門拱門時雷射束感測亮綠燈；碰到左右止擋牆會彈性反彈並繼續發生二次碰撞。</li>
+  <li><strong>3D 精密碰撞檯（2D）</strong>：拋光金屬球在石板檯面斜向碰撞，碰到四邊圍欄會持續反彈並留下發光軌跡；右欄同步繪出頭尾相接的 <strong>動量向量三角形</strong>。</li>
+</ul>
+
+<p>勾選「<strong>0.25× 慢動作</strong>」可以清楚看懂衝量交換與非彈性碰撞時亮起的琥珀紅內能光暈。按「開始」播放碰撞，按「重設」回到起點。</p>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="質心運動與動量守恆">質心運動與動量守恆</h3>
+
+<p>系統不受外力時，碰撞前後的總動量向量嚴格守恆，質心速度始終保持恆定：</p>
+
+\[\vec{p}_1 + \vec{p}_2 = \vec{p}_1' + \vec{p}_2', \qquad \vec{v}_{\text{cm}} = \frac{m_1\vec{v}_1 + m_2\vec{v}_2}{m_1 + m_2}\]
+
+<h3 id="恢復係數與能量去向">恢復係數與能量去向</h3>
+
+<p>牛頓恢復係數 $e$（$0 \le e \le 1$）衡量碰撞彈性：</p>
+
+\[e = -\frac{v_1' - v_2'}{v_1 - v_2}\]
+
+<ul>
+  <li><strong>完全彈性（$e = 1$）</strong>：動量與動能同時守恆（$\Delta E_k = 0$）。等質量正面撞靜止球會完全交換速度；等質量斜碰時兩球彈開夾角恆為 <strong>$90^\circ$</strong>。</li>
+  <li><strong>非彈性（$0 &lt; e &lt; 1$）</strong>：動量守恆，但部分動能轉化為內能與聲熱（接觸面亮起琥珀紅光暈）。</li>
+  <li><strong>完全非彈性（$e = 0$）</strong>：碰後兩球共速黏合，動能損耗最大。</li>
+</ul>
+
+<h3 id="約定">約定</h3>
+
+<ul>
+  <li>忽略空氣阻力與導軌／檯面摩擦。</li>
+  <li>內能熱光暈僅作能量損耗的視覺化提示，撞牆採完全彈性反彈，滑塊／球體間碰撞依恢復係數 $e$ 解析計算。</li>
+</ul>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/collision-kit.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/collision.js"></script>
+
+</body>
+</html>

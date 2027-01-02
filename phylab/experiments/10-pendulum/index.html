@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔮 單擺運動實驗 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/waves/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">振動與波動</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">🔮 單擺運動實驗</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="🔮 單擺運動實驗：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>左側是單擺裝置與受力圖，即時畫出重力 $mg$、切向分量 $mg\sin\theta$、徑向分量 $mg\cos\theta$、繩張力 $T$，以及小角度近似的橘色虛影擺球。右側同步並列三張圖表：<strong>角度–時間圖 $\theta(t)$</strong>、<strong>相空間圖（$\theta$ vs $\omega$）</strong>與<strong>單位質量能量長條圖（動能 $K$、位能 $U$、總能量 $E$）</strong>。</p>
+
+<p>在左欄調整<strong>擺長 $L$</strong>、<strong>重力加速度 $g$</strong>、<strong>初始角度 $\theta_0$</strong> 與<strong>阻尼係數 $b$</strong>，並可用<strong>顯示疊圖</strong>下拉選單隨時切換力分解與小角度近似（不會中斷播放）；按下「開始」後會自動偵測零交叉點，量測週期並與 $T_0$ 及精確週期對照。</p>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="單擺的運動方程">單擺的運動方程</h3>
+
+<p>精確的運動方程為（含線性角阻尼項 $-b\dot{\theta}$）：</p>
+
+\[\ddot{\theta} + \frac{g}{L}\sin\theta = -b\dot{\theta}\]
+
+<p>無阻尼且小角度近似（$\theta &lt; 15°$）下，$\sin\theta \approx \theta$，方程簡化為簡諧運動：</p>
+
+\[\ddot{\theta} + \frac{g}{L}\theta = 0\]
+
+<p>解為 $\theta(t) = \theta_0 \cos(\omega_0 t)$，其中 $\omega_0 = \sqrt{g/L}$。</p>
+
+<h3 id="週期公式">週期公式</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>情境</th>
+      <th>週期公式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>小角度近似</td>
+      <td>$T_0 = 2\pi\sqrt{\frac{L}{g}}$</td>
+    </tr>
+    <tr>
+      <td>大角度修正</td>
+      <td>$T \approx 2\pi\sqrt{\frac{L}{g}}\left(1 + \frac{1}{16}\theta_0^2 + \cdots\right)$</td>
+    </tr>
+    <tr>
+      <td>精確解（橢圓積分）</td>
+      <td>$T_{\text{精}} = \frac{2\pi}{\operatorname{AGM}!\left(1, \cos(\theta_0/2)\right)}\sqrt{\frac{L}{g}}$</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="單擺的受力與能量單位質量-m--1-textkg">單擺的受力與能量（單位質量 $m = 1\ \text{kg}$）</h3>
+
+<ul>
+  <li><strong>切向分量（回復力）</strong>：$F_t/m = -g\sin\theta$</li>
+  <li><strong>徑向分量（沿擺線向外）</strong>：$F_r/m = g\cos\theta$</li>
+  <li><strong>繩張力</strong>：$T/m = g\cos\theta + L\dot{\theta}^2$</li>
+  <li><strong>位能</strong>：$U/m = gL(1 - \cos\theta)$</li>
+  <li><strong>動能</strong>：$K/m = \frac{1}{2}L^2\dot{\theta}^2$</li>
+  <li><strong>機械能守恆</strong>：無阻尼時 $U + K = E_0 = \text{const}$</li>
+</ul>
+
+<h3 id="相空間">相空間</h3>
+
+<p>相空間圖以 $\theta$ 為橫軸、$\dot{\theta}$ 為縱軸。無阻尼時軌跡為封閉曲線（小角度為橢圓，大角度略為拉寬）；有阻尼時軌跡向內螺旋收斂至原點（平衡位置）。</p>
+
+<h3 id="生活中的單擺">生活中的單擺</h3>
+
+<ul>
+  <li>🕰️ <strong>擺鐘</strong>：老式掛鐘就是用單擺的等時性來計時</li>
+  <li>🎢 <strong>盪鞦韆</strong>：小朋友盪鞦韆就是單擺運動（小角度時）</li>
+  <li>🔬 <strong>地震儀</strong>：用擺錘的慣性來偵測地面晃動</li>
+  <li>⚖️ <strong>傅科擺</strong>：展示地球自轉的經典實驗</li>
+</ul>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/lab-scene.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/pendulum-kit.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/pendulum2.js"></script>
+
+</body>
+</html>

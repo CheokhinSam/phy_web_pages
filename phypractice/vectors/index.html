@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>向量運算與力的分解 — 物理練習室</title>
+    <meta name="description" content="練習直角分量分解、斜面重力、合力大小與方向、圖形法與正交求和，附動態向量圖與即時錯因提示。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="/phylab/assets/css/phylab-hub.css">
+    <link rel="stylesheet" href="/phypractice/assets/css/phypractice.css">
+    <link rel="stylesheet" href="/phypractice/assets/css/vectors.css">
+</head>
+<body class="sw-body pp-body pp-theme-vectors">
+    <nav class="sw-nav" aria-label="頂部導覽">
+        <div class="sw-nav-inner">
+            <a href="/phypractice/" class="sw-back">← 物理練習室</a>
+            <div class="pp-nav-right">
+                <span class="pp-stat-pill" id="ppTotalStat">累計已練 0 題</span>
+                <button type="button" class="pp-btn-ghost" id="ppCheatBtn" aria-controls="ppCheatsheet" aria-expanded="false">三角與向量小抄</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pp-main">
+        <header class="pp-header">
+            <p class="pp-kicker">PHYSICS PRACTICE · 02</p>
+            <h1 class="pp-title">向量運算與力的分解</h1>
+            <p class="pp-sub">先選想練的主題，用互動沙盒拉拉看角度與分量，再看圖做四選一短練習。</p>
+        </header>
+
+        <nav class="pp-stepper" aria-label="練習步驟">
+            <button type="button" class="pp-step-btn is-active" data-step="pick" aria-current="step">1. 選擇項目</button>
+            <button type="button" class="pp-step-btn" data-step="review">2. 主題複習</button>
+            <button type="button" class="pp-step-btn" data-step="practice">3. 開始練習</button>
+        </nav>
+
+        <section class="pp-cheatsheet" id="ppCheatsheet" hidden aria-label="三角函數與向量速查表">
+            <h2 class="pp-cs-title">常見特殊角與向量公式速查</h2>
+            <div class="pp-cs-grid">
+                <table class="pp-cs-table">
+                    <thead>
+                        <tr><th>角度 θ</th><th>sin θ</th><th>cos θ</th><th>tan θ</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="mono">30°</td><td class="mono">1/2</td><td class="mono">√3/2</td><td class="mono">√3/3</td></tr>
+                        <tr><td class="mono">37°</td><td class="mono">3/5</td><td class="mono">4/5</td><td class="mono">3/4</td></tr>
+                        <tr><td class="mono">45°</td><td class="mono">√2/2</td><td class="mono">√2/2</td><td class="mono">1</td></tr>
+                        <tr><td class="mono">53°</td><td class="mono">4/5</td><td class="mono">3/5</td><td class="mono">4/3</td></tr>
+                        <tr><td class="mono">60°</td><td class="mono">√3/2</td><td class="mono">1/2</td><td class="mono">√3</td></tr>
+                    </tbody>
+                </table>
+                <table class="pp-cs-table">
+                    <thead>
+                        <tr><th>常用關係</th><th>公式與特例</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>畢氏整數組</td><td class="mono">3-4-5、5-12-13、8-15-17</td></tr>
+                        <tr><td>直角分量</td><td class="mono">Fx = F cos θ，Fy = F sin θ</td></tr>
+                        <tr><td>斜面重力</td><td class="mono">F∥ = mg sin θ，F⊥ = mg cos θ</td></tr>
+                        <tr><td>垂直合力</td><td class="mono">R = √(Fx² + Fy²)，tan θ = |Fy/Fx|</td></tr>
+                        <tr><td>120° 等大力</td><td class="mono">F₁ = F₂ = F → R = F</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 步驟 1：選擇練習項目 -->
+        <section class="pp-pick" id="ppPickSection" aria-label="選擇練習項目">
+            <div class="pp-pick-bar">
+                <p class="pp-review-lead">先選這次想練的項目：</p>
+                <div class="pp-count-seg" role="group" aria-label="每回合題數">
+                    <button type="button" class="pp-count-btn" data-count="5">5 題</button>
+                    <button type="button" class="pp-count-btn is-active" data-count="10">10 題</button>
+                </div>
+            </div>
+
+            <div class="pp-pick-grid">
+                <button type="button" class="pp-pick-card" data-mode="components">
+                    <span class="pp-pick-num">01</span>
+                    <span class="pp-pick-title">直角分量分解</span>
+                    <span class="pp-pick-summary">水平／鉛直分量、象限正負號、與 y 軸夾角及斜面重力分解。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card" data-mode="resultant">
+                    <span class="pp-pick-num">02</span>
+                    <span class="pp-pick-title">合力大小與方向</span>
+                    <span class="pp-pick-summary">兩垂直力合成、方向角判讀、同線力與 120° 等大特例。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card" data-mode="methods">
+                    <span class="pp-pick-num">03</span>
+                    <span class="pp-pick-title">圖形法與正交法</span>
+                    <span class="pp-pick-summary">三角形法／平行四邊形法判讀向量加減，以及多力正交求和。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card" data-mode="special_angles">
+                    <span class="pp-pick-num">04</span>
+                    <span class="pp-pick-title">常見特殊角速算</span>
+                    <span class="pp-pick-summary">30°、37°、45°、53°、60° 精確比換算，與已知分量反推原力。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+                <button type="button" class="pp-pick-card pp-pick-card-all" data-mode="mixed">
+                    <span class="pp-pick-num">05</span>
+                    <span class="pp-pick-title">綜合練習</span>
+                    <span class="pp-pick-summary">混合上述全部 4 類題型，每題皆附動態向量圖與步驟詳解。</span>
+                    <span class="pp-pick-go">複習並練習 →</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 步驟 2：主題複習（含互動向量分解沙盒） -->
+        <section class="pp-review" id="ppReviewSection" hidden aria-label="主題複習">
+            <div class="pp-review-bar">
+                <p class="pp-review-lead" id="ppReviewTitle">主題複習</p>
+                <button type="button" class="pp-link-btn" id="ppBackToPickBtn">← 重選項目</button>
+            </div>
+
+            <div class="vec-sandbox" id="vecSandbox" aria-label="向量分解互動沙盒">
+                <div class="vec-sandbox-head">
+                    <div>
+                        <h2 class="vec-sandbox-title">向量分解互動沙盒</h2>
+                        <p class="vec-sandbox-sub">拖動力的大小與夾角，即時觀察投影分量與三角函數數值。</p>
+                    </div>
+                    <div class="vec-mode-seg" role="group" aria-label="沙盒座標模式">
+                        <button type="button" class="vec-mode-btn is-active" data-sb-mode="axis">直角座標</button>
+                        <button type="button" class="vec-mode-btn" data-sb-mode="incline">斜面重力分解</button>
+                    </div>
+                </div>
+
+                <div class="vec-sandbox-grid">
+                    <div class="vec-sandbox-svg-wrap">
+                        <svg id="vecSandboxSvg" class="vec-sandbox-svg" viewBox="0 0 320 240" aria-label="向量分解即時示意圖"></svg>
+                    </div>
+                    <div class="vec-sandbox-controls">
+                        <div class="vec-slider-row">
+                            <label class="vec-slider-label" for="vecSbForce">
+                                <span id="vecSbForceLabel">力的大小 F</span>
+                                <span class="vec-slider-val" id="vecSbForceVal">25 N</span>
+                            </label>
+                            <input type="range" id="vecSbForce" class="vec-range" min="10" max="50" step="5" value="25">
+                        </div>
+
+                        <div class="vec-slider-row">
+                            <label class="vec-slider-label" for="vecSbAngle">
+                                <span id="vecSbAngleLabel">夾角 θ（與 +x 軸）</span>
+                                <span class="vec-slider-val" id="vecSbAngleVal">37°</span>
+                            </label>
+                            <input type="range" id="vecSbAngle" class="vec-range" min="0" max="90" step="1" value="37">
+                            <div class="vec-preset-row" role="group" aria-label="快速切換特殊角">
+                                <button type="button" class="vec-preset-btn" data-deg="0">0°</button>
+                                <button type="button" class="vec-preset-btn" data-deg="30">30°</button>
+                                <button type="button" class="vec-preset-btn is-active" data-deg="37">37°</button>
+                                <button type="button" class="vec-preset-btn" data-deg="45">45°</button>
+                                <button type="button" class="vec-preset-btn" data-deg="53">53°</button>
+                                <button type="button" class="vec-preset-btn" data-deg="60">60°</button>
+                                <button type="button" class="vec-preset-btn" data-deg="90">90°</button>
+                            </div>
+                        </div>
+
+                        <div class="vec-readout">
+                            <div class="vec-readout-card is-x">
+                                <span class="vec-readout-tag" id="vecSbTagX">水平分量 Fx</span>
+                                <div class="vec-readout-math" id="vecSbReadX"></div>
+                            </div>
+                            <div class="vec-readout-card is-y">
+                                <span class="vec-readout-tag" id="vecSbTagY">鉛直分量 Fy</span>
+                                <div class="vec-readout-math" id="vecSbReadY"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pp-review-grid" id="ppReviewGrid"></div>
+
+            <div class="pp-review-cta">
+                <button type="button" class="pp-btn-primary" id="ppStartPracticeBtn">複習好了，開始練習（10 題） →</button>
+            </div>
+        </section>
+
+        <!-- 步驟 3：開始練習 -->
+        <div id="ppPracticeSection" hidden>
+            <div class="pp-practice-bar">
+                <span class="pp-q-badge" id="ppCurrentModeLabel">綜合練習</span>
+                <button type="button" class="pp-link-btn" id="ppPracticePickBtn">← 換其他項目</button>
+            </div>
+
+            <div class="pp-progress-wrap">
+                <div class="pp-progress-meta">
+                    <span id="ppProgressText">第 1 / 10 題</span>
+                    <span id="ppScoreText">答對 0 題</span>
+                </div>
+                <div class="pp-progress-track">
+                    <div class="pp-progress-fill" id="ppProgressFill"></div>
+                </div>
+            </div>
+
+            <section class="pp-stage" id="ppStage" aria-live="polite">
+                <div class="pp-q-head">
+                    <span class="pp-q-badge" id="ppQBadge">直角分量分解</span>
+                </div>
+                <p class="pp-q-prompt" id="ppQPrompt"></p>
+
+                <div class="vec-q-diagram" id="vecQDiagram">
+                    <svg id="vecQSvg" class="vec-q-svg" viewBox="0 0 420 260" aria-label="題目向量示意圖"></svg>
+                    <div class="vec-q-legend" id="vecQLegend"></div>
+                </div>
+
+                <div class="pp-q-formula" id="ppQFormula"></div>
+
+                <div id="ppAnswerArea"></div>
+
+                <div class="pp-actions">
+                    <button type="button" class="pp-btn-primary" id="ppNextBtn" hidden>下一題 →</button>
+                    <button type="button" class="pp-btn-secondary" id="ppHintBtn">看提示</button>
+                </div>
+
+                <div class="pp-hint-box" id="ppHintBox" hidden></div>
+                <div class="pp-feedback" id="ppFeedback" hidden></div>
+            </section>
+
+            <section class="pp-stage" id="ppSummary" hidden aria-label="本次練習結果">
+                <p class="pp-kicker">ROUND COMPLETE</p>
+                <div class="pp-summary-score">
+                    <span class="pp-score-big" id="ppSummaryScore">0 / 10</span>
+                    <span class="pp-score-sub" id="ppSummaryPct">正確率 0%</span>
+                </div>
+                <p class="pp-sub" id="ppSummaryMsg"></p>
+                <div class="pp-cat-stats" id="ppCatStats"></div>
+                <div class="pp-actions">
+                    <button type="button" class="pp-btn-primary" id="ppRetryWrongBtn" hidden>只重練錯題</button>
+                    <button type="button" class="pp-btn-secondary" id="ppNewRoundBtn">再練一回合</button>
+                    <button type="button" class="pp-btn-secondary" id="ppChangeTopicBtn">換其他項目</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="sw-footer">
+        <span>&copy; 2026 SAMEXPLORER</span>
+        <span>PHYSICS PRACTICE</span>
+    </footer>
+
+    <script src="/phypractice/assets/js/vectors-kit.js"></script>
+    <script src="/phypractice/assets/js/vectors-app.js"></script>
+</body>
+</html>

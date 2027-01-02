@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚖️ 槓桿與力臂 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/mechanics/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">力學與運動</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">⚖️ 槓桿與力臂</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="⚖️ 槓桿與力臂：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>槓桿的平衡條件只有一行：$F_1 l_1 = F_2 l_2$。真正要弄清楚的是<strong>那個 $l$ 到底怎麼量</strong>，所以這個
+實驗讓你<strong>故意把力斜過來</strong>，看力臂當場變短。</p>
+
+<ul>
+  <li><strong>拉「手那一邊的施力方向」</strong>，讓它從 0° 一路斜到 80°：<strong>作用點在桿子上紋絲不動</strong>，但綠色
+那條力臂虛線明顯縮短，卡片上的 l₂ 從 200 cm 掉到 68 cm。</li>
+  <li>右邊有一張卡片寫著「<strong>支點到手的距離（不是力臂）</strong>」——斜力一拉，兩個數字就分家了。</li>
+  <li>切到下面的<strong>桿秤</strong>模式：空盤時秤砣停下來的位置就是<strong>定盤星</strong>，它不在提紐正下方。</li>
+</ul>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="力臂是垂直距離不是到作用點的距離">力臂是「垂直距離」，不是「到作用點的距離」</h3>
+
+<p>一個力對支點的作用效果，取決於兩件事：力有多大，以及<strong>這條力的作用線離支點多遠</strong>。第二件事就是力臂——從支點畫一條垂線到<strong>力的作用線</strong>上，那條垂線的長度。</p>
+
+<p>桿子是水平的、手放在離支點 $d$ 的地方，力從「豎直向下」開始斜 $\theta$ 度，力臂就是</p>
+
+\[l = d \cos\theta\]
+
+<p>斜到 80° 時只剩 $d \times 17.4\%$——<strong>同一個力，效果只剩不到兩成</strong>。要讓力矩維持一樣大，力就得加大</p>
+
+\[\frac{1}{\cos 80°} \approx 5.8 \text{ 倍}\]
+
+<p>（所以推門、轉螺絲起子的時候，<strong>力要垂直於桿子</strong>。斜著推，你只是在浪費力氣。）</p>
+
+<p>而「支點到作用點的距離」在那裡可是一點都沒變——<strong>差別就在這裡</strong>。</p>
+
+<h3 id="平衡條件">平衡條件</h3>
+
+\[F_1\,l_1 = F_2\,l_2\]
+
+<p>$F_1$、$l_1$ 是重物那一邊（重物豎直掛著，所以它的力臂就等於它到支點的距離），$F_2$、$l_2$ 是手那一邊。兩邊的乘積叫做<strong>力矩</strong>——槓桿平衡的意思是<strong>兩邊的力矩一樣大</strong>，不是力一樣大，也不是力臂一樣長。</p>
+
+<p>把重物放在離支點很近的地方、手放在很遠的地方，$l_2$ 很大，$F_2$ 就可以很小。這就是撬棒、開瓶器、指甲剪省力的道理：<strong>它們不是讓你的力氣變大，是讓你的力臂變長。</strong></p>
+
+<h3 id="三種槓桿">三種槓桿</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>種類</th>
+      <th>力臂</th>
+      <th>結果</th>
+      <th>例子</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>省力槓桿</strong></td>
+      <td>$l_1 &lt; l_2$</td>
+      <td>省力，但手要走更遠</td>
+      <td>撬棒、扳手、開瓶器、獨輪車</td>
+    </tr>
+    <tr>
+      <td><strong>費力槓桿</strong></td>
+      <td>$l_1 &gt; l_2$</td>
+      <td>費力，但手一動東西就跑很遠</td>
+      <td>鑷子、筷子、釣魚竿、掃把</td>
+    </tr>
+    <tr>
+      <td><strong>等臂槓桿</strong></td>
+      <td>$l_1 = l_2$</td>
+      <td>不省力也不費力</td>
+      <td>天平、翹翹板</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>省力槓桿的「省」，和滑輪組的「省」是同一種省：<strong>力小了，距離就長了</strong>——乘起來的功一樣多。費力槓桿反過來，拿力氣換精細度（用鑷子夾東西，手指動一公分，尖端跑三公分）。</p>
+
+<h3 id="桿秤同一條公式的另一個長相">桿秤：同一條公式的另一個長相</h3>
+
+<p>桿秤是一支桿、一個提紐（支點），一邊掛秤盤、另一邊掛一個可以滑動的<strong>秤砣</strong>。平衡時</p>
+
+\[G_{物} \cdot l_{盤} = G_{砣} \cdot l_{砣}\]
+
+<p>秤盤離提紐的距離 $l_{盤}$、秤砣的重量 $G_{砣}$ 都是固定的，所以要秤更重的東西，只能把<strong>秤砣往右移</strong>——秤砣的位置和物重<strong>成正比</strong>。這就是為什麼桿秤的刻度是<strong>等距</strong>的：每多 1 公斤，秤砣就要多走一樣遠的一段。</p>
+
+<p>⚠️ <strong>定盤星</strong>：秤盤空著的時候（$G_{物} = 0$），秤砣<strong>不是</strong>停在提紐正下方，而是停在</p>
+
+\[l_0 = \frac{m_{盤}}{m_{砣}} \times l_{盤}\]
+
+<p>因為<strong>秤盤自己也有重量</strong>。這個位置就是零刻度，叫做定盤星——它其實是拿秤砣去抵掉秤盤重的地方。下次看到真的桿秤，注意零刻度不在提紐底下。</p>
+
+<h2 id="生活中的槓桿">生活中的槓桿</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>現象</th>
+      <th>為什麼</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>🪨 一根鐵管撬起大石頭</td>
+      <td>在鐵管下面墊一塊小石頭當支點，手抓在最遠端——$l_2$ 拉到最大</td>
+    </tr>
+    <tr>
+      <td>🍾 開瓶器</td>
+      <td>省力槓桿：支點在瓶蓋上，你的手離支點很遠</td>
+    </tr>
+    <tr>
+      <td>🥢 筷子與鑷子</td>
+      <td>費力槓桿：手指動一小段、尖端跑一大段——換來的是<strong>精細</strong></td>
+    </tr>
+    <tr>
+      <td>🎪 翹翹板</td>
+      <td>等臂槓桿——但大人坐得比小孩靠近支點，兩邊就玩得起來了</td>
+    </tr>
+    <tr>
+      <td>⚓ 桿秤</td>
+      <td>秤砣滑得愈遠，能秤的東西愈重——而且刻度是等距的</td>
+    </tr>
+  </tbody>
+</table>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/lab-scene.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/machine-kit.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/machine-scene.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/lever.js"></script>
+
+</body>
+</html>

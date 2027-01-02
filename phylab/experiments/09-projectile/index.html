@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚾ 拋體運動（平拋與斜拋） - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/mechanics/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">力學與運動</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">⚾ 拋體運動（平拋與斜拋）</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="⚾ 拋體運動（平拋與斜拋）：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>這座日間戶外測距場把<strong>平拋（水平拋射）</strong>與<strong>斜拋</strong>整合成同一個互動實驗。左側可切換兩種模式，並調整初速度 $v_0$、發射角度 $\theta$、初始高度 $h_0$ 與閃光間隔 $\Delta t$。</p>
+
+<p>畫面上配有自動縮放的公尺格線、地面 $x$ 尺與左側 $y$ 尺，以及可保留最多 3 條的歷史虛線軌跡，方便直接比較不同角度或初速的落點。</p>
+
+<p>開啟圖層晶片即可同步看到橙色<strong>等時距閃光點</strong>、紅／綠／紫三組速度向量（$v$、$v_x$、$v_y$）與發射點左側的灰色<strong>對照球</strong>；也能直接拖曳底部時間軸 $t$，停在最高點或任意瞬間慢慢讀值。</p>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="運動的獨立性與分解">運動的獨立性與分解</h3>
+
+<p>忽略空氣阻力時，拋體運動可拆成兩個互不干擾的一維運動：</p>
+
+<ul>
+  <li><strong>水平方向</strong>：不受力，做<strong>等速直線運動</strong>（$v_x$ 恆定）。</li>
+  <li><strong>豎直方向</strong>：只受重力，做<strong>等加速度運動</strong>（加速度為 $-g$，取 $g = 9.8\ \text{m/s}^2$）。</li>
+</ul>
+
+<p>因此發射點左側那顆灰色對照球只要具有相同的豎直初速 $v_{0y}$，就和拋體<strong>永遠同高、同時落地</strong>。</p>
+
+<h3 id="一般斜拋公式">一般斜拋公式</h3>
+
+<p>設初速度為 $v_0$、發射角度為 $\theta$、初始高度為 $h_0$：</p>
+
+\[v_{0x} = v_0 \cos\theta, \qquad v_{0y} = v_0 \sin\theta\]
+
+\[x(t) = v_0 \cos\theta \cdot t, \qquad y(t) = h_0 + v_0 \sin\theta \cdot t - \frac{1}{2}gt^2\]
+
+\[v_x(t) = v_0 \cos\theta, \qquad v_y(t) = v_0 \sin\theta - gt, \qquad v(t) = \sqrt{v_x^2 + v_y^2}\]
+
+<p>到達最高點時 $v_y = 0$：</p>
+
+\[t_{\text{peak}} = \frac{v_0\sin\theta}{g}, \qquad y_{\text{max}} = h_0 + \frac{(v_0\sin\theta)^2}{2g}\]
+
+<p>當 $h_0 = 0$ 且不計阻力時，射程 $R = \frac{v_0^2\sin 2\theta}{g}$：$\theta = 45^\circ$ 時射程最大，互補角（如 $30^\circ$ 與 $60^\circ$）射程相同。</p>
+
+<h3 id="水平拋射特例theta--0circ">水平拋射特例（$\theta = 0^\circ$）</h3>
+
+\[x = v_0 t, \qquad y = h_0 - \frac{1}{2}gt^2\]
+
+\[T = \sqrt{\frac{2h_0}{g}}, \qquad R = v_0 T\]
+
+<p>$T$ 的式子裡沒有 $v_0$，推得再快也只是在同樣的下落時間裡飛得更遠。</p>
+
+<h3 id="等時距閃光點的規律">等時距閃光點的規律</h3>
+
+<p>每隔 $\Delta t$ 留下一顆閃光點（$t_k = k\,\Delta t$）：</p>
+
+<ul>
+  <li><strong>水平位移</strong>：每一段都固定是 $v_0\cos\theta\,\Delta t$。</li>
+  <li><strong>豎直位移差</strong>：相鄰兩段位移的差值固定為：</li>
+</ul>
+
+\[\Delta y_{k+1} - \Delta y_k = -g\,\Delta t^2\]
+
+<p>當 $v_{0y} = 0$（平拋或過了最高點之後），連續等時距的下落高度比恰好是 $1 : 3 : 5 : 7 \cdots$。</p>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/projectile-kit.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/projectile.js"></script>
+
+</body>
+</html>

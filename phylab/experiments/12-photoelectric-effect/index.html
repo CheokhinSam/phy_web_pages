@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔬 光電效應 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/modern-physics/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">近代物理</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">🔬 光電效應</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="🔬 光電效應：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>左側是真空石英光電管與外接雙向電源、微安培計；下方光譜尺直接對比入射頻率 $f$ 與金屬截止頻率 $f_0$。右側可切換 $I\text{–}V$ 伏安特性曲線與 $K_{\max}\text{–}f$ 關係圖，並用能量條比較 $hf$ 與 $\phi + K_{\max}$。</p>
+
+<p>操作左側「金屬靶材」、「入射光頻率」、「光強度」與「陽極電壓」會即時更新曲線與數據。按「開始」播放光子入射與電子加速／折返動畫，再按一次暫停；按「重設」恢復預設條件。</p>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="愛因斯坦光電方程">愛因斯坦光電方程</h3>
+
+<p>光由一份份光子組成，每個光子的能量只與頻率 $f$ 有關：</p>
+
+\[E = hf = \frac{hc}{\lambda}\]
+
+<p>當光子擊中金屬表面時，電子吸收整個光子的能量。要掙脫金屬束縛，至少需消耗等於<strong>功函數</strong> $\phi$ 的能量，多出來的部分轉成逸出電子的最大初動能：</p>
+
+\[K_{\max} = hf - \phi\]
+
+<h3 id="截止頻率與遏止電壓">截止頻率與遏止電壓</h3>
+
+<p>當光子能量小於功函數（$f &lt; f_0$）時，無論光強度多大都不會有光電子逸出。臨界頻率稱為<strong>截止頻率</strong>：</p>
+
+\[f_0 = \frac{\phi}{h}\]
+
+<p>在陽極加上逆向電壓（$V &lt; 0$）會讓光電子減速；當光電流剛好降為零時，逆向電壓的大小稱為<strong>遏止電壓</strong>（停止電壓）$V_s$：</p>
+
+\[eV_s = K_{\max} = hf - \phi\]
+
+<h3 id="光強度效應與-k_maxtextf-直線">光強度效應與 $K_{\max}\text{–}f$ 直線</h3>
+
+<ul>
+  <li><strong>光強度</strong>決定單位時間內入射的光子數，因此決定正向飽和電流 $I_{\text{sat}}$，但<strong>不會改變</strong> $K_{\max}$ 或遏止電壓 $V_s$。</li>
+  <li><strong>$K_{\max}\text{–}f$ 圖</strong>對不同金屬是一組平行直線：共同斜率為普朗克常數 $h$，橫軸截距是各金屬的截止頻率 $f_0$，延伸至縱軸的截距為 $-\phi$。</li>
+</ul>
+
+<h3 id="約定">約定</h3>
+
+<ul>
+  <li>取 $h = 4.1357 \times 10^{-15}\ \text{eV·s}$、$c = 2.9979 \times 10^8\ \text{m/s}$。</li>
+  <li>電壓約定 $V = V_A - V_K$：正值加速光電子，負值減速光電子。</li>
+  <li>光強度採相對刻度 $1\text{–}10$，對應飽和電流 $I_{\text{sat}} = 10 \times I_{\text{光}}\ \mu\text{A}$。</li>
+  <li>頻率範圍 $300\text{–}1600\ \text{THz}$，涵蓋紅外線、可見光（約 $400\text{–}750\ \text{THz}$）與紫外線，五種金屬（Cs、Na、K、Zn、Pt）都能觀察到截止與逸出現象。</li>
+</ul>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/lab-scene.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/photoelectric-kit.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/photoelectric-effect.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermal Physics / 熱學</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/phylab/assets/css/phylab-hub.css">
+</head><body id="top" class="sw-body" style="--accent: #C2410C; --card-bg: #D14612; --card-fg: #FFFFFF;">
+    <nav class="sw-nav" aria-label="頂部導覽">
+        <div class="sw-nav-inner">
+            <a href="/phylab/" class="sw-back">← PHYSICS LAB</a>
+            <div class="sw-stat" id="swShownCount">5 / 5 LABS</div>
+        </div>
+    </nav>
+
+    <nav class="sw-switcher" aria-label="切換物理主題">
+        <div class="sw-switcher-inner">
+            <a href="/phylab/mechanics/" class="sw-sw-link" style="--dot-color: #C83226;"><span class="sw-sw-dot" aria-hidden="true"></span>力學與運動</a>
+            <a href="/phylab/waves/" class="sw-sw-link" style="--dot-color: #0B7F7A;"><span class="sw-sw-dot" aria-hidden="true"></span>振動與波動</a>
+            <a href="/phylab/optics/" class="sw-sw-link" style="--dot-color: #5B35C9;"><span class="sw-sw-dot" aria-hidden="true"></span>光學</a>
+            <a href="/phylab/thermal/" class="sw-sw-link is-current" aria-current="page" style="--dot-color: #D14612;"><span class="sw-sw-dot" aria-hidden="true"></span>熱學</a>
+            <a href="/phylab/electricity/" class="sw-sw-link" style="--dot-color: #EAB308;"><span class="sw-sw-dot" aria-hidden="true"></span>電場與電路</a>
+            <a href="/phylab/magnetism/" class="sw-sw-link" style="--dot-color: #1A56B8;"><span class="sw-sw-dot" aria-hidden="true"></span>磁場與電磁感應</a>
+            <a href="/phylab/modern-physics/" class="sw-sw-link" style="--dot-color: #B81D63;"><span class="sw-sw-dot" aria-hidden="true"></span>近代物理</a>
+            <a href="/phylab/astrophysics/" class="sw-sw-link" style="--dot-color: #1E2559;"><span class="sw-sw-dot" aria-hidden="true"></span>引力與天體</a>
+        </div>
+    </nav>
+
+    <main class="sw-main">
+        <header class="sw-theme-banner ">
+            <svg class="sw-banner-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <polyline points="76,10 76,76 268,76" stroke-width="1.1"/>
+    <path d="M 84 6 C 92 48, 128 66, 276 72" stroke-width="1.4"/>
+    <path d="M 98 6 C 108 42, 148 58, 276 64" stroke-width="1.2"/>
+    <path d="M 118 6 C 132 34, 174 49, 276 55" stroke-width="1.0"/>
+    <path d="M 146 6 C 166 26, 206 39, 276 44" stroke-width="0.85"/>
+</svg>
+            <div class="sw-banner-left">
+                <p class="sw-banner-kicker">04 · THERMAL PHYSICS</p>
+                <h1 class="sw-banner-title">熱學</h1>
+            </div>
+            
+            <div class="sw-banner-formula" aria-hidden="true">PV = nRT</div>
+            
+        </header>
+
+        <div class="sw-filterbar" id="swFilterbar">
+            <div id="swTabs" class="sw-tabs" role="tablist" aria-label="依子主題篩選"></div>
+            <input type="search" id="swFilterInput" class="sw-filter-input" placeholder="篩選標題、關鍵字…" autocomplete="off" aria-label="篩選實驗">
+        </div>
+
+        <section class="sw-index" id="swIndex" aria-label="實驗清單">
+            
+            <a href="/phylab/experiments/08-conduction/" class="sw-row"
+               data-tags="熱的傳播,分子運動"
+               data-keywords="熱傳導 傅立葉定律 熱導率 溫度梯度 穩態 熱阻 熱擴散率 銅 木材 隔熱">
+                <span class="sw-num">01</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🔥 熱傳導</span>
+                    
+                </span>
+                <span class="sw-row-desc">握住金屬棒的一端去烤，另一端多久會燙手？用溫度分布、分子抖動與熱流功率，看見熱傳導的三個面向。</span>
+                <span class="sw-row-tags">熱的傳播 · 分子運動</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/09-convection/" class="sw-row"
+               data-tags="熱的傳播"
+               data-keywords="熱對流 對流 對流胞 浮力 瑞利數 雷利數 臨界溫差 熱傳導 流體 密度">
+                <span class="sw-num">02</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🌊 熱對流</span>
+                    
+                </span>
+                <span class="sw-row-desc">從下面加熱一層水，什麼時候會滾起來？用溫度場與流線粒子，找出熱對流的門檻，以及它為什麼對「層厚」這麼敏感。</span>
+                <span class="sw-row-tags">熱的傳播</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/13-thermal-radiation/" class="sw-row"
+               data-tags="熱的傳播"
+               data-keywords="熱輻射 輻射 史蒂芬波茲曼 發射率 輻射率 黑體 保溫瓶 散熱 降溫 紅外線">
+                <span class="sw-num">03</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">☀️ 熱輻射</span>
+                    
+                </span>
+                <span class="sw-row-desc">四個一樣的罐子只差表面處理——黑的、白的、灰的、亮晶晶的。它們誰先涼？答案會推翻你對「白色會反光」的直覺。</span>
+                <span class="sw-row-tags">熱的傳播</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/14-heat-capacity/" class="sw-row"
+               data-tags="熱量與狀態變化"
+               data-keywords="比熱容量 比熱 潛熱 熔化熱 汽化熱 加熱曲線 相變 狀態變化 熱量 冰 水蒸氣">
+                <span class="sw-num">04</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🧊 比熱容量與潛熱</span>
+                    
+                </span>
+                <span class="sw-row-desc">一直加熱，溫度就會一直上升嗎？把冰塊一路加熱到水蒸氣，你會看到曲線上有兩段完全平坦的地方——而其中一段吃掉了七成的能量。</span>
+                <span class="sw-row-tags">熱量與狀態變化</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/15-gas-laws/" class="sw-row"
+               data-tags="分子運動,熱量與狀態變化"
+               data-keywords="氣體定律 理想氣體 波以耳定律 查理定律 壓力定律 絕對零度 分子運動 方均根速率 pV=nRT 等溫 等壓 等容 氣體常數">
+                <span class="sw-num">05</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🧪 氣體定律</span>
+                    
+                </span>
+                <span class="sw-row-desc">活塞汽缸裡關著一團氣體，壓力、體積、溫度三個量在互相牽制。固定其中一個，另外兩個就綁在一起——而不管你怎麼拉，右邊那個 pV/(nT) 永遠是同一個數。</span>
+                <span class="sw-row-tags">分子運動 · 熱量與狀態變化</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+
+            
+        </section>
+
+        <div id="swEmpty" class="sw-empty">
+            <div id="swEmptyMsg">找不到符合的實驗。</div>
+            <button type="button" class="sw-clear-btn" id="swClearAll">清除篩選</button>
+        </div>
+    </main>
+
+    <footer class="sw-footer">
+        <a href="/phylab/">← PHYSICS LAB</a>
+        <a href="#top" class="sw-top-link">↑ 回到頂部</a>
+    </footer>
+
+    <script>
+        (function () {
+            const input = document.getElementById('swFilterInput');
+            const tabsEl = document.getElementById('swTabs');
+            const emptyBox = document.getElementById('swEmpty');
+            const emptyMsg = document.getElementById('swEmptyMsg');
+            const clearAll = document.getElementById('swClearAll');
+            const countEl = document.getElementById('swShownCount');
+            const rows = Array.from(document.querySelectorAll('.sw-row'));
+            const total = rows.length;
+            let activeTag = null;
+
+            function stripEmoji(s) {
+                return String(s || '').replace(/^\s*[^\p{L}\p{N}\u3400-\u9fff]+\s*/u, '');
+            }
+            function tagsOf(row) {
+                return (row.dataset.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+            }
+
+            rows.forEach(row => {
+                const t = row.querySelector('.sw-row-title');
+                const d = row.querySelector('.sw-row-desc');
+                if (t) t.textContent = stripEmoji(t.textContent);
+                row.dataset.searchText = [
+                    t ? t.textContent : '',
+                    d ? d.textContent : '',
+                    row.dataset.keywords || '',
+                    row.dataset.tags || ''
+                ].join(' ').toLowerCase();
+            });
+
+            const tagCounts = new Map();
+            rows.forEach(r => tagsOf(r).forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
+
+            function renderTabs() {
+                if (tagCounts.size < 2) {
+                    tabsEl.style.display = 'none';
+                    return;
+                }
+                const allBtn = `<button type="button" class="sw-tab" role="tab" data-tag="">全部<span class="sw-tab-n">${total}</span></button>`;
+                const rest = Array.from(tagCounts.entries())
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([tag, n]) => `<button type="button" class="sw-tab" role="tab" data-tag="${tag}">${tag}<span class="sw-tab-n">${n}</span></button>`)
+                    .join('');
+                tabsEl.innerHTML = allBtn + rest;
+                tabsEl.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.sw-tab');
+                    if (!btn) return;
+                    const t = btn.dataset.tag;
+                    activeTag = (!t || activeTag === t) ? null : t;
+                    apply();
+                });
+            }
+
+            function apply() {
+                const q = input ? input.value.trim().toLowerCase() : '';
+                const terms = q ? q.split(/\s+/) : [];
+                let shown = 0;
+
+                tabsEl.querySelectorAll('.sw-tab').forEach(btn => {
+                    const t = btn.dataset.tag;
+                    const on = (!activeTag && !t) || (activeTag && t === activeTag);
+                    btn.classList.toggle('is-active', on);
+                    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+
+                rows.forEach(row => {
+                    const okTag = !activeTag || tagsOf(row).includes(activeTag);
+                    const okTxt = terms.every(tm => row.dataset.searchText.includes(tm));
+                    const show = okTag && okTxt;
+                    row.style.display = show ? '' : 'none';
+                    if (show) shown++;
+                });
+
+                countEl.textContent = `${shown} / ${total} LABS`;
+                emptyBox.style.display = shown ? 'none' : 'block';
+                if (!shown) {
+                    emptyMsg.textContent = activeTag && q
+                        ? `找不到同時符合「${activeTag}」與「${q}」的實驗。`
+                        : activeTag
+                            ? `找不到標籤「${activeTag}」的實驗。`
+                            : `找不到符合「${q}」的實驗。`;
+                }
+
+                const url = new URL(window.location.href);
+                if (activeTag) url.searchParams.set('tag', activeTag);
+                else url.searchParams.delete('tag');
+                history.replaceState(null, '', url);
+            }
+
+            clearAll.addEventListener('click', () => {
+                if (input) input.value = '';
+                activeTag = null;
+                apply();
+                if (input) input.focus();
+            });
+            renderTabs();
+            const initTag = new URLSearchParams(window.location.search).get('tag');
+            if (initTag && tagCounts.has(initTag)) activeTag = initTag;
+            if (input) input.addEventListener('input', apply);
+            apply();
+        })();
+    </script>
+</body>
+</html>

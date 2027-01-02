@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌈 薄膜干涉 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/optics/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">光學</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">🌈 薄膜干涉</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="🌈 薄膜干涉：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>左側「模式」有三種畫面，都用同一層薄膜（空氣—薄膜—空氣）的模型：</p>
+
+<ul>
+  <li><strong>肥皂膜（單色光）</strong>：上方一束光斜射到薄膜，畫出上、下表面反射的兩束光；左上是反射光強度條，右側列出介質與半波損失。</li>
+  <li><strong>白光下的薄膜顏色</strong>：白光打進薄膜，右邊圓形是合成後的反射光顏色，下方光譜圖把每個波長的反射強度畫成彩色柱子。</li>
+  <li><strong>楔形薄膜（等厚干涉）</strong>：上方是楔形薄膜的剖面，下方是俯視看到的明暗條紋，標出相鄰暗紋的間距。</li>
+</ul>
+
+<p>拖曳滑桿，光線、光譜、條紋與右側數據立即更新。按「開始」會自動慢掃膜厚（楔形模式掃楔角），再按一次暫停；按「重設」恢復預設值。</p>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="兩束反射光為什麼會干涉">兩束反射光為什麼會干涉</h3>
+
+<p>光射到薄膜上表面時，一部分反射回空氣，另一部分折射進薄膜；折射進去的光在下表面再反射一次，回到上表面後又折射回空氣。這兩束光來自同一束入射光，彼此相干，疊加時會隨光程差而增強或抵消。</p>
+
+<p>設薄膜折射率為 $n$、厚度為 $d$、入射角為 $\theta_1$、折射角為 $\theta_r$。由斯涅爾定律</p>
+
+\[\sin\theta_1=n\sin\theta_r\]
+
+<p>幾何光程差是</p>
+
+\[\Delta=2nd\cos\theta_r\]
+
+<p>注意 $\cos\theta_r$ 讓光程差隨入射角變小；垂直入射 $\theta_1=0$ 時 $\theta_r=0$，回到最簡單的 $2nd$。</p>
+
+<h3 id="半波損失">半波損失</h3>
+
+<p>光從空氣（光疏）射到薄膜（光密）的上表面反射時，反射光相位反轉了 $\pi$，等於多走半個波長 $\lambda/2$，這叫<strong>半波損失</strong>。下表面是從薄膜（光密）射向空氣（光疏），反射沒有相位反轉。</p>
+
+<p>所以兩束反射光的等效相位差由「幾何光程差 $\Delta$」加上「上表面的額外 $\lambda/2$」決定：</p>
+
+\[\begin{aligned}
+\Delta+\frac{\lambda}{2}&amp;=(m+1)\lambda\\
+&amp;\Rightarrow\ \Delta=\left(m+\tfrac12\right)\lambda\quad (\text{亮})\\
+\Delta+\frac{\lambda}{2}&amp;=\left(m+\tfrac12\right)\lambda\\
+&amp;\Rightarrow\ \Delta=m\lambda\quad (\text{暗})
+\end{aligned}\]
+
+<p>這個模型的強度取兩束反射光振幅相同，反射光強度為</p>
+
+\[I(\lambda)=\sin^2\!\left(\frac{\pi\Delta}{\lambda}\right)\]
+
+<p>$I$ 接近 1 是亮紋，接近 0 是暗紋。右側卡片同時顯示 $\Delta$、$q=\Delta/\lambda$、相位差與強度。</p>
+
+<h3 id="白光下的薄膜顏色">白光下的薄膜顏色</h3>
+
+<p>白光包含所有可見波長。同一個膜厚 $d$ 對不同波長 $\lambda$ 的光程差倍數 $q=2nd\cos\theta_r/\lambda$ 不同，有些波長剛好滿足亮紋、有些剛好滿足暗紋；反射光譜被「挑」過之後，疊加起來就是看到的顏色。</p>
+
+<p>太陽下的肥皂膜、水面油膜會出現彩色條紋，就是膜厚在各處不同造成的。拖動膜厚 $d$，光譜中亮柱的位置會整段移動，圓形色塊也跟著變色；某個膜厚讓所有波長的反射都變弱時，薄膜看起來近乎全暗。</p>
+
+<h3 id="楔形薄膜的等厚干涉">楔形薄膜的等厚干涉</h3>
+
+<p>把兩片玻璃板一端相接、另一端墊起一點點，中間就夾出一個楔形薄膜。楔角為 $\alpha$ 時，離頂點距離 $x$ 處的膜厚是</p>
+
+\[d=x\tan\alpha\]
+
+<p>同一條等厚線上膜厚相同，干涉狀態也相同，所以看到的條紋是平行於相接邊的直線，叫<strong>等厚干涉條紋</strong>。上表面仍有半波損失，所以暗紋條件是 $2nd=m\lambda$；頂點 $d=0$ 對應 $m=0$，是一條暗紋。相鄰兩條暗紋的間距用 $d$ 的差 $\lambda/(2n)$ 換算：</p>
+
+\[\Delta x=\frac{\lambda}{2n\tan\alpha}\]
+
+<p>楔角越小、波長越長、折射率越小，條紋就越疏。畫面上方剖面圖的楔形厚度刻意放大，真實的楔角不到 $0.2^\circ$；下方俯視窗寬度固定為 5 mm。</p>
+
+<h3 id="預設數字">預設數字</h3>
+
+<p>單色膜預設 $n=1.33$、$d=320\ \text{nm}$、$\lambda=550\ \text{nm}$、$\theta_1=20^\circ$：</p>
+
+\[\begin{aligned}
+\sin\theta_r&amp;=\frac{\sin20^\circ}{1.33}\approx0.257 \\
+\theta_r&amp;\approx14.9^\circ \\
+\Delta&amp;=2(1.33)(320)\cos14.9^\circ\approx822.6\ \text{nm}\\
+q&amp;=\frac{\Delta}{\lambda}\approx1.496\approx m+\tfrac12
+\end{aligned}\]
+
+<p>接近亮紋，反射光強度約 99.98%。折射率滑桿上限 1.60 是常見玻璃、增透膜的範圍；膜厚上限 1200 nm 足以掃過好幾個亮暗循環。</p>
+
+<h3 id="約定">約定</h3>
+
+<ul>
+  <li>介質排列固定為空氣—薄膜—空氣，兩束反射光振幅視為相同。</li>
+  <li>白光光譜在 380–750 nm 間每 5 nm 取樣，合成顏色以等強度白光的反射做白平衡。</li>
+  <li>楔形薄膜的俯視窗寬 5 mm、從頂點 $d=0$ 開始；條紋太密時畫面只顯示間距文字，條紋仍照實計算。</li>
+  <li>畫面只考慮單次來回的兩束反射光，忽略多次內部反射與薄膜吸收。</li>
+</ul>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/lab-scene.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/optics-scene.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/thin-film-kit.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/thin-film.js"></script>
+
+</body>
+</html>

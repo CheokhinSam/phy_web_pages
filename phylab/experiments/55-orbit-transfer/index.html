@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛰️ 衛星變軌與宇宙航行 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/astrophysics/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">引力與天體</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">🛰️ 衛星變軌與宇宙航行</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="🛰️ 衛星變軌與宇宙航行：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>畫面上是一顆地球和繞著它的衛星，左側可以切換兩種模式：</p>
+
+<ul>
+  <li><strong>A 圓軌道與宇宙速度</strong>：拖曳畫布轉動視角，拉「軌道半徑 r」，藍色圓軌道、黃色速度箭頭和半徑線會一起更新；「情境」可切到近地軌道或同步軌道。</li>
+  <li><strong>B 霍曼轉移</strong>：調整低軌高度 h₁ 與目標高度 h₂，藍色低軌圓、紫色轉移橢圓、黃色目標圓（虛線）與橘色 Δv 箭頭會一起更新。</li>
+  <li>按「開始」會從目前的滑桿值出發，自動掃描一個關鍵滑桿並播放衛星運動，按鈕會變成「暫停」，再按一下從暫停處繼續；按「重設」回到這一模式的預設值與預設視角，按鈕回到「開始」。雙擊畫布也能回復預設視角。</li>
+  <li>右側六張卡片是這個狀態的物理量；衛星在轉移軌道上的運動是加速示意（不是真實時間），數字請看卡片。</li>
+</ul>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="符號與常數">符號與常數</h3>
+
+<p>這裡使用真實的地球引力參數，不使用 $g=10\ \text{N/kg}$ 的課堂簡化值：</p>
+
+\[GM = 3.986004418\times10^{14}\ \text{m}^3/\text{s}^2\]
+
+\[R_E = 6.371\times10^6\ \text{m} \qquad T_{\text{sid}} = 86164\ \text{s}\]
+
+<p>$R_E$ 是地球平均半徑，$T_{\text{sid}}$ 是恆星日（同步衛星真正的週期，約 23 時 56 分 4 秒）。畫面把地球半徑固定成 1 個世界單位，所有軌道半徑都依真實比例 $r/R_E$ 畫，不做非線性壓縮。</p>
+
+<h3 id="a圓軌道與宇宙速度">A｜圓軌道與宇宙速度</h3>
+
+<p>質量 $M$ 的地球對距離地心 $r$ 的衛星提供萬有引力，當它做圓軌道運動時，引力就是向心力：</p>
+
+\[\frac{GMm}{r^2}=\frac{mv^2}{r}\]
+
+<p>整理得到線速度、週期、該高度的重力加速度與脫離速率：</p>
+
+\[v=\sqrt{\frac{GM}{r}} \qquad T=2\pi\sqrt{\frac{r^3}{GM}}\]
+
+\[g_r=\frac{GM}{r^2} \qquad v_{\text{esc}}=\sqrt{\frac{2GM}{r}}\]
+
+<ul>
+  <li>軌道半徑 $r=(1+h/R_E)R_E$ 是<strong>從地心量起</strong>；滑桿上的 $r$ 以 $R_E$ 為單位，滑桿旁顯示的是離地高度 $h=r-R_E$。</li>
+  <li>$r$ 愈大，$v$ 愈小、$T$ 愈大；把 $T^2$ 除以 $r^3$ 會得到同一個常數 $4\pi^2/(GM)$，這就是克卜勒第三定律。</li>
+  <li>$v$ 的方向沿軌道切線，圖中固定為逆時針（向東）；速度箭頭和半徑線永遠垂直。</li>
+  <li>速度箭頭起點在衛星圖示外緣；若照比例算出的箭頭太短（例如同步軌道或遠地點），會畫到最短示意長度並在標籤標「×倍率」（例如 v×2.6 表示畫面長度是比例長度的 2.6 倍）。同一幀內所有速度箭頭仍共用同一個線性比例尺。</li>
+  <li>半徑線是地心到衛星的連線（虛線）；低軌時它大部分投影在地球圓盤上，會畫在地球背景之上，所以仍看得到完整的 r。</li>
+  <li>卡片上的 $g_r$ 是<strong>這個高度</strong>的重力加速度，不是地面上的 $9.8\ \text{m/s}^2$；$v_{\text{esc}}$ 是<strong>這個高度</strong>的脫離速率，所以低軌時接近 $11.2\ \text{km/s}$，高空時會變小。</li>
+</ul>
+
+<p><strong>三個宇宙速度</strong>（從地球表面出發）：</p>
+
+<ul>
+  <li>第一宇宙速度 $v_1=\sqrt{GM/R_E}\approx 7.91\ \text{km/s}$：貼著地表做圓軌道所需的速度。</li>
+  <li>第二宇宙速度 $v_2=\sqrt{2GM/R_E}=\sqrt{2}\,v_1\approx 11.2\ \text{km/s}$：從地表出發剛好可以脫離地球引力（變成拋物線／逃逸）的速度；也就是 $r=R_E$ 時的 $v_{\text{esc}}$。</li>
+  <li>第三宇宙速度 $v_3\approx 16.7\ \text{km/s}$：從地球出發脫離太陽系所需的速度；它和地球公轉有關，畫面只把它當成參考常數放在圖例裡，不用它算軌道。</li>
+</ul>
+
+<h3 id="同步衛星模式-a-的同步軌道情境">同步衛星（模式 A 的「同步軌道」情境）</h3>
+
+<p>同步衛星要在地面上看起來固定不動，必須同時滿足三個特徵：</p>
+
+<ol>
+  <li><strong>週期約 24 小時</strong>——和地球自轉的恆星日相同；</li>
+  <li><strong>軌道在赤道平面上</strong>——地心引力與需要的向心力都在赤道面內，不在赤道面的話衛星會南北漂移；</li>
+  <li><strong>高度約 $3.6\times10^4\ \text{km}$</strong>——由週期反推的距離，比低軌高很多。</li>
+</ol>
+
+<p>由 $T=2\pi\sqrt{r^3/(GM)}$ 反推同步軌道半徑：</p>
+
+\[r_{\text{geo}}=\sqrt[3]{\frac{GMT_{\text{sid}}^2}{4\pi^2}}\]
+
+<p>代入 $T_{\text{sid}}=86164\ \text{s}$ 得到 $r_{\text{geo}}\approx 42164\ \text{km}$，也就是 $r_{\text{geo}}/R_E\approx 6.618$；速度 $v_{\text{geo}}=\sqrt{GM/r_{\text{geo}}}\approx 3.07\ \text{km/s}$。</p>
+
+<p>用平均半徑 $R_E=6371\ \text{km}$ 計算，同步高度是 $h_{\text{geo}}\approx 35793\ \text{km}$。常看到的「約 35786 km」是用赤道半徑 6378 km 算出來的，兩者差約 7 km，是 $R_E$ 取值的差異。</p>
+
+<p>滑桿的格點是 0.01 $R_E$，所以「同步軌道」情境停在 $6.62R_E$：換算成 $r\approx 42176\ \text{km}$、$h\approx 35805\ \text{km}$、$T\approx 23.94\ \text{h}$。圖例寫「約 $3.6\times10^4\ \text{km}$、約 24.0 h」，卡片下方另外標出由 $T_{\text{sid}}$ 算出的精確值 $h=35793\ \text{km}$、$T=86164\ \text{s}$，兩者對照著看就不會把近似格點和精確同步值搞混。</p>
+
+<h3 id="b霍曼轉移兩次點火">B｜霍曼轉移（兩次點火）</h3>
+
+<p>要把衛星從半徑 $r_1$ 的低軌圓搬到半徑 $r_2$ 的目標圓，最省燃料的兩次點火方式是霍曼轉移：</p>
+
+<ol>
+  <li>在低軌的某一點（將成為轉移橢圓的<strong>近地點</strong>）沿前進方向加速 $\Delta v_1$，進入一個橢圓，遠地點剛好碰到目標半徑 $r_2$；</li>
+  <li>滑到遠地點時再沿前進方向加速 $\Delta v_2$，把軌道圓化成半徑 $r_2$ 的目標圓。</li>
+</ol>
+
+\[a_t=\frac{r_1+r_2}{2}\]
+
+<p>轉移橢圓的半長軸是 $a_t$，焦點在地心。由活力公式 $v^2=GM(2/r-1/a)$ 算近地點與遠地點速率：</p>
+
+\[v_p=\sqrt{GM\left(\frac{2}{r_1}-\frac{1}{a_t}\right)}\]
+
+\[v_a=\sqrt{GM\left(\frac{2}{r_2}-\frac{1}{a_t}\right)}\]
+
+<p>低軌圓速率 $v_{c1}=\sqrt{GM/r_1}$、目標圓速率 $v_{c2}=\sqrt{GM/r_2}$，所以兩次加速是</p>
+
+\[\Delta v_1=v_p-v_{c1} \qquad \Delta v_2=v_{c2}-v_a\]
+
+<p>轉移時間是橢圓週期的一半：</p>
+
+\[t_{\text{transfer}}=\pi\sqrt{\frac{a_t^3}{GM}}\]
+
+<ul>
+  <li>兩次點火都在<strong>沿速度方向加速</strong>（圖中的橘色 $\Delta v$ 箭頭與當時的速度方向相同）；第一次把遠地點抬高，第二次把遠地點圓化。</li>
+  <li>$h_2&gt;h_1$ 時 $v_p&gt;v_{c1}$、$v_{c2}&gt;v_a$，所以兩個 $\Delta v$ 都是正的。$r_1$、$r_2$ 都在分母或半長軸裡，衛星質量 $m$ 不會出現在結果中。</li>
+  <li>滑桿範圍 $h_1=200$–$2000\ \text{km}$、$h_2=3000$–$36000\ \text{km}$，所以 $h_2$ 一定大於 $h_1$；若把兩個高度設成相同，$\Delta v_1=\Delta v_2=0$，橢圓退化成正圓，這是合法的邊界情形。</li>
+  <li>畫面把衛星沿「低軌圓 → 轉移橢圓 → 目標圓」的運動加速播放，<strong>卡片上的速度和時間才是物理值</strong>，動畫沒有照真實時間比例。</li>
+</ul>
+
+<p>這個模型是理想化的二體問題：把地球當成均勻球體、忽略空氣阻力與其他天體、兩次點火視為瞬間完成，並假設低軌與目標軌在同一個平面。真實任務還要考慮發射場緯度、地球自轉與軌道修正。</p>
+
+<h3 id="從畫面看出端倪">從畫面看出端倪</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>模式</th>
+      <th>先觀察哪張卡片</th>
+      <th>再拉哪個滑桿</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A 圓軌道</td>
+      <td>$v$ 與 $T$</td>
+      <td>軌道半徑 r：r 變大，v 變小、T 變大</td>
+    </tr>
+    <tr>
+      <td>A 同步情境</td>
+      <td>高度與週期的精確值</td>
+      <td>切到「同步軌道」：對照三個特徵</td>
+    </tr>
+    <tr>
+      <td>B 霍曼轉移</td>
+      <td>$\Delta v_1$ 與 $\Delta v_2$</td>
+      <td>h₁、h₂：看兩次加速與轉移時間怎麼變</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="座標單位與符號約定">座標、單位與符號約定</h3>
+
+<ul>
+  <li>距離用公尺（m）計算，卡片換算成 km；速率用 m/s 計算，卡片換算成 km/s；時間用 s 計算，卡片換算成 h。</li>
+  <li>軌道半徑 $r$ 從地心量起；高度 $h=r-R_E$ 從地表量起。模式 A 的滑桿 $r$ 以 $R_E$ 為單位。</li>
+  <li>拖曳畫布旋轉視角、滾輪縮放；切換模式或按「重設」會回到該模式的預設視角與預設參數。</li>
+</ul>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/orbit-kit.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/orbit-transfer.js"></script>
+
+</body>
+</html>

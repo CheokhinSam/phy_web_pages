@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎡 圓周運動與向心力 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/mechanics/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">力學與運動</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">🎡 圓周運動與向心力</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="🎡 圓周運動與向心力：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>畫面有四個模式：圓錐擺與豎直圓周是 3D 模型，<strong>拖曳畫布</strong>可轉動視角；火車轉彎（斜面軌道）與拱橋／凹橋是 2D 側視圖，直接看截面上的力。</p>
+
+<p>選模式後拉滑桿，箭頭、軌道與右側數據即時更新；左側列出核心公式。</p>
+
+<p>按「開始」會自動掃描一個關鍵滑桿，再按一次暫停；按「重設」回到預設參數與視角，按「開始」重新出發。</p>
+
+<p>顏色：藍色是張力／支持力，紅色是重力，綠色是合力，橘色是側向擠壓。</p>
+
+<h2 id="物理知識">物理知識</h2>
+
+<p>做圓周運動的物體速度方向時刻在變，必有一個<strong>指向圓心</strong>的合力，這就是向心力。它垂直於速度，只改變方向、不改變速率。</p>
+
+\[a_c = \frac{v^2}{r} = \omega^2 r \qquad v = \omega r \qquad T = \frac{2\pi}{\omega}\]
+
+<p>畫面取 $g = 10\ \text{N/kg}$；橋上車速滑桿範圍是 $0\text{–}35\ \text{m/s}$，足以跨過 $R=100\ \text{m}$ 的 $v_c\approx31.6\ \text{m/s}$。</p>
+
+<h3 id="圓錐擺">圓錐擺</h3>
+
+<p>繩張力 $T$ 沿繩指向懸點：豎直方向 $T\cos\theta = mg$，水平方向 $T\sin\theta = mv^2/r$。兩式相除得</p>
+
+\[\tan\theta = \frac{v^2}{gr} \qquad T\cos\theta = mg\]
+
+<p>其中 $r = L\sin\theta$，$a_c = g\tan\theta$，$F_c = mg\tan\theta$，$T = mg/\cos\theta$。週期 $T_{\text{per}} = 2\pi\sqrt{L\cos\theta/g}$ 只看 $L\cos\theta$，與質量無關。</p>
+
+<h3 id="火車轉彎">火車轉彎</h3>
+
+<p>軌道傾角 $\theta$ 時，重力與支持力的合力水平指向圓心，大小是 $mg\tan\theta$。不靠軌道側面擠壓的速率是</p>
+
+\[v_0 = \sqrt{gR\tan\theta}\]
+
+<ul>
+  <li>$v = v_0$：無側壓，$\Delta F = 0$。</li>
+  <li>$v &gt; v_0$：外軌向內擠，$\Delta F = mv^2/R - mg\tan\theta$。</li>
+  <li>$v &lt; v_0$：內軌向外擠，$\Delta F = mg\tan\theta - mv^2/R$。</li>
+</ul>
+
+<p>這裡忽略摩擦力，並把側向擠壓視為水平。速率滑桿 $0\text{–}50\ \text{m/s}$、步長 $0.1\ \text{m/s}$；卡片力以 kN 顯示，質量滑桿單位是 $10^4\ \text{kg}$。</p>
+
+<h3 id="拱橋與凹橋">拱橋與凹橋</h3>
+
+<p>凸橋最高點向心加速度向下：</p>
+
+\[N = mg - \frac{mv^2}{R} \qquad v_c = \sqrt{gR}\]
+
+<ul>
+  <li>$0 &lt; v &lt; v_c$：$N &lt; mg$，失重。</li>
+  <li>$v = v_c$：$N = 0$，臨界速率。</li>
+  <li>$v &gt; v_c$：橋面只能推不能拉，車飛離橋面，卡片顯示 $N = 0$。</li>
+</ul>
+
+<p>凹橋最低點向心加速度向上：</p>
+
+\[N = mg + \frac{mv^2}{R}\]
+
+<p>$v &gt; 0$ 時 $N &gt; mg$，超重；凹橋沒有「飛離橋面」，所以卡片上的臨界速率 $v_c$ 只對凸橋有意義（凹橋顯示「不適用」）。凸橋車速超過 $v_c$ 飛離後，$a_c$ 與向心力卡片會註明「車已飛離；此為留在橋面所需」。$v = 0$ 時凸橋與凹橋都是 $N = mg$，沒有失重或超重。</p>
+
+<h3 id="豎直圓周">豎直圓周</h3>
+
+<p>繩子只能拉，最高點要維持繃緊：</p>
+
+\[T_{top} = \frac{mv_t^2}{R} - mg\]
+
+<p>最高點繩剛好不鬆的臨界速率是 $v_c = \sqrt{gR}$；由最低點到最高點高度差 $2R$，能量守恆給出完成圓周的門檻</p>
+
+\[v_b = \sqrt{5gR}\]
+
+<p>由最低點速率可以分成三種情形：</p>
+
+<ul>
+  <li>$v_b \ge \sqrt{5gR}$：完成圓周，$v_t = \sqrt{v_b^2 - 4gR}$，最高點張力 $T_t = m(v_t^2/R - g)$。</li>
+  <li>$\sqrt{2gR} \le v_b &lt; \sqrt{5gR}$：繩在中途張力降到 0 而繩鬆弛，小球離軌做斜拋，到不了最高點；卡片把 $v_t$ 與 $T_t$ 顯示成「—」。</li>
+  <li>$v_b &lt; \sqrt{2gR}$：繩全程拉緊，小球在最低點兩側往復擺動，也到不了最高點；$v_t$ 與 $T_t$ 同樣顯示「—」。</li>
+</ul>
+
+<p>速率由能量守恆決定：$v^2 = v_b^2 - 2gR(1-\cos\phi)$，$\phi$ 由最低點量起，所以小球經過高處時變慢。</p>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/circular-motion-kit.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/stage3d-kit.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/circular-motion.js"></script>
+
+</body>
+</html>

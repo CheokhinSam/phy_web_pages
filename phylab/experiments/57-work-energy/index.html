@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ 動能定理與機械能守恆 - Physics Lab</title>
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell.css">
+    <link rel="stylesheet" href="/phylab/assets/css/lab-shell-themes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+</head>
+<body class="lab-shell-body ls-theme-a">
+<div class="ls-app">
+
+    <header class="ls-topbar"><a href="/phylab/mechanics/" class="ls-back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="ls-btn-text">力學與運動</span>
+            </a><div class="ls-title-wrap">
+            <h1 class="ls-title">⚡ 動能定理與機械能守恆</h1>
+        </div>
+        <div class="ls-topbar-actions">
+            <div class="ls-proj-controls" role="group" aria-label="投影播放控制">
+                <button type="button" class="ls-proj-btn is-primary" id="lsProjStart">
+                    <svg class="ls-ico-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ls-ico-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="ls-btn-text">開始</span>
+                </button>
+                <button type="button" class="ls-proj-btn" id="lsProjReset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span class="ls-btn-text">重設</span>
+                </button>
+            </div>
+            <button type="button" class="ls-toggle-dock-btn" id="lsToggleDock" aria-pressed="false" aria-label="切換投影全螢幕舞台">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <span class="ls-btn-text">投影模式</span>
+            </button>
+            <button type="button" class="ls-info-btn" id="lsInfoBtn" aria-controls="lsInfoDrawer" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="ls-btn-text">實驗說明</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="ls-main">
+
+        <aside class="ls-dock" aria-label="控制面板">
+            <section class="control-panel" id="controlPanel"></section>
+        </aside>
+
+        <div class="ls-workspace">
+            <aside class="ls-results" id="lsResults" aria-label="即時數據">
+                <div class="data-cards-grid" id="dataCardsGrid"></div>
+            </aside>
+
+            <section class="ls-stage" aria-label="實驗舞台">
+                <div class="canvas-wrapper">
+                    <canvas id="physicsCanvas" role="img" aria-label="⚡ 動能定理與機械能守恆：互動物理模擬"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <div class="ls-drawer-backdrop" id="lsInfoBackdrop"></div>
+    <aside class="ls-drawer" id="lsInfoDrawer" role="dialog" aria-modal="true" aria-labelledby="lsDrawerTitle" aria-hidden="true">
+        <div class="ls-drawer-head">
+            <span class="ls-drawer-title" id="lsDrawerTitle">實驗說明</span>
+            <button type="button" class="ls-drawer-close" id="lsInfoClose" aria-label="關閉面板">×</button>
+        </div>
+        <div class="ls-drawer-body" id="lsInfoPane">
+            <div id="tab-desc" class="tab-pane active">
+                <article class="lab-markdown-content"><h2 id="實驗介紹">實驗介紹</h2>
+
+<p>用左側「模式」切換三種能量轉換情境：</p>
+
+<ul>
+  <li><strong>雙斜面軌道</strong>：滑塊從陡坡滑下、過平底再爬緩坡，右上角即時顯示 $E_p$、$E_k$ 與摩擦生熱 $Q$ 的柱狀圖。</li>
+  <li><strong>斜拉力與動能定理</strong>：調整拉力 $F$ 與夾角 $\theta$（0°–180°），觀察正功、零功與負功如何改變滑塊動能。</li>
+  <li><strong>彈簧彈射上坡</strong>：壓縮彈簧把滑塊彈上光滑斜面，比較 $E_{p,\text{彈}}$、$E_k$、$E_{p,\text{重}}$ 與最大高度 $h_{\max}$。</li>
+</ul>
+
+<p>拖曳滑桿會即時更新畫面與右側數據。按「開始」啟動示範動畫，再按一次暫停；按「重設」恢復預設參數。</p>
+
+<h2 id="物理知識">物理知識</h2>
+
+<h3 id="機械能守恆與摩擦損耗雙斜面軌道">機械能守恆與摩擦損耗（雙斜面軌道）</h3>
+
+<p>滑塊在軌道上滑動時，重力勢能 $E_p = mgh$、動能 $E_k = \frac{1}{2}mv^2$ 與摩擦生熱 $Q$ 滿足能量守恆：</p>
+
+\[E_k + E_p + Q = mgh_0\]
+
+<p>無摩擦（$\mu = 0$）時 $Q = 0$，滑塊在較緩的右坡（$30^\circ$）仍能爬回與左坡（$45^\circ$）釋放點相同的高度 $h_1 = h_0$，速率只與高度差有關：</p>
+
+\[v = \sqrt{2g(h_0 - h)}\]
+
+<p>有摩擦（$\mu &gt; 0$）時，總機械能 $E_k + E_p$ 逐漸減少，但加上生熱 $Q$ 仍等於初始總能量 $mgh_0$。若 $h_0 - \mu(h_0 + d_0) \le 0$，滑塊會在水平底面停下（$h_1 = 0$）。</p>
+
+<h3 id="功與動能定理斜拉力">功與動能定理（斜拉力）</h3>
+
+<p>恆力 $F$ 與位移方向夾角為 $\theta$ 時，拉力做功為：</p>
+
+\[W_F = Fs\cos\theta\]
+
+<ul>
+  <li>$0^\circ \le \theta &lt; 90^\circ$：拉力做正功（$W_F &gt; 0$）</li>
+  <li>$\theta = 90^\circ$：拉力垂直位移，不做功（$W_F = 0$）</li>
+  <li>$90^\circ &lt; \theta \le 180^\circ$：拉力做負功（$W_F &lt; 0$）</li>
+</ul>
+
+<p>斜拉時支持力 $N = mg - F\sin\theta$，動摩擦力 $f = \mu N$。合外力做的總功等於動能變化量：</p>
+
+\[W_{\text{合}} = W_F + W_f = \Delta E_k = \frac{1}{2}mv_1^2 - \frac{1}{2}mv_0^2\]
+
+<p>若滑塊在到達目標位移 $s$ 之前就減速到 0，實際位移取煞停距離 $s_{\text{eff}}$，此時仍有 $W_{\text{合}} = \Delta E_k = -E_{k0}$。</p>
+
+<h3 id="彈性勢能與能量轉換彈簧彈射上坡">彈性勢能與能量轉換（彈簧彈射上坡）</h3>
+
+<p>壓縮彈簧儲存彈性勢能 $E_{p,\text{彈}} = \frac{1}{2}kx_0^2$。釋放後依序轉成動能與重力勢能，全程光滑無損耗：</p>
+
+\[\frac{1}{2}kx_0^2 = \frac{1}{2}mv_0^2 = mgh_{\max}\]
+
+<p>因此離簧速率 $v_0 = x_0\sqrt{k/m}$，最大爬升高度為：</p>
+
+\[h_{\max} = \frac{kx_0^2}{2mg}\]
+
+<p>改變斜面傾角 $\theta$ 會改變沿斜面滑行的距離 $L_{\max} = h_{\max}/\sin\theta$，但最大高度 $h_{\max}$ 不變。</p>
+
+<h3 id="約定">約定</h3>
+
+<ul>
+  <li>取 $g = 10\ \text{N/kg}$。</li>
+  <li>雙斜面軌道固定左坡 $45^\circ$、底面 $d_0 = 4\ \text{m}$、右坡 $30^\circ$，轉角假設平滑無能量損耗。</li>
+  <li>斜拉力模式固定 $m = 2.0\ \text{kg}$、$v_0 = 5.0\ \text{m/s}$（$E_{k0} = 25.0\ \text{J}$）；拉力上限 $18\ \text{N}$ 以確保 $N &gt; 0$ 不離地。</li>
+  <li>彈簧彈射模式假設彈簧質量忽略且全程光滑。</li>
+</ul>
+</article>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="/phylab/assets/js/lab-shell.js"></script>
+<script defer src="/phylab/assets/js/physics-utils.js"></script>
+
+
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+
+
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/lab-scene.js"></script>
+
+
+
+
+
+
+<script defer src="/phylab/assets/js/energy-kit.js"></script>
+
+
+
+
+
+<script defer src="/phylab/assets/js/work-energy.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Lab / 物理實驗室</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/phylab/assets/css/phylab-hub.css">
+</head>
+<body class="sw-body">
+    <nav class="sw-nav" aria-label="頂部導覽">
+        <div class="sw-nav-inner">
+            <a href="/" class="sw-back">← SAMEXPLORER</a>
+            <div class="sw-search" role="search">
+                <svg class="sw-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.5-3.5"/>
+                </svg>
+                <input type="search" id="swSearchInput" class="sw-search-input" placeholder="搜尋所有實驗…" autocomplete="off" aria-label="搜尋所有實驗">
+                <kbd class="sw-kbd" aria-hidden="true">/</kbd>
+                <div id="swDropdown" class="sw-dropdown" role="listbox" aria-label="搜尋結果"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="sw-main">
+        <header class="sw-head is-hub">
+            <div>
+                <p class="sw-kicker" style="color: #1E3A5F;">PHYSICS LAB</p>
+                <h1 class="sw-title">物理實驗室</h1>
+                <p class="sw-sub">調動參數，把物理規律直接看清楚。</p>
+            </div>
+        </header>
+
+        <section class="sw-topic-grid" aria-label="八大物理主題">
+            <a href="/phylab/mechanics/" class="sw-topic-cell" style="--card-bg: #C83226; --card-fg: #FFFFFF; --accent: #B8291E;">
+                <div class="sw-card-band">
+                    <svg class="sw-band-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <line x1="20" y1="80" x2="262" y2="80" stroke-width="1"/>
+    <line x1="42" y1="76" x2="42" y2="84" stroke-width="1"/>
+    <line x1="96" y1="76" x2="96" y2="84" stroke-width="1"/>
+    <line x1="150" y1="76" x2="150" y2="84" stroke-width="1"/>
+    <line x1="204" y1="76" x2="204" y2="84" stroke-width="1"/>
+    <line x1="258" y1="76" x2="258" y2="84" stroke-width="1"/>
+    <path d="M 42 80 Q 146 -12 258 76" stroke-width="1.6"/>
+    <line x1="96" y1="43" x2="96" y2="80" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <line x1="146" y1="33" x2="146" y2="80" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <line x1="204" y1="44" x2="204" y2="80" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <line x1="126" y1="33" x2="170" y2="33" stroke-width="1.2"/>
+    <circle cx="96" cy="43" r="3.2" stroke-width="1.3"/>
+    <circle cx="146" cy="33" r="3.2" stroke-width="1.3"/>
+    <circle cx="204" cy="44" r="3.2" stroke-width="1.3"/>
+</svg>
+                    <span class="sw-num">01</span>
+                    <span class="sw-formula" aria-hidden="true">F = ma</span>
+                </div>
+                <div class="sw-card-body">
+                    <div class="sw-card-head">
+                        <h2 class="sw-cell-title">力學與運動</h2>
+                        <span class="sw-cell-rule" aria-hidden="true"></span>
+                    </div>
+                    <div class="sw-card-foot">
+                        <p class="sw-cell-en">MECHANICS &amp; MOTION</p>
+                        <span class="sw-arrow" aria-hidden="true">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="/phylab/waves/" class="sw-topic-cell" style="--card-bg: #0B7F7A; --card-fg: #FFFFFF; --accent: #0A706B;">
+                <div class="sw-card-band">
+                    <svg class="sw-band-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <line x1="0" y1="44" x2="280" y2="44" stroke-width="0.9" stroke-dasharray="4 4"/>
+    <path d="M 0 44 C 24 10, 46 10, 70 44 C 94 78, 116 78, 140 44 C 164 10, 186 10, 210 44 C 234 78, 256 78, 280 44" stroke-width="1.5"/>
+    <path d="M 0 44 C 24 78, 46 78, 70 44 C 94 10, 116 10, 140 44 C 164 78, 186 78, 210 44 C 234 10, 256 10, 280 44" stroke-width="1.1" stroke-dasharray="4 4"/>
+    <path d="M 0 44 C 12 24, 23 24, 35 44 C 47 64, 58 64, 70 44 C 82 24, 93 24, 105 44 C 117 64, 128 64, 140 44 C 152 24, 163 24, 175 44 C 187 64, 198 64, 210 44 C 222 24, 233 24, 245 44 C 257 64, 268 64, 280 44" stroke-width="0.9" stroke-opacity="0.55"/>
+    <circle cx="70" cy="44" r="2.6" fill="currentColor" stroke="none"/>
+    <circle cx="140" cy="44" r="2.6" fill="currentColor" stroke="none"/>
+    <circle cx="210" cy="44" r="2.6" fill="currentColor" stroke="none"/>
+</svg>
+                    <span class="sw-num">02</span>
+                    <span class="sw-formula" aria-hidden="true">v = fλ</span>
+                </div>
+                <div class="sw-card-body">
+                    <div class="sw-card-head">
+                        <h2 class="sw-cell-title">振動與波動</h2>
+                        <span class="sw-cell-rule" aria-hidden="true"></span>
+                    </div>
+                    <div class="sw-card-foot">
+                        <p class="sw-cell-en">OSCILLATIONS &amp; WAVES</p>
+                        <span class="sw-arrow" aria-hidden="true">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="/phylab/optics/" class="sw-topic-cell is-optics" style="--card-bg: #5B35C9; --card-fg: #FFFFFF; --accent: #5B35C9;">
+                <div class="sw-card-band">
+                    <svg class="sw-band-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <polygon points="140,12 104,76 176,76" stroke-width="1.5"/>
+    <line x1="0" y1="50" x2="122" y2="44" stroke-width="1.4"/>
+    <line x1="122" y1="44" x2="159" y2="48" stroke-width="1.2"/>
+    <line x1="159" y1="48" x2="280" y2="26" stroke-width="1.1"/>
+    <line x1="159" y1="48" x2="280" y2="38" stroke-width="1.1"/>
+    <line x1="159" y1="48" x2="280" y2="50" stroke-width="1.1"/>
+    <line x1="159" y1="48" x2="280" y2="62" stroke-width="1.1"/>
+</svg>
+                    <span class="sw-num">03</span>
+                    <span class="sw-formula" aria-hidden="true">n<sub>1</sub> sin θ<sub>1</sub></span>
+                </div>
+                <div class="sw-card-body">
+                    <div class="sw-card-head">
+                        <h2 class="sw-cell-title">光學</h2>
+                        <span class="sw-cell-rule" aria-hidden="true"></span>
+                    </div>
+                    <div class="sw-card-foot">
+                        <p class="sw-cell-en">OPTICS</p>
+                        <span class="sw-arrow" aria-hidden="true">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="/phylab/thermal/" class="sw-topic-cell" style="--card-bg: #D14612; --card-fg: #FFFFFF; --accent: #C2410C;">
+                <div class="sw-card-band">
+                    <svg class="sw-band-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <polyline points="76,10 76,76 268,76" stroke-width="1.1"/>
+    <path d="M 84 6 C 92 48, 128 66, 276 72" stroke-width="1.4"/>
+    <path d="M 98 6 C 108 42, 148 58, 276 64" stroke-width="1.2"/>
+    <path d="M 118 6 C 132 34, 174 49, 276 55" stroke-width="1.0"/>
+    <path d="M 146 6 C 166 26, 206 39, 276 44" stroke-width="0.85"/>
+</svg>
+                    <span class="sw-num">04</span>
+                    <span class="sw-formula" aria-hidden="true">PV = nRT</span>
+                </div>
+                <div class="sw-card-body">
+                    <div class="sw-card-head">
+                        <h2 class="sw-cell-title">熱學</h2>
+                        <span class="sw-cell-rule" aria-hidden="true"></span>
+                    </div>
+                    <div class="sw-card-foot">
+                        <p class="sw-cell-en">THERMAL PHYSICS</p>
+                        <span class="sw-arrow" aria-hidden="true">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="/phylab/electricity/" class="sw-topic-cell is-light-band" style="--card-bg: #EAB308; --card-fg: #1E1604; --accent: #9A6700;">
+                <div class="sw-card-band">
+                    <svg class="sw-band-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle cx="96" cy="44" r="16" stroke-width="0.95" stroke-dasharray="3 3"/>
+    <circle cx="96" cy="44" r="30" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <circle cx="184" cy="44" r="16" stroke-width="0.95" stroke-dasharray="3 3"/>
+    <circle cx="184" cy="44" r="30" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <line x1="96" y1="44" x2="184" y2="44" stroke-width="1.2"/>
+    <path d="M 96 44 Q 140 6 184 44" stroke-width="1.25"/>
+    <path d="M 96 44 Q 140 -14 184 44" stroke-width="1.1"/>
+    <path d="M 96 44 Q 140 82 184 44" stroke-width="1.25"/>
+    <path d="M 96 44 Q 140 102 184 44" stroke-width="1.1"/>
+    <circle cx="96" cy="44" r="3.6" fill="currentColor" stroke="none"/>
+    <circle cx="184" cy="44" r="3.6" fill="currentColor" stroke="none"/>
+</svg>
+                    <span class="sw-num">05</span>
+                    <span class="sw-formula" aria-hidden="true">V = IR</span>
+                </div>
+                <div class="sw-card-body">
+                    <div class="sw-card-head">
+                        <h2 class="sw-cell-title">電場與電路</h2>
+                        <span class="sw-cell-rule" aria-hidden="true"></span>
+                    </div>
+                    <div class="sw-card-foot">
+                        <p class="sw-cell-en">ELECTRICITY &amp; FIELDS</p>
+                        <span class="sw-arrow" aria-hidden="true">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="/phylab/magnetism/" class="sw-topic-cell" style="--card-bg: #1A56B8; --card-fg: #FFFFFF; --accent: #1A56B8;">
+                <div class="sw-card-band">
+                    <svg class="sw-band-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <path d="M 16 20 Q 56 32 85 32 L 195 32 Q 224 32 264 20" stroke-width="1.05"/>
+    <path d="M 10 44 L 270 44" stroke-width="1.2"/>
+    <path d="M 16 68 Q 56 56 85 56 L 195 56 Q 224 56 264 68" stroke-width="1.05"/>
+    <ellipse cx="96" cy="44" rx="11" ry="28" stroke-width="1.3"/>
+    <ellipse cx="118" cy="44" rx="11" ry="28" stroke-width="1.3"/>
+    <ellipse cx="140" cy="44" rx="11" ry="28" stroke-width="1.3"/>
+    <ellipse cx="162" cy="44" rx="11" ry="28" stroke-width="1.3"/>
+    <ellipse cx="184" cy="44" rx="11" ry="28" stroke-width="1.3"/>
+</svg>
+                    <span class="sw-num">06</span>
+                    <span class="sw-formula" aria-hidden="true">F = qv × B</span>
+                </div>
+                <div class="sw-card-body">
+                    <div class="sw-card-head">
+                        <h2 class="sw-cell-title">磁場與電磁感應</h2>
+                        <span class="sw-cell-rule" aria-hidden="true"></span>
+                    </div>
+                    <div class="sw-card-foot">
+                        <p class="sw-cell-en">MAGNETISM &amp; INDUCTION</p>
+                        <span class="sw-arrow" aria-hidden="true">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="/phylab/modern-physics/" class="sw-topic-cell" style="--card-bg: #B81D63; --card-fg: #FFFFFF; --accent: #B81D63;">
+                <div class="sw-card-band">
+                    <svg class="sw-band-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle cx="158" cy="46" r="12" stroke-width="1.2"/>
+    <circle cx="158" cy="46" r="26" stroke-width="1.2"/>
+    <circle cx="158" cy="46" r="44" stroke-width="1.1" stroke-dasharray="4 3"/>
+    <circle cx="158" cy="46" r="66" stroke-width="1.0"/>
+    <circle cx="158" cy="46" r="92" stroke-width="0.95" stroke-dasharray="3 4"/>
+    <circle cx="158" cy="46" r="3" fill="currentColor" stroke="none"/>
+    <line x1="189" y1="15" x2="176" y2="28" stroke-width="1.3"/>
+    <circle cx="189" cy="15" r="3.2" stroke-width="1.3"/>
+</svg>
+                    <span class="sw-num">07</span>
+                    <span class="sw-formula" aria-hidden="true">E = hν</span>
+                </div>
+                <div class="sw-card-body">
+                    <div class="sw-card-head">
+                        <h2 class="sw-cell-title">近代物理</h2>
+                        <span class="sw-cell-rule" aria-hidden="true"></span>
+                    </div>
+                    <div class="sw-card-foot">
+                        <p class="sw-cell-en">QUANTUM &amp; NUCLEAR</p>
+                        <span class="sw-arrow" aria-hidden="true">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="/phylab/astrophysics/" class="sw-topic-cell" style="--card-bg: #1E2559; --card-fg: #FFFFFF; --accent: #1E2559;">
+                <div class="sw-card-band">
+                    <svg class="sw-band-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <g transform="rotate(-10 150 46)">
+        <path d="M 116 48 L 198 20 A 84 36 0 0 1 214 60 Z" fill="currentColor" fill-opacity="0.16" stroke="none"/>
+        <ellipse cx="148" cy="46" rx="54" ry="23" stroke-width="1.1"/>
+        <ellipse cx="150" cy="46" rx="84" ry="36" stroke-width="1.25"/>
+        <circle cx="192" cy="32" r="2.8" fill="currentColor" stroke="none"/>
+        <circle cx="216" cy="64" r="3.2" fill="currentColor" stroke="none"/>
+    </g>
+    <line x1="109" y1="48" x2="123" y2="48" stroke-width="0.8"/>
+    <line x1="116" y1="41" x2="116" y2="55" stroke-width="0.8"/>
+    <circle cx="116" cy="48" r="4" fill="currentColor" stroke="none"/>
+</svg>
+                    <span class="sw-num">08</span>
+                    <span class="sw-formula" aria-hidden="true">T<sup>2</sup> ∝ a<sup>3</sup></span>
+                </div>
+                <div class="sw-card-body">
+                    <div class="sw-card-head">
+                        <h2 class="sw-cell-title">引力與天體</h2>
+                        <span class="sw-cell-rule" aria-hidden="true"></span>
+                    </div>
+                    <div class="sw-card-foot">
+                        <p class="sw-cell-en">GRAVITATION &amp; SPACE</p>
+                        <span class="sw-arrow" aria-hidden="true">→</span>
+                    </div>
+                </div>
+            </a>
+        </section>
+    </main>
+
+    <footer class="sw-footer">
+        <span>SAMEXPLORER · PHYSICS LAB</span>
+        <span>64 INTERACTIVE SIMULATIONS</span>
+    </footer>
+
+    <script>
+        (function () {
+            const THEME_ZH = {
+                mechanics: '力學與運動',
+                waves: '振動與波動',
+                optics: '光學',
+                thermal: '熱學',
+                electricity: '電場與電路',
+                magnetism: '磁場與電磁感應',
+                'modern-physics': '近代物理',
+                astrophysics: '引力與天體'
+            };
+            const THEME_COLOR = {
+                mechanics: '#B8291E',
+                waves: '#0A706B',
+                optics: '#5B35C9',
+                thermal: '#C2410C',
+                electricity: '#9A6700',
+                magnetism: '#1A56B8',
+                'modern-physics': '#B81D63',
+                astrophysics: '#1E2559'
+            };
+            function stripEmoji(s) {
+                return String(s || '').replace(/^\s*[^\p{L}\p{N}\u3400-\u9fff]+\s*/u, '');
+            }
+            const allExperiments = [
+                
+                {
+                    title: "🚶🚲🚗 參考系",
+                    url: '/phylab/experiments/01-reference-frame/',
+                    theme: 'mechanics',
+                    description: "切換不同參照物，觀察同一事件的運動描述如何隨參考系改變。",
+                    keywords: "參考系 參照物 相對運動 速度變換 運動描述 慣性"
+                },
+                {
+                    title: "🌊 橫波與縱波",
+                    url: '/phylab/experiments/01-waves/',
+                    theme: 'waves',
+                    description: "在同一座彈簧實驗台上並排比較橫波與縱波，支援實體螺旋彈簧與示意圖雙視角，觀察質點只在原地振動而不會隨波前進。",
+                    keywords: "橫波 縱波 疏密波 螺旋彈簧 波速 波長 頻率 介質"
+                },
+                {
+                    title: "🌊 水波的反射實驗",
+                    url: '/phylab/experiments/02-wave-reflection/',
+                    theme: 'waves',
+                    description: "光學水波槽模擬：法線光照呈現波峰亮帶、反光與焦散干涉格，動態驗證反射定律。",
+                    keywords: "水波 反射 反射定律 入射角 反射角 波前 法線 水波槽 疊加 干涉 焦散"
+                },
+                {
+                    title: "📈 運動學三圖（x–t / v–t / a–t）",
+                    url: '/phylab/experiments/03-kinematics-graphs/',
+                    theme: 'mechanics',
+                    description: "左側 2D 小車軌道搭配打點軌跡與速度、加速度箭頭，右側同步顯示 x–t、v–t、a–t 三張運動學圖表，整合斜率與面積關係。",
+                    keywords: "x-t圖 v-t圖 a-t圖 運動學三圖 位移時間 速度時間 加速度時間 斜率 面積 等速 等加速度 加速度 折返 分段變速 小車"
+                },
+                {
+                    title: "🌊 水波折射",
+                    url: '/phylab/experiments/03-wave-refraction/',
+                    theme: 'waves',
+                    description: "光學兩水深水波槽模擬：法線光照呈現波峰亮帶與水下台階，驗證 Snell's law 與全反射。",
+                    keywords: "水波 折射 Snell定律 折射角 波速 深水 淺水 水波槽 全反射 焦散"
+                },
+                {
+                    title: "⚡ 歐姆定律與元件 I–V 特性",
+                    url: '/phylab/experiments/04-ohms-law/',
+                    theme: 'electricity',
+                    description: "在實體接線與標準電路圖之間切換，量測色碼電阻、鎢絲燈泡、LED 與 NTC 熱敏電阻的 I–V 特性曲線。",
+                    keywords: "歐姆定律 I-V 特性 色碼電阻 燈泡 LED 熱敏電阻 NTC 安培計 伏特計 電功率"
+                },
+                {
+                    title: "🪢 繩波的產生與傳播",
+                    url: '/phylab/experiments/04-string-wave-basics/',
+                    theme: 'waves',
+                    description: "調整繩子張力、線密度與振盪頻率，在實體電動振盪繩或示意圖中驗證 v = √(T/μ) 與 v = fλ。",
+                    keywords: "繩波 張力 線密度 波速 波長 頻率 週期 振動"
+                },
+                {
+                    title: "🍎 自由落體運動",
+                    url: '/phylab/experiments/05-free-fall/',
+                    theme: 'mechanics',
+                    description: "同時釋放兩個不同質量的物體，觀察它們在真空與空氣阻力下的下落過程與落地時間差。",
+                    keywords: "自由落體 重力加速度 g 伽利略 落體 空氣阻力 free fall gravity"
+                },
+                {
+                    title: "🪢 波的疊加與干涉",
+                    url: '/phylab/experiments/05-wave-superposition/',
+                    theme: 'waves',
+                    description: "讓兩個脈衝在同一條繩子上迎面相遇，支援同相疊加、反相抵消與不等幅對撞，驗證疊加原理。",
+                    keywords: "波的疊加 干涉 建設性干涉 破壞性干涉 脈衝 疊加原理 相位"
+                },
+                {
+                    title: "⚖️ 力的合成與分解",
+                    url: '/phylab/experiments/06-force-composition-decomposition/',
+                    theme: 'mechanics',
+                    description: "把兩個力合成一個合力，或把一個力拆成兩個分力；用上一步／下一步看平行四邊形怎麼一步步長出來。",
+                    keywords: "力的合成 力的分解 平行四邊形法 三角形法 向量 分力 合力 正交分解 斜面 正弦定理 force composition decomposition"
+                },
+                {
+                    title: "⚙️ 直流電動機",
+                    url: '/phylab/experiments/06-motor/',
+                    theme: 'magnetism',
+                    description: "通電的線圈在磁場中轉起來——但它為什麼不會一直加速下去？看反電動勢怎麼把電流壓住。",
+                    keywords: "電動機 馬達 線圈 磁場 力矩 安培力 換向器 反電動勢 啟動電流"
+                },
+                {
+                    title: "🪢 繩波的反射與透射",
+                    url: '/phylab/experiments/06-string-wave-reflection/',
+                    theme: 'waves',
+                    description: "在同一條繩波工作台切換單端反射、粗細繩界面與多重反射，並支援實體器材與示意圖雙視角、慢動作與時間軸拖曳。",
+                    keywords: "繩波 反射 透射 折射 固定端 自由端 多重反射 相位反轉 阻抗 能量守恆"
+                },
+                {
+                    title: "🧲 帶電粒子在磁場中",
+                    url: '/phylab/experiments/07-lorentz-force/',
+                    theme: 'magnetism',
+                    description: "拉動速率與磁場滑桿，看帶電粒子的圓周運動怎麼變大變小——以及為什麼繞一圈的時間跟速率無關。",
+                    keywords: "洛倫茲力 帶電粒子 圓周運動 磁場 迴旋加速器 左手定則 電子 質子"
+                },
+                {
+                    title: "⚛️ 牛頓第二運動定律",
+                    url: '/phylab/experiments/07-newtons-second-law/',
+                    theme: 'mechanics',
+                    description: "在 3D 實體軌道中切換滑輪鉤碼小車與水平推力摩擦模式，觀察配重片、受力箭頭、等時頻閃點距比 1:3:5 與 a–F / a–1/M 曲線。",
+                    keywords: "牛頓第二定律 F=ma 力 加速度 質量 摩擦力 淨力 連接體 定滑輪 3D"
+                },
+                {
+                    title: "💥 兩球碰撞與動量守恆",
+                    url: '/phylab/experiments/08-collision/',
+                    theme: 'mechanics',
+                    description: "在 3D 實體實驗室中觀察 CNC 氣墊導軌對撞與精密碰撞檯斜碰：拖曳旋轉視角、開啟 0.25× 慢動作，親眼驗證質心勻速、等大反向衝量與動量守恆。",
+                    keywords: "碰撞 動量守恆 彈性碰撞 非彈性碰撞 恢復係數 動量 質心 衝量 二維碰撞 斜碰 光電門 3D"
+                },
+                {
+                    title: "🔥 熱傳導",
+                    url: '/phylab/experiments/08-conduction/',
+                    theme: 'thermal',
+                    description: "握住金屬棒的一端去烤，另一端多久會燙手？用溫度分布、分子抖動與熱流功率，看見熱傳導的三個面向。",
+                    keywords: "熱傳導 傅立葉定律 熱導率 溫度梯度 穩態 熱阻 熱擴散率 銅 木材 隔熱"
+                },
+                {
+                    title: "🧲 磁場與磁力線",
+                    url: '/phylab/experiments/08-field-lines/',
+                    theme: 'magnetism',
+                    description: "切換磁鐵、導線與螺線管，用羅盤指針探測磁場的方向與強度，看磁力線怎麼畫出來。",
+                    keywords: "磁場 磁力線 磁力 羅盤 指南針 安培定律 螺線管 條形磁鐵 右手定則"
+                },
+                {
+                    title: "🎸 弦的駐波與諧音",
+                    url: '/phylab/experiments/08-standing-wave/',
+                    theme: 'waves',
+                    description: "切換諧音駐波與梅爾德實驗（鎖定頻率調張力），支援實體光學桌與示意圖雙視角，並可拆解成兩列反向行進波。",
+                    keywords: "駐波 諧音 波節 波腹 梅爾德實驗 弦張力 節點數 駐波條件"
+                },
+                {
+                    title: "🌊 熱對流",
+                    url: '/phylab/experiments/09-convection/',
+                    theme: 'thermal',
+                    description: "從下面加熱一層水，什麼時候會滾起來？用溫度場與流線粒子，找出熱對流的門檻，以及它為什麼對「層厚」這麼敏感。",
+                    keywords: "熱對流 對流 對流胞 浮力 瑞利數 雷利數 臨界溫差 熱傳導 流體 密度"
+                },
+                {
+                    title: "⚾ 拋體運動（平拋與斜拋）",
+                    url: '/phylab/experiments/09-projectile/',
+                    theme: 'mechanics',
+                    description: "在日間戶外測距場切換平拋與斜拋，調整初速度、發射角度與初始高度，同步觀察等時距閃光點、速度分解箭頭與自由落體對照球。",
+                    keywords: "拋體運動 拋物線 水平拋射 平拋 斜拋 射程 角度 發射 高度 飛行時間 閃光點 等時距 頻閃 對照球 運動獨立性 分解"
+                },
+                {
+                    title: "🪐 克卜勒定律",
+                    url: '/phylab/experiments/10-kepler/',
+                    theme: 'astrophysics',
+                    description: "在 3D 深空軌道工作室中調整半長軸與離心率，觀察近日點／遠日點等時扇形面積相等、速度與引力向量，以及 T²–a³ 直線定律。",
+                    keywords: "克卜勒定律 橢圓軌道 離心率 面積定律 週期定律 行星 近日點 遠日點 3D"
+                },
+                {
+                    title: "🔮 單擺運動實驗",
+                    url: '/phylab/experiments/10-pendulum/',
+                    theme: 'waves',
+                    description: "力分解、相空間圖、自動週期量測、阻尼控制、小角度近似比較",
+                    keywords: "單擺 擺動 週期 鐘擺 能量 動能 位能 振盪 阻尼 相空間 力分解 小角度 pendulum"
+                },
+                {
+                    title: "🌀 帶電粒子在磁場中的螺旋運動",
+                    url: '/phylab/experiments/11-helical-motion/',
+                    theme: 'magnetism',
+                    description: "速度多了一個沿著磁場的分量，圓周運動就被拉成一條螺旋線——半徑只看垂直分量，螺距只看平行分量。拖曳畫布可以轉動視角。",
+                    keywords: "螺旋運動 洛倫茲力 帶電粒子 磁場 螺距 圓周運動 速度分解 極光 磁鏡 托卡馬克 質子 電子 立體 3D"
+                },
+                {
+                    title: "🪂 終端速度與流體阻力",
+                    url: '/phylab/experiments/11-terminal-velocity/',
+                    theme: 'mechanics',
+                    description: "模擬跳傘員自由落體過程，觀察空氣阻力如何令物體達到終端速度，並在打開降落傘後達到第二次更低的終端速度。",
+                    keywords: "終端速度 空氣阻力 流體阻力 跳傘 自由落體 力平衡"
+                },
+                {
+                    title: "🌌 萬有引力定律",
+                    url: '/phylab/experiments/12-gravitation/',
+                    theme: 'astrophysics',
+                    description: "在 3D 重力勢阱曲面中調整兩天體質量與中心距，觀察等大反向的引力箭頭、不等長的加速度，以及距離平方反比曲線 F–r。",
+                    keywords: "萬有引力 牛頓 引力常數 天體 質量 距離 平方反比 重力勢阱 3D"
+                },
+                {
+                    title: "🔬 光電效應",
+                    url: '/phylab/experiments/12-photoelectric-effect/',
+                    theme: 'modern-physics',
+                    description: "調整入射光頻率、光強度、金屬靶材與雙向陽極電壓，觀察光電子逸出、折返、I–V 特性曲線與 K_max–f 直線。",
+                    keywords: "光電效應 光子 功函數 截止頻率 遏止電壓 停止電壓 量子 愛因斯坦 普朗克常數"
+                },
+                {
+                    title: "☀️ 熱輻射",
+                    url: '/phylab/experiments/13-thermal-radiation/',
+                    theme: 'thermal',
+                    description: "四個一樣的罐子只差表面處理——黑的、白的、灰的、亮晶晶的。它們誰先涼？答案會推翻你對「白色會反光」的直覺。",
+                    keywords: "熱輻射 輻射 史蒂芬波茲曼 發射率 輻射率 黑體 保溫瓶 散熱 降溫 紅外線"
+                },
+                {
+                    title: "🧊 比熱容量與潛熱",
+                    url: '/phylab/experiments/14-heat-capacity/',
+                    theme: 'thermal',
+                    description: "一直加熱，溫度就會一直上升嗎？把冰塊一路加熱到水蒸氣，你會看到曲線上有兩段完全平坦的地方——而其中一段吃掉了七成的能量。",
+                    keywords: "比熱容量 比熱 潛熱 熔化熱 汽化熱 加熱曲線 相變 狀態變化 熱量 冰 水蒸氣"
+                },
+                {
+                    title: "🧪 氣體定律",
+                    url: '/phylab/experiments/15-gas-laws/',
+                    theme: 'thermal',
+                    description: "活塞汽缸裡關著一團氣體，壓力、體積、溫度三個量在互相牽制。固定其中一個，另外兩個就綁在一起——而不管你怎麼拉，右邊那個 pV/(nT) 永遠是同一個數。",
+                    keywords: "氣體定律 理想氣體 波以耳定律 查理定律 壓力定律 絕對零度 分子運動 方均根速率 pV=nRT 等溫 等壓 等容 氣體常數"
+                },
+                {
+                    title: "🌀 彈簧振子（水平與豎直）",
+                    url: '/phylab/experiments/15-spring-oscillator/',
+                    theme: 'waves',
+                    description: "切換水平或豎直彈簧振子與 3D／2D 視角，右側以三張獨立同步大圖（x–t、v–t、a–t）對應標準簡諧振動方程 x = A sin(ωt + φ)。",
+                    keywords: "彈簧振子 豎直彈簧 簡諧運動 SHM 振動方程 初相位 週期 回復力 胡克定律 阻尼 2D 3D"
+                },
+                {
+                    title: "⚖️ 槓桿與力臂",
+                    url: '/phylab/experiments/19-lever/',
+                    theme: 'mechanics',
+                    description: "力臂不是「支點到作用點的距離」——把手的施力方向斜過來，作用點一寸都沒動，力臂當場縮短，畫面上那條虛線自己變短給你看。",
+                    keywords: "槓桿 力臂 支點 力矩 平衡條件 翹翹板 撬棒 桿秤 定盤星 省力槓桿 費力槓桿 等臂槓桿 中學物理"
+                },
+                {
+                    title: "🏗️ 滑輪組與機械效率",
+                    url: '/phylab/experiments/21-pulley-systems/',
+                    theme: 'mechanics',
+                    description: "從定滑輪、動滑輪到多段滑輪組，切換實體器材與示意圖視角，同步對比拉力、拉繩距離、有用功、額外功與機械效率曲線。",
+                    keywords: "定滑輪 動滑輪 滑輪組 機械效率 有用功 額外功 總功 省力不省功 奇動偶定 拉力 力臂 簡單機械"
+                },
+                {
+                    title: "💪 認識力：大小、方向、作用點",
+                    url: '/phylab/experiments/24-force-basics/',
+                    theme: 'mechanics',
+                    description: "從桌面、懸掛、彈簧到斜面，逐一認出重力、支持力、摩擦力、張力與彈力作用在哪裡、往哪個方向、有多大。",
+                    keywords: "力 力的三要素 大小 方向 作用點 重力 支持力 正向力 摩擦力 張力 彈力 彈簧 力的示意圖 力圖 力矩 force"
+                },
+                {
+                    title: "🚑 都卜勒效應與音爆",
+                    url: '/phylab/experiments/26-doppler/',
+                    theme: 'waves',
+                    description: "從次音速救護車的頻率偏移，一路加速到超音速噴射機的馬赫錐與音爆，支援實體視角與波前示意圖雙模式切換。",
+                    keywords: "都卜勒效應 音爆 馬赫錐 馬赫角 聲波 頻率偏移 超音速 波長壓縮"
+                },
+                {
+                    title: "🌊 水波的繞射",
+                    url: '/phylab/experiments/27-wave-diffraction/',
+                    theme: 'waves',
+                    description: "在光學水波槽中觀察平面水波通過單縫或障礙物邊緣時的繞射現象，對照縫寬 a 與波長 λ 的比值如何決定繞射明顯程度。",
+                    keywords: "水波 繞射 單縫 障礙物 波長 縫寬 光學水波槽 惠更斯"
+                },
+                {
+                    title: "📈 波形圖與振動圖",
+                    url: '/phylab/experiments/28-waveform-vibration/',
+                    theme: 'waves',
+                    description: "左側 2D 波動機呈現質點只在原地上下振動，右側同步顯示 y–x 波形圖與 3 個週期的 y–t 振動圖，點選任意質點即時追蹤。",
+                    keywords: "波形圖 振動圖 y-x圖 y-t圖 位移時間圖 質點 斜率 速度 橫軸 相位 2D"
+                },
+                {
+                    title: "🎺 開管與閉管的空氣柱駐波",
+                    url: '/phylab/experiments/31-air-column/',
+                    theme: 'waves',
+                    description: "在黃銅共鳴管中切換開管與閉管，觀察為什麼開管有全部諧音、閉管只剩奇數諧音，並對照位移波節與波腹。",
+                    keywords: "空氣柱 駐波 開管 閉管 共鳴管 諧音 基頻 泛音 波節 波腹"
+                },
+                {
+                    title: "🔉 聲波的傳播：位移波與壓力波",
+                    url: '/phylab/experiments/32-sound-pressure/',
+                    theme: 'waves',
+                    description: "在透明聲波管中切換空氣、水、鋼鐵與真空，同步對照空氣分子疏密、位移波與壓力波的 λ/4 相位差。",
+                    keywords: "聲波 位移波 壓力波 疏密波 縱波 真空 介質聲速 相位差 密部 疏部"
+                },
+                {
+                    title: "💧 水波的干涉",
+                    url: '/phylab/experiments/34-water-interference/',
+                    theme: 'waves',
+                    description: "兩根同頻波源在光學水波槽中產生明暗干涉條紋，切換同相與反相並調整間距 d 與波長 λ，觀察腹線與節線分布。",
+                    keywords: "水波 干涉 腹線 節線 波程差 同相 反相 光學水波槽"
+                },
+                {
+                    title: "📣 回聲測距",
+                    url: '/phylab/experiments/35-echo-ranging/',
+                    theme: 'waves',
+                    description: "汽車一邊前進一邊鳴笛，聲音撞上山壁後反彈回來；用兩條距離尺對照聲程與車程，直觀看出回聲測距公式的由來。",
+                    keywords: "回聲 測距 聲速 反射 鳴笛 山壁 聲程 車程"
+                },
+                {
+                    title: "🪞 光的反射與平面鏡成像",
+                    url: '/phylab/experiments/37-plane-mirror/',
+                    theme: 'optics',
+                    description: "在同一座暗室光學桌整合反射定律、單平面鏡成像與雙鏡夾角多次成像，並支援暗室雷射與教科書示意圖雙視角切換。",
+                    keywords: "光的反射 反射定律 平面鏡 虛像 多次反射 夾角 萬花筒 光路可逆 暗室光學桌"
+                },
+                {
+                    title: "🪞 球面鏡成像",
+                    url: '/phylab/experiments/38-spherical-mirror/',
+                    theme: 'optics',
+                    description: "切換凹面鏡與凸面鏡，在暗室光學桌觀察兩條主光線與方向箭頭，即時驗證面鏡公式 1/u + 1/v = 1/f。",
+                    keywords: "球面鏡 凹面鏡 凸面鏡 面鏡公式 焦距 實像 虛像"
+                },
+                {
+                    title: "💧 光的折射與折射定律",
+                    url: '/phylab/experiments/39-refraction-law/',
+                    theme: 'optics',
+                    description: "在暗室光學桌調整兩層介質折射率與入射角，附方向箭頭即時驗證斯涅爾定律 n₁ sin θ₁ = n₂ sin θ₂。",
+                    keywords: "光的折射 折射定律 斯涅爾定律 折射率 偏向法線 偏離法線"
+                },
+                {
+                    title: "💎 全反射、臨界角與光纖",
+                    url: '/phylab/experiments/40-total-internal-reflection/',
+                    theme: 'optics',
+                    description: "在暗室光學桌切換半圓玻璃磚、光纖導光與 45° 全反射稜鏡，即時觀察折射光消失、臨界角與光纖接受角漏光現象。",
+                    keywords: "全反射 臨界角 光纖 斯涅爾定律 玻璃磚 全反射稜鏡 折射率"
+                },
+                {
+                    title: "🔍 薄透鏡成像（凸／凹）",
+                    url: '/phylab/experiments/41-thin-lens/',
+                    theme: 'optics',
+                    description: "切換凸透鏡與凹透鏡，以三條附方向箭頭的特殊光線即時作圖，驗證透鏡公式 1/u + 1/v = 1/f。",
+                    keywords: "薄透鏡 凸透鏡 凹透鏡 透鏡公式 實像 虛像 焦距"
+                },
+                {
+                    title: "👁️ 眼睛與視覺（近視、遠視、散光）",
+                    url: '/phylab/experiments/42-eye-vision/',
+                    theme: 'optics',
+                    description: "切換正視、近視、遠視與散光，勾選配戴矯正鏡片，觀察平行光線如何在視網膜前後聚焦以及矯正鏡片的拉回效果。",
+                    keywords: "眼睛 近視 遠視 散光 凹透鏡 凸透鏡 柱面鏡 視網膜"
+                },
+                {
+                    title: "🔭 光學儀器（顯微鏡、開普勒望遠鏡）",
+                    url: '/phylab/experiments/43-optical-instruments/',
+                    theme: 'optics',
+                    description: "切換顯微鏡與開普勒望遠鏡，調整物鏡與目鏡焦距，觀察兩次成像光路與總放大率變化。",
+                    keywords: "顯微鏡 望遠鏡 開普勒 物鏡 目鏡 放大率 兩次成像"
+                },
+                {
+                    title: "💧 實深與視深（含多層平行介質）",
+                    url: '/phylab/experiments/45-apparent-depth/',
+                    theme: 'optics',
+                    description: "切換 1 到 3 層平行介質，觀察水底硬幣的折射光路與虛像位置，驗證視深 h' = Σ(dᵢ/nᵢ)。",
+                    keywords: "實深 視深 多層介質 折射 虛像 硬幣 視差"
+                },
+                {
+                    title: "🔺 稜鏡折射、最小偏向角與色散",
+                    url: '/phylab/experiments/46-prism-dispersion/',
+                    theme: 'optics',
+                    description: "在暗室光學桌切換單色光與白光色散，調整入射角尋找最小偏向角，並觀察七色光為何分開、紫光為何偏折最多。",
+                    keywords: "稜鏡 三稜鏡 色散 最小偏向角 七色光 折射率 紫光 紅光"
+                },
+                {
+                    title: "🌈 彩色視覺（光的三原色、濾光）",
+                    url: '/phylab/experiments/47-color-vision/',
+                    theme: 'optics',
+                    description: "在暗室光學桌混合紅、綠、藍三束光線觀察加法混色，或切換濾光片模式理解單色透光與減法混色原理。",
+                    keywords: "三原色 加法混色 減法混色 濾光片 RGB 彩色視覺"
+                },
+                {
+                    title: "🔦 光的直線傳播：影與針孔成像",
+                    url: '/phylab/experiments/48-rectilinear-pinhole/',
+                    theme: 'optics',
+                    description: "在暗室光學桌切換針孔成像與本影／半影模式，調整物距、屏距與孔徑，觀察倒立實像、放大率與模糊圈變化。",
+                    keywords: "針孔成像 本影 半影 光的直線傳播 模糊圈 放大率"
+                },
+                {
+                    title: "🕶️ 偏振：偏振片與透光軸",
+                    url: '/phylab/experiments/49-polarization/',
+                    theme: 'optics',
+                    description: "旋轉偏振片與檢偏片觀察透射光強變化，驗證馬呂斯定律 I = I₀ cos²θ，並親眼見證兩片垂直中間再插 45° 偏振片卻變亮的奇特現象。",
+                    keywords: "偏振 偏振片 檢偏片 透光軸 馬呂斯定律 橫波"
+                },
+                {
+                    title: "🌈 彩虹與水滴中的色散",
+                    url: '/phylab/experiments/51-rainbow-dispersion/',
+                    theme: 'optics',
+                    description: "追蹤陽光射入球形水滴後經歷一次或兩次內反射的色散光路，理解主虹 42°、副虹 51° 與顏色順序相反的原因。",
+                    keywords: "彩虹 主虹 副虹 霓 水滴 色散 內反射 偏向角"
+                },
+                {
+                    title: "📷 相機與投影機",
+                    url: '/phylab/experiments/52-camera-projector/',
+                    theme: 'optics',
+                    description: "把凸透鏡裝進相機與投影機，調整感光元件距離與光圈大小，觀察對焦清晰與離焦模糊圈的變化。",
+                    keywords: "相機 投影機 凸透鏡 對焦 模糊圈 光圈 景深"
+                },
+                {
+                    title: "⚖️ 共點力的平衡與摩擦力",
+                    url: '/phylab/experiments/53-equilibrium-friction/',
+                    theme: 'mechanics',
+                    description: "拖動懸掛角度與斜面參數，看繩張力如何平衡重力、靜摩擦力如何調整，以及木塊何時下滑。",
+                    keywords: "共點力 平衡 摩擦力 靜摩擦 最大靜摩擦 斜面 正交分解 張力 懸掛 力三角形 人教版"
+                },
+                {
+                    title: "🎡 圓周運動與向心力",
+                    url: '/phylab/experiments/54-circular-motion/',
+                    theme: 'mechanics',
+                    description: "從圓錐擺、火車轉彎、拱橋到豎直圓周，看速度方向、向心力與半徑之間的關係；圓錐擺與豎直圓周可拖曳旋轉視角。",
+                    keywords: "圓周運動 向心力 向心加速度 圓錐擺 火車轉彎 拱橋 豎直圓周 線速度 角速度 週期 3D 立體"
+                },
+                {
+                    title: "🛰️ 衛星變軌與宇宙航行",
+                    url: '/phylab/experiments/55-orbit-transfer/',
+                    theme: 'astrophysics',
+                    description: "拖曳視角，調整軌道半徑與目標高度，看衛星如何用兩次點火從低軌轉移到同步軌道，以及三個宇宙速度代表什麼。",
+                    keywords: "衛星 變軌 霍曼轉移 宇宙速度 同步衛星 萬有引力 軌道 近地點 遠地點 3D 立體"
+                },
+                {
+                    title: "🌈 薄膜干涉",
+                    url: '/phylab/experiments/56-thin-film/',
+                    theme: 'optics',
+                    description: "調膜厚、折射率與入射角，看肥皂膜為什麼忽亮忽暗；切到白光看反射光譜合成出什麼顏色，再切到楔形薄膜看等厚條紋的間距。",
+                    keywords: "薄膜干涉 肥皂膜 增透膜 半波損失 光程差 等厚干涉 楔形薄膜 白光 光譜 折射率 波長 入射角"
+                },
+                {
+                    title: "⚡ 動能定理與機械能守恆",
+                    url: '/phylab/experiments/57-work-energy/',
+                    theme: 'mechanics',
+                    description: "切換雙斜面軌道、斜拉力與彈簧彈射上坡，觀察功、動能、重力勢能、彈性勢能與摩擦生熱之間的轉換關係。",
+                    keywords: "功 動能 動能定理 重力勢能 彈性勢能 機械能守恆 摩擦力 能量轉換 彈簧 斜面"
+                },
+                {
+                    title: "💡 串聯與並聯電路的電流、電壓規律",
+                    url: '/phylab/experiments/58-series-parallel/',
+                    theme: 'electricity',
+                    description: "切換串聯與並聯電路，比較各處電流、電壓與斷路影響，並同步對照實體接線與標準電路圖。",
+                    keywords: "串聯 並聯 電流規律 電壓規律 等效電阻 斷路 人教版"
+                },
+                {
+                    title: "🎚️ 影響電阻的因素與滑動變阻器",
+                    url: '/phylab/experiments/59-resistance-rheostat/',
+                    theme: 'electricity',
+                    description: "用控制變量法比較導體材質、長度與截面積對電阻的影響，並操作四接線柱滑動變阻器體驗一上一下接法。",
+                    keywords: "電阻 影響因素 電阻率 滑動變阻器 一上一下 控制變量法 人教版"
+                },
+                {
+                    title: "⚡ 電功率與小燈泡的實際亮度",
+                    url: '/phylab/experiments/60-electric-power/',
+                    theme: 'electricity',
+                    description: "比較不同額定功率的小燈泡在串聯與並聯時誰更亮，破除「額定功率大就一定更亮」的常見迷思。",
+                    keywords: "電功率 額定功率 實際功率 小燈泡亮度 串聯 並聯 人教版"
+                },
+                {
+                    title: '力矩與力偶工作台',
+                    url: '/phylab/torque-lab/',
+                    theme: 'mechanics',
+                    description: '在 3D 工作台操作扳手與方向盤，觀察力臂、施力方向、力矩與力偶。',
+                    keywords: '力矩 力偶 力臂 扳手 方向盤 轉動 3D 立體'
+                },
+                {
+                    title: '楊氏雙縫光學桌',
+                    url: '/phylab/young-slits-lab/',
+                    theme: 'optics',
+                    description: '在 3D 光學桌調整雙縫間距、波長與屏距，觀察干涉條紋變化。',
+                    keywords: '楊氏雙縫 雙縫干涉 波長 條紋 光學桌 3D 立體'
+                }
+            ].map(e => ({
+                ...e,
+                cleanTitle: stripEmoji(e.title),
+                themeLabel: THEME_ZH[e.theme] || e.theme,
+                themeColor: THEME_COLOR[e.theme] || '#1e3a5f',
+                haystack: [e.title, e.description, e.keywords, THEME_ZH[e.theme] || ''].join(' ').toLowerCase()
+            }));
+
+            const input = document.getElementById('swSearchInput');
+            const dd = document.getElementById('swDropdown');
+            let activeIdx = -1;
+            let items = [];
+
+            function close() { dd.classList.remove('is-open'); activeIdx = -1; }
+            function render(query) {
+                const q = query.trim().toLowerCase();
+                if (!q) { close(); return; }
+                const terms = q.split(/\s+/);
+                const matches = allExperiments.filter(e => terms.every(t => e.haystack.includes(t)));
+                activeIdx = -1;
+                if (!matches.length) {
+                    dd.innerHTML = '<div class="sw-dd-empty">找不到符合「' + q.replace(/</g, '&lt;') + '」的實驗<br><button type="button" class="sw-clear-btn" id="swClear">清除搜尋</button></div>';
+                    dd.classList.add('is-open');
+                    const btn = document.getElementById('swClear');
+                    if (btn) btn.addEventListener('click', () => { input.value = ''; close(); input.focus(); });
+                    items = [];
+                    return;
+                }
+                dd.innerHTML = matches.slice(0, 14).map((e, i) => `
+                    <a href="${e.url}" class="sw-dd-item" style="--item-accent: ${e.themeColor};" role="option" data-idx="${i}">
+                        <span class="sw-dd-title">${e.cleanTitle}</span>
+                        <span class="sw-dd-theme">${e.themeLabel}</span>
+                    </a>
+                `).join('');
+                dd.classList.add('is-open');
+                items = Array.from(dd.querySelectorAll('.sw-dd-item'));
+            }
+
+            input.addEventListener('input', () => render(input.value));
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (input.value) {
+                        input.value = '';
+                        close();
+                    } else {
+                        close();
+                        input.blur();
+                    }
+                    return;
+                }
+                if (!dd.classList.contains('is-open') || !items.length) return;
+                if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = (activeIdx + 1) % items.length; }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = (activeIdx - 1 + items.length) % items.length; }
+                else if (e.key === 'Enter' && activeIdx >= 0) { e.preventDefault(); window.location.href = items[activeIdx].href; return; }
+                else return;
+                items.forEach((el, i) => el.classList.toggle('is-active', i === activeIdx));
+                items[activeIdx].scrollIntoView({ block: 'nearest' });
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+                const tag = (document.activeElement && document.activeElement.tagName) || '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+                e.preventDefault();
+                input.focus();
+                input.select();
+            });
+            document.addEventListener('click', (e) => {
+                if (!input.contains(e.target) && !dd.contains(e.target)) close();
+            });
+        })();
+    </script>
+</body>
+</html>

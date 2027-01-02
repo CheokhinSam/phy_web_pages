@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanics & Motion / 力學與運動</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/phylab/assets/css/phylab-hub.css">
+</head><body id="top" class="sw-body" style="--accent: #B8291E; --card-bg: #C83226; --card-fg: #FFFFFF;">
+    <nav class="sw-nav" aria-label="頂部導覽">
+        <div class="sw-nav-inner">
+            <a href="/phylab/" class="sw-back">← PHYSICS LAB</a>
+            <div class="sw-stat" id="swShownCount">15 / 15 LABS</div>
+        </div>
+    </nav>
+
+    <nav class="sw-switcher" aria-label="切換物理主題">
+        <div class="sw-switcher-inner">
+            <a href="/phylab/mechanics/" class="sw-sw-link is-current" aria-current="page" style="--dot-color: #C83226;"><span class="sw-sw-dot" aria-hidden="true"></span>力學與運動</a>
+            <a href="/phylab/waves/" class="sw-sw-link" style="--dot-color: #0B7F7A;"><span class="sw-sw-dot" aria-hidden="true"></span>振動與波動</a>
+            <a href="/phylab/optics/" class="sw-sw-link" style="--dot-color: #5B35C9;"><span class="sw-sw-dot" aria-hidden="true"></span>光學</a>
+            <a href="/phylab/thermal/" class="sw-sw-link" style="--dot-color: #D14612;"><span class="sw-sw-dot" aria-hidden="true"></span>熱學</a>
+            <a href="/phylab/electricity/" class="sw-sw-link" style="--dot-color: #EAB308;"><span class="sw-sw-dot" aria-hidden="true"></span>電場與電路</a>
+            <a href="/phylab/magnetism/" class="sw-sw-link" style="--dot-color: #1A56B8;"><span class="sw-sw-dot" aria-hidden="true"></span>磁場與電磁感應</a>
+            <a href="/phylab/modern-physics/" class="sw-sw-link" style="--dot-color: #B81D63;"><span class="sw-sw-dot" aria-hidden="true"></span>近代物理</a>
+            <a href="/phylab/astrophysics/" class="sw-sw-link" style="--dot-color: #1E2559;"><span class="sw-sw-dot" aria-hidden="true"></span>引力與天體</a>
+        </div>
+    </nav>
+
+    <main class="sw-main">
+        <header class="sw-theme-banner ">
+            <svg class="sw-banner-geo" viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+    <line x1="20" y1="80" x2="262" y2="80" stroke-width="1"/>
+    <line x1="42" y1="76" x2="42" y2="84" stroke-width="1"/>
+    <line x1="96" y1="76" x2="96" y2="84" stroke-width="1"/>
+    <line x1="150" y1="76" x2="150" y2="84" stroke-width="1"/>
+    <line x1="204" y1="76" x2="204" y2="84" stroke-width="1"/>
+    <line x1="258" y1="76" x2="258" y2="84" stroke-width="1"/>
+    <path d="M 42 80 Q 146 -12 258 76" stroke-width="1.6"/>
+    <line x1="96" y1="43" x2="96" y2="80" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <line x1="146" y1="33" x2="146" y2="80" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <line x1="204" y1="44" x2="204" y2="80" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <line x1="126" y1="33" x2="170" y2="33" stroke-width="1.2"/>
+    <circle cx="96" cy="43" r="3.2" stroke-width="1.3"/>
+    <circle cx="146" cy="33" r="3.2" stroke-width="1.3"/>
+    <circle cx="204" cy="44" r="3.2" stroke-width="1.3"/>
+</svg>
+            <div class="sw-banner-left">
+                <p class="sw-banner-kicker">01 · MECHANICS & MOTION</p>
+                <h1 class="sw-banner-title">力學與運動</h1>
+            </div>
+            
+            <div class="sw-banner-formula" aria-hidden="true">F = ma</div>
+            
+        </header>
+
+        <div class="sw-filterbar" id="swFilterbar">
+            <div id="swTabs" class="sw-tabs" role="tablist" aria-label="依子主題篩選"></div>
+            <input type="search" id="swFilterInput" class="sw-filter-input" placeholder="篩選標題、關鍵字…" autocomplete="off" aria-label="篩選實驗">
+        </div>
+
+        <section class="sw-index" id="swIndex" aria-label="實驗清單">
+            
+            <a href="/phylab/experiments/01-reference-frame/" class="sw-row"
+               data-tags="運動學"
+               data-keywords="參考系 參照物 相對運動 速度變換 運動描述 慣性">
+                <span class="sw-num">01</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🚶🚲🚗 參考系</span>
+                    
+                </span>
+                <span class="sw-row-desc">切換不同參照物，觀察同一事件的運動描述如何隨參考系改變。</span>
+                <span class="sw-row-tags">運動學</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/03-kinematics-graphs/" class="sw-row"
+               data-tags="運動學,圖表分析"
+               data-keywords="x-t圖 v-t圖 a-t圖 運動學三圖 位移時間 速度時間 加速度時間 斜率 面積 等速 等加速度 加速度 折返 分段變速 小車">
+                <span class="sw-num">02</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">📈 運動學三圖（x–t / v–t / a–t）</span>
+                    
+                </span>
+                <span class="sw-row-desc">左側 2D 小車軌道搭配打點軌跡與速度、加速度箭頭，右側同步顯示 x–t、v–t、a–t 三張運動學圖表，整合斜率與面積關係。</span>
+                <span class="sw-row-tags">運動學 · 圖表分析</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/05-free-fall/" class="sw-row"
+               data-tags="運動學"
+               data-keywords="自由落體 重力加速度 g 伽利略 落體 空氣阻力 free fall gravity">
+                <span class="sw-num">03</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🍎 自由落體運動</span>
+                    
+                </span>
+                <span class="sw-row-desc">同時釋放兩個不同質量的物體，觀察它們在真空與空氣阻力下的下落過程與落地時間差。</span>
+                <span class="sw-row-tags">運動學</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/09-projectile/" class="sw-row"
+               data-tags="運動學"
+               data-keywords="拋體運動 拋物線 水平拋射 平拋 斜拋 射程 角度 發射 高度 飛行時間 閃光點 等時距 頻閃 對照球 運動獨立性 分解">
+                <span class="sw-num">04</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">⚾ 拋體運動（平拋與斜拋）</span>
+                    
+                </span>
+                <span class="sw-row-desc">在日間戶外測距場切換平拋與斜拋，調整初速度、發射角度與初始高度，同步觀察等時距閃光點、速度分解箭頭與自由落體對照球。</span>
+                <span class="sw-row-tags">運動學</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/24-force-basics/" class="sw-row"
+               data-tags="力與牛頓定律"
+               data-keywords="力 力的三要素 大小 方向 作用點 重力 支持力 正向力 摩擦力 張力 彈力 彈簧 力的示意圖 力圖 力矩 force">
+                <span class="sw-num">05</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">💪 認識力：大小、方向、作用點</span>
+                    
+                </span>
+                <span class="sw-row-desc">從桌面、懸掛、彈簧到斜面，逐一認出重力、支持力、摩擦力、張力與彈力作用在哪裡、往哪個方向、有多大。</span>
+                <span class="sw-row-tags">力與牛頓定律</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/06-force-composition-decomposition/" class="sw-row"
+               data-tags="力與牛頓定律"
+               data-keywords="力的合成 力的分解 平行四邊形法 三角形法 向量 分力 合力 正交分解 斜面 正弦定理 force composition decomposition">
+                <span class="sw-num">06</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">⚖️ 力的合成與分解</span>
+                    
+                </span>
+                <span class="sw-row-desc">把兩個力合成一個合力，或把一個力拆成兩個分力；用上一步／下一步看平行四邊形怎麼一步步長出來。</span>
+                <span class="sw-row-tags">力與牛頓定律</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/53-equilibrium-friction/" class="sw-row"
+               data-tags="力與牛頓定律"
+               data-keywords="共點力 平衡 摩擦力 靜摩擦 最大靜摩擦 斜面 正交分解 張力 懸掛 力三角形 人教版">
+                <span class="sw-num">07</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">⚖️ 共點力的平衡與摩擦力</span>
+                    
+                </span>
+                <span class="sw-row-desc">拖動懸掛角度與斜面參數，看繩張力如何平衡重力、靜摩擦力如何調整，以及木塊何時下滑。</span>
+                <span class="sw-row-tags">力與牛頓定律</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/07-newtons-second-law/" class="sw-row"
+               data-tags="力與牛頓定律"
+               data-keywords="牛頓第二定律 F=ma 力 加速度 質量 摩擦力 淨力 連接體 定滑輪 3D">
+                <span class="sw-num">08</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">⚛️ 牛頓第二運動定律</span>
+                    <span class="sw-3d-mark">3D</span>
+                </span>
+                <span class="sw-row-desc">在 3D 實體軌道中切換滑輪鉤碼小車與水平推力摩擦模式，觀察配重片、受力箭頭、等時頻閃點距比 1:3:5 與 a–F / a–1/M 曲線。</span>
+                <span class="sw-row-tags">力與牛頓定律</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/11-terminal-velocity/" class="sw-row"
+               data-tags="力與牛頓定律"
+               data-keywords="終端速度 空氣阻力 流體阻力 跳傘 自由落體 力平衡">
+                <span class="sw-num">09</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🪂 終端速度與流體阻力</span>
+                    
+                </span>
+                <span class="sw-row-desc">模擬跳傘員自由落體過程，觀察空氣阻力如何令物體達到終端速度，並在打開降落傘後達到第二次更低的終端速度。</span>
+                <span class="sw-row-tags">力與牛頓定律</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/54-circular-motion/" class="sw-row"
+               data-tags="力與牛頓定律"
+               data-keywords="圓周運動 向心力 向心加速度 圓錐擺 火車轉彎 拱橋 豎直圓周 線速度 角速度 週期 3D 立體">
+                <span class="sw-num">10</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🎡 圓周運動與向心力</span>
+                    <span class="sw-3d-mark">3D</span>
+                </span>
+                <span class="sw-row-desc">從圓錐擺、火車轉彎、拱橋到豎直圓周，看速度方向、向心力與半徑之間的關係；圓錐擺與豎直圓周可拖曳旋轉視角。</span>
+                <span class="sw-row-tags">力與牛頓定律</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/57-work-energy/" class="sw-row"
+               data-tags="功與能量"
+               data-keywords="功 動能 動能定理 重力勢能 彈性勢能 機械能守恆 摩擦力 能量轉換 彈簧 斜面">
+                <span class="sw-num">11</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">⚡ 動能定理與機械能守恆</span>
+                    
+                </span>
+                <span class="sw-row-desc">切換雙斜面軌道、斜拉力與彈簧彈射上坡，觀察功、動能、重力勢能、彈性勢能與摩擦生熱之間的轉換關係。</span>
+                <span class="sw-row-tags">功與能量</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/08-collision/" class="sw-row"
+               data-tags="動量守恆"
+               data-keywords="碰撞 動量守恆 彈性碰撞 非彈性碰撞 恢復係數 動量 質心 衝量 二維碰撞 斜碰 光電門 3D">
+                <span class="sw-num">12</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">💥 兩球碰撞與動量守恆</span>
+                    <span class="sw-3d-mark">3D</span>
+                </span>
+                <span class="sw-row-desc">在 3D 實體實驗室中觀察 CNC 氣墊導軌對撞與精密碰撞檯斜碰：拖曳旋轉視角、開啟 0.25× 慢動作，親眼驗證質心勻速、等大反向衝量與動量守恆。</span>
+                <span class="sw-row-tags">動量守恆</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/19-lever/" class="sw-row"
+               data-tags="簡單機械,力與牛頓定律"
+               data-keywords="槓桿 力臂 支點 力矩 平衡條件 翹翹板 撬棒 桿秤 定盤星 省力槓桿 費力槓桿 等臂槓桿 中學物理">
+                <span class="sw-num">13</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">⚖️ 槓桿與力臂</span>
+                    
+                </span>
+                <span class="sw-row-desc">力臂不是「支點到作用點的距離」——把手的施力方向斜過來，作用點一寸都沒動，力臂當場縮短，畫面上那條虛線自己變短給你看。</span>
+                <span class="sw-row-tags">簡單機械 · 力與牛頓定律</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+            <a href="/phylab/experiments/21-pulley-systems/" class="sw-row"
+               data-tags="簡單機械,功與能量"
+               data-keywords="定滑輪 動滑輪 滑輪組 機械效率 有用功 額外功 總功 省力不省功 奇動偶定 拉力 力臂 簡單機械">
+                <span class="sw-num">14</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">🏗️ 滑輪組與機械效率</span>
+                    
+                </span>
+                <span class="sw-row-desc">從定滑輪、動滑輪到多段滑輪組，切換實體器材與示意圖視角，同步對比拉力、拉繩距離、有用功、額外功與機械效率曲線。</span>
+                <span class="sw-row-tags">簡單機械 · 功與能量</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+
+            
+            
+            <a href="/phylab/torque-lab/" class="sw-row"
+               data-tags="力與牛頓定律"
+               data-keywords="力矩 力偶 力臂 扳手 方向盤 轉動 3D 立體">
+                <span class="sw-num">15</span>
+                <span class="sw-row-title-wrap">
+                    <span class="sw-row-title">力矩與力偶工作台</span>
+                    <span class="sw-3d-mark">3D</span>
+                </span>
+                <span class="sw-row-desc">在 3D 工作台操作扳手與方向盤，觀察力臂、施力方向、力矩與力偶。</span>
+                <span class="sw-row-tags">力與牛頓定律</span>
+                <span class="sw-row-arrow" aria-hidden="true">→</span>
+            </a>
+            
+        </section>
+
+        <div id="swEmpty" class="sw-empty">
+            <div id="swEmptyMsg">找不到符合的實驗。</div>
+            <button type="button" class="sw-clear-btn" id="swClearAll">清除篩選</button>
+        </div>
+    </main>
+
+    <footer class="sw-footer">
+        <a href="/phylab/">← PHYSICS LAB</a>
+        <a href="#top" class="sw-top-link">↑ 回到頂部</a>
+    </footer>
+
+    <script>
+        (function () {
+            const input = document.getElementById('swFilterInput');
+            const tabsEl = document.getElementById('swTabs');
+            const emptyBox = document.getElementById('swEmpty');
+            const emptyMsg = document.getElementById('swEmptyMsg');
+            const clearAll = document.getElementById('swClearAll');
+            const countEl = document.getElementById('swShownCount');
+            const rows = Array.from(document.querySelectorAll('.sw-row'));
+            const total = rows.length;
+            let activeTag = null;
+
+            function stripEmoji(s) {
+                return String(s || '').replace(/^\s*[^\p{L}\p{N}\u3400-\u9fff]+\s*/u, '');
+            }
+            function tagsOf(row) {
+                return (row.dataset.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+            }
+
+            rows.forEach(row => {
+                const t = row.querySelector('.sw-row-title');
+                const d = row.querySelector('.sw-row-desc');
+                if (t) t.textContent = stripEmoji(t.textContent);
+                row.dataset.searchText = [
+                    t ? t.textContent : '',
+                    d ? d.textContent : '',
+                    row.dataset.keywords || '',
+                    row.dataset.tags || ''
+                ].join(' ').toLowerCase();
+            });
+
+            const tagCounts = new Map();
+            rows.forEach(r => tagsOf(r).forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
+
+            function renderTabs() {
+                if (tagCounts.size < 2) {
+                    tabsEl.style.display = 'none';
+                    return;
+                }
+                const allBtn = `<button type="button" class="sw-tab" role="tab" data-tag="">全部<span class="sw-tab-n">${total}</span></button>`;
+                const rest = Array.from(tagCounts.entries())
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([tag, n]) => `<button type="button" class="sw-tab" role="tab" data-tag="${tag}">${tag}<span class="sw-tab-n">${n}</span></button>`)
+                    .join('');
+                tabsEl.innerHTML = allBtn + rest;
+                tabsEl.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.sw-tab');
+                    if (!btn) return;
+                    const t = btn.dataset.tag;
+                    activeTag = (!t || activeTag === t) ? null : t;
+                    apply();
+                });
+            }
+
+            function apply() {
+                const q = input ? input.value.trim().toLowerCase() : '';
+                const terms = q ? q.split(/\s+/) : [];
+                let shown = 0;
+
+                tabsEl.querySelectorAll('.sw-tab').forEach(btn => {
+                    const t = btn.dataset.tag;
+                    const on = (!activeTag && !t) || (activeTag && t === activeTag);
+                    btn.classList.toggle('is-active', on);
+                    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+
+                rows.forEach(row => {
+                    const okTag = !activeTag || tagsOf(row).includes(activeTag);
+                    const okTxt = terms.every(tm => row.dataset.searchText.includes(tm));
+                    const show = okTag && okTxt;
+                    row.style.display = show ? '' : 'none';
+                    if (show) shown++;
+                });
+
+                countEl.textContent = `${shown} / ${total} LABS`;
+                emptyBox.style.display = shown ? 'none' : 'block';
+                if (!shown) {
+                    emptyMsg.textContent = activeTag && q
+                        ? `找不到同時符合「${activeTag}」與「${q}」的實驗。`
+                        : activeTag
+                            ? `找不到標籤「${activeTag}」的實驗。`
+                            : `找不到符合「${q}」的實驗。`;
+                }
+
+                const url = new URL(window.location.href);
+                if (activeTag) url.searchParams.set('tag', activeTag);
+                else url.searchParams.delete('tag');
+                history.replaceState(null, '', url);
+            }
+
+            clearAll.addEventListener('click', () => {
+                if (input) input.value = '';
+                activeTag = null;
+                apply();
+                if (input) input.focus();
+            });
+            renderTabs();
+            const initTag = new URLSearchParams(window.location.search).get('tag');
+            if (initTag && tagCounts.has(initTag)) activeTag = initTag;
+            if (input) input.addEventListener('input', apply);
+            apply();
+        })();
+    </script>
+</body>
+</html>
